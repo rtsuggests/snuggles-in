@@ -14,6 +14,11 @@ products:
     togOrSpec: "2.4 GHz FHSS Encrypted • Dedicated Parent Unit"
     bestFor: "Zero-hack privacy & reliable thick-wall home range"
     priceTier: "₹8,500–₹16,500"
+    image: "/images/products/baby-monitor.jpg"
+    editorialRating: 4.9
+    safetyScore: 5.0
+    climateScore: 4.8
+    valueScore: 4.5
     pros:
       - "Closed local FHSS signal cannot be accessed from the internet"
       - "Dedicated screen wakes instantly on baby crying (VOX mode)"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "2K QHD • 360° Pan/Tilt + Cry Detection"
     bestFor: "Parents wanting crystal-clear smartphone zoom & 2FA security"
     priceTier: "₹2,200–₹4,200"
+    image: "/images/products/baby-monitor-alt.jpg"
+    editorialRating: 4.7
+    safetyScore: 4.5
+    climateScore: 4.7
+    valueScore: 5.0
     pros:
       - "Sharp 2K clarity lets you visibly confirm chest rise and breathing"
       - "Supports local microSD recording without mandatory cloud fees"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "DECT Interference-Free Audio • Talk-Back"
     bestFor: "Parents in adjacent rooms who do not want glowing screens"
     priceTier: "₹2,800–₹5,500"
+    image: "/images/products/baby-monitor.jpg"
+    editorialRating: 4.5
+    safetyScore: 4.8
+    climateScore: 4.6
+    valueScore: 4.6
     pros:
       - "Clear crystal audio without Wi-Fi lag or glowing display distractions"
       - "Long battery runtime on parent receiver unit"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "1080p HD • Cry Alert + Built-in Lullabies"
     bestFor: "Indian families wanting local service support & Alexa/Google integration"
     priceTier: "₹3,200–₹4,900"
+    image: "/images/products/baby-monitor-alt.jpg"
+    editorialRating: 4.4
+    safetyScore: 4.4
+    climateScore: 4.6
+    valueScore: 4.5
     pros:
       - "Built-in baby cry detection notifications on iOS/Android"
       - "Indian cloud server compliance and local warranty centers"

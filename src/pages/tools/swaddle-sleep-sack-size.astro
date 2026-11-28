@@ -191,12 +191,29 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
 
           <!-- Contextual Amazon CTA -->
           <div class="mt-6 rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
-            <p id="swaddle-cta-kicker" class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
-              Recommended Safe-Sleep Style
-            </p>
-            <p id="swaddle-cta-title" class="mt-1 font-display text-sm font-bold text-slate-900">
-              Organic Cotton Muslin Swaddle &amp; Velcro Wraps
-            </p>
+            <div class="flex items-start gap-3.5">
+              <img
+                id="swaddle-cta-img"
+                src="/images/products/muslin-swaddle.jpg"
+                alt="Recommended safe baby sleepwear"
+                width="80"
+                height="80"
+                class="h-20 w-20 flex-shrink-0 rounded-xl border border-slate-200 bg-[#FAF9F6] object-cover shadow-xs"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <p id="swaddle-cta-kicker" class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
+                    Recommended Safe-Sleep Style
+                  </p>
+                  <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold text-amber-900">
+                    ★ 4.9/5 Research Score
+                  </span>
+                </div>
+                <p id="swaddle-cta-title" class="mt-1 font-display text-sm font-bold text-slate-900">
+                  Organic Cotton Muslin Swaddle &amp; Velcro Wraps
+                </p>
+              </div>
+            </div>
             <a
               id="swaddle-cta-link"
               href={amazonSwaddleUrl}
@@ -295,6 +312,7 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
     const ctaKicker = document.getElementById('swaddle-cta-kicker');
     const ctaTitle = document.getElementById('swaddle-cta-title');
     const ctaLink = document.getElementById('swaddle-cta-link') as HTMLAnchorElement | null;
+    const ctaImg = document.getElementById('swaddle-cta-img') as HTMLImageElement | null;
 
     function syncRangeVisual(input: HTMLInputElement | null) {
       if (!input) return;
@@ -378,10 +396,12 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
           ctaKicker.textContent = isRolling ? 'Rolling-Safe Replacement' : 'Size-Matched Wearable Blanket';
           ctaTitle.textContent = `${size} Arms-Free Cotton Sleeping Bag`;
           ctaLink.href = app.dataset.sackUrl || '#';
+          if (ctaImg) ctaImg.src = '/images/products/sleeping-bag.jpg';
         } else {
           ctaKicker.textContent = 'Hip-Healthy Newborn Wrap';
           ctaTitle.textContent = `${size} Organic Cotton Muslin Swaddle Wraps`;
           ctaLink.href = app.dataset.swaddleUrl || '#';
+          if (ctaImg) ctaImg.src = '/images/products/muslin-swaddle.jpg';
         }
       }
     }

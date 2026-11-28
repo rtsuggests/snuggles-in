@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero3DScene from '../components/Hero3DScene.astro';
+import StarRating from '../components/StarRating.astro';
 import { SITE, TOOLS_NAV, GUIDES_NAV } from '../config/site';
 
 const featuredGuides = [
@@ -8,6 +9,9 @@ const featuredGuides = [
     title: 'Best Baby Sleeping Bags & Wearable Blankets (2.5 TOG & Winter)',
     href: '/guides/best-baby-sleeping-bag-india-winter/',
     badge: 'Winter Top Pick',
+    image: '/images/products/sleeping-bag.jpg',
+    topPick: 'SuperBottoms 2.5 TOG Quilted Cotton Sack',
+    rating: 4.9,
     summary: 'Tested for Delhi/North India 8°C–16°C nights and AC bedrooms without loose blanket hazards.',
     accent: 'from-amber-500/15 to-orange-500/10 border-amber-200',
   },
@@ -15,6 +19,9 @@ const featuredGuides = [
     title: 'Best Ergonomic Baby Carriers in India (Hip-Healthy M-Position)',
     href: '/guides/best-ergonomic-baby-carrier-india/',
     badge: 'Breathable Mesh',
+    image: '/images/products/baby-carrier.jpg',
+    topPick: 'Kol Kol & Ergobaby Omni Breeze Mesh',
+    rating: 4.9,
     summary: 'IHDI-aligned M-position hip support with airflow mesh built for humid Indian summers.',
     accent: 'from-teal-500/15 to-emerald-500/10 border-teal-200',
   },
@@ -22,6 +29,9 @@ const featuredGuides = [
     title: 'Best Convertible Wooden Baby Cribs & Cots in India',
     href: '/guides/best-wooden-baby-crib-cot-india/',
     badge: 'Slat & Fit Checked',
+    image: '/images/products/wooden-crib.jpg',
+    topPick: 'Convertible New Zealand Pine Cot (130×70 cm)',
+    rating: 4.8,
     summary: 'New Zealand pine & solid sheesham cribs checked for <= 6 cm bar spacing and mattress sizing.',
     accent: 'from-sky-500/15 to-indigo-500/10 border-sky-200',
   },
@@ -29,6 +39,9 @@ const featuredGuides = [
     title: 'Best Nursery Thermometer & Hygrometers for AC Control',
     href: '/guides/best-room-thermometer-hygrometer-baby/',
     badge: 'AC Essential',
+    image: '/images/products/room-hygrometer.jpg',
+    topPick: 'ThermoPro TP50 Digital Hygrometer',
+    rating: 4.9,
     summary: 'Fast-refresh digital sensors to maintain the 20°C–24°C sleep window and 45–60% monsoon humidity.',
     accent: 'from-emerald-500/15 to-lime-500/10 border-emerald-200',
   },
@@ -182,25 +195,43 @@ const pillars = [
 
     <div class="scene-3d mt-8 grid gap-6 md:grid-cols-2">
       {featuredGuides.map((guide) => (
-        <article class={`card-3d card-3d-interactive rounded-3xl bg-gradient-to-br ${guide.accent} p-7`}>
-          <span class="inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm">
-            {guide.badge}
-          </span>
-          <h3 class="font-display mt-4 text-xl font-bold text-slate-900">
-            <a href={guide.href} class="hover:text-[#2E6F65] hover:underline">
-              {guide.title}
-            </a>
-          </h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
+        <article class={`card-3d card-3d-interactive flex flex-col justify-between rounded-3xl bg-gradient-to-br ${guide.accent} p-6 sm:p-7`}>
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <img
+              src={guide.image}
+              alt={guide.topPick}
+              width="140"
+              height="140"
+              loading="lazy"
+              class="h-28 w-28 flex-shrink-0 rounded-2xl border border-white/80 bg-[#FAF9F6] object-cover shadow-md sm:h-32 sm:w-32"
+            />
+            <div>
+              <span class="inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm">
+                {guide.badge}
+              </span>
+              <h3 class="font-display mt-3 text-lg font-bold text-slate-900 sm:text-xl">
+                <a href={guide.href} class="hover:text-[#2E6F65] hover:underline">
+                  {guide.title}
+                </a>
+              </h3>
+              <div class="mt-2">
+                <StarRating rating={guide.rating} compact={true} />
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slate-700">
             {guide.summary}
           </p>
-          <a
-            href={guide.href}
-            class="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-900 shadow-sm ring-1 ring-slate-900/10 transition hover:bg-[#2E6F65] hover:text-white"
-          >
-            <span>Read Full Research Guide</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-semibold text-slate-600">Top Pick: {guide.topPick}</span>
+            <a
+              href={guide.href}
+              class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-900 shadow-sm ring-1 ring-slate-900/10 transition hover:bg-[#2E6F65] hover:text-white"
+            >
+              <span>Read Full Research Guide</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </article>
       ))}
     </div>

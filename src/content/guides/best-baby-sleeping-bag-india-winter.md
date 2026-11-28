@@ -14,6 +14,11 @@ products:
     togOrSpec: "2.5 TOG • 100% Organic Cotton Shell"
     bestFor: "12°C–18°C North India winters & cool AC rooms"
     priceTier: "₹1,400–₹2,200"
+    image: "/images/products/sleeping-bag.jpg"
+    editorialRating: 4.9
+    safetyScore: 5.0
+    climateScore: 4.9
+    valueScore: 4.7
     pros:
       - "Breathable cotton outer prevents synthetic sweat build-up"
       - "Two-way covered YKK zipper for midnight diaper changes"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "1.0 TOG • GOTS-Certified Organic Cotton"
     bestFor: "19°C–23°C bedrooms & Bangalore/Pune nights"
     priceTier: "₹1,600–₹2,400"
+    image: "/images/products/muslin-swaddle.jpg"
+    editorialRating: 4.8
+    safetyScore: 4.9
+    climateScore: 4.8
+    valueScore: 4.5
     pros:
       - "Ultra-soft unbleached organic cotton safe for eczema-prone skin"
       - "Shoulder snap buttons simplify putting baby down asleep"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "2.0–2.5 TOG • Quilted Cotton Muslin"
     bestFor: "Budget-friendly North India winter layering"
     priceTier: "₹950–₹1,450"
+    image: "/images/products/sleeping-bag.jpg"
+    editorialRating: 4.6
+    safetyScore: 4.7
+    climateScore: 4.6
+    valueScore: 4.8
     pros:
       - "Soft padded chin-guard tab protects delicate neck skin"
       - "Wide bottom kick room keeps active sleepers comfortable"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "2.5 TOG • Cotton Flannel / Polyfill"
     bestFor: "Supervised daytime naps & stroller winter outings"
     priceTier: "₹700–₹1,150"
+    image: "/images/products/cotton-onesie.svg"
+    editorialRating: 4.1
+    safetyScore: 3.9
+    climateScore: 4.3
+    valueScore: 4.6
     pros:
       - "Affordable entry-level thermal pod for short winter months"
       - "Full-length zipper opens flat like a changing pad"

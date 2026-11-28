@@ -14,6 +14,11 @@ products:
     togOrSpec: "2.5 TOG • Sleeveless Safe-Sleep Design"
     bestFor: "Safe warm overnight sleep without loose razais"
     priceTier: "₹1,400–₹2,200 each"
+    image: "/images/products/sleeping-bag.jpg"
+    editorialRating: 4.9
+    safetyScore: 5.0
+    climateScore: 4.9
+    valueScore: 4.7
     pros:
       - "Replaces hazardous loose blankets in 12°C–18°C rooms"
       - "Two-way zipper speeds up cold-night diaper changes"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "9-Fin or 11-Fin • No Exposed Red Coils"
     bestFor: "Maintaining steady 20°C–22°C in Delhi/Chandigarh winters"
     priceTier: "₹7,500–₹13,500"
+    image: "/images/products/oil-radiator.svg"
+    editorialRating: 4.8
+    safetyScore: 4.8
+    climateScore: 5.0
+    valueScore: 4.5
     pros:
       - "Radiates gentle even warmth without burning oxygen or glowing coils"
       - "Preserves indoor humidity far better than noisy fan blowers"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "180–200 GSM Interlock Cotton • Snap Buttons"
     bestFor: "Everyday base layer under sweaters and sleep sacks"
     priceTier: "₹800–₹1,500 (Pack of 5)"
+    image: "/images/products/cotton-onesie.svg"
+    editorialRating: 4.8
+    safetyScore: 4.9
+    climateScore: 4.8
+    valueScore: 4.9
     pros:
       - "Front-open or envelope necks avoid pulling fabric over newborn heads"
       - "Prevents wool itch and synthetic sweat rashes"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "Temp (°C) + Humidity (RH%)"
     bestFor: "Preventing overheating under woollens & tracking dry heater air"
     priceTier: "₹450–₹1,500"
+    image: "/images/products/room-hygrometer.jpg"
+    editorialRating: 4.9
+    safetyScore: 4.9
+    climateScore: 5.0
+    valueScore: 4.8
     pros:
       - "Stops guesswork when dressing baby for 4:00 AM winter drops"
       - "Tells you immediately if heater dropped humidity under 35%"

@@ -14,6 +14,11 @@ products:
     togOrSpec: "3.5 kg – 13 kg • Breathable Mesh / Cotton"
     bestFor: "Zero-battery natural rocking & parent shower/meal breaks"
     priceTier: "₹18,000–₹24,000"
+    image: "/images/products/baby-swing.jpg"
+    editorialRating: 4.9
+    safetyScore: 5.0
+    climateScore: 5.0
+    valueScore: 4.2
     pros:
       - "Baby’s own kicks create gentle rhythmic bounce without motors"
       - "Contoured single-layer fabric supports newborn spine and neck evenly"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "5-Speed Bluetooth Swing • 5-Point Harness"
     bestFor: "Colicky evenings & hands-free supervised calming"
     priceTier: "₹5,500–₹9,500"
+    image: "/images/products/baby-swing-alt.jpg"
+    editorialRating: 4.6
+    safetyScore: 4.7
+    climateScore: 4.6
+    valueScore: 4.7
     pros:
       - "Multiple gentle speed levels plus built-in mosquito net canopy"
       - "Runs on USB adapter or power bank during Indian power cuts"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "Up to 18 kg • Fold-Out Kickstand"
     bestFor: "Budget-friendly awake play, feeding transition & toddler seat"
     priceTier: "₹3,200–₹4,800"
+    image: "/images/products/baby-swing.jpg"
+    editorialRating: 4.5
+    safetyScore: 4.4
+    climateScore: 4.5
+    valueScore: 4.9
     pros:
       - "Converts from reclined newborn rocker to upright toddler chair"
       - "Fold-out stationary kickstand stabilizes seat for early spoon-feeding"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "Flat 180° Lay-Back Option • Raised Borders"
     bestFor: "Supervised living-room rest & reflux-friendly angle switching"
     priceTier: "₹6,500–₹9,200"
+    image: "/images/products/baby-swing-alt.jpg"
+    editorialRating: 4.4
+    safetyScore: 4.4
+    climateScore: 4.4
+    valueScore: 4.5
     pros:
       - "Shifts smoothly from upright play to flat horizontal lay-back pad"
       - "Calming vibrations and toy bar keep infants engaged while awake"

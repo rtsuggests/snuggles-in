@@ -14,6 +14,11 @@ products:
     togOrSpec: "USB-C Rechargeable • 21+ Soothing Tracks"
     bestFor: "Overnight Indian power-cut resilience & stroller travel"
     priceTier: "₹2,400–₹3,800"
+    image: "/images/products/white-noise-machine.jpg"
+    editorialRating: 4.8
+    safetyScore: 4.9
+    climateScore: 4.8
+    valueScore: 4.8
     pros:
       - "Large rechargeable battery easily runs 15–30+ hours per charge"
       - "Includes deep warm brown noise, fan hum, and gentle shusher"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "True Non-Looping Fan Acoustics • Silicone Clip"
     bestFor: "Car rides, flights & grandparents’ house visits"
     priceTier: "₹2,800–₹4,200"
+    image: "/images/products/white-noise-machine.jpg"
+    editorialRating: 4.8
+    safetyScore: 4.9
+    climateScore: 4.8
+    valueScore: 4.5
     pros:
       - "Rich, warm analog-like noise profile with zero audible MP3 seam"
       - "Flexible clip attaches to stroller handle or diaper bag (not crib)"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "USB Rechargeable • Warm Dimming Lamp"
     bestFor: "Bedside table setup with 30/60/90 min fade-out timer"
     priceTier: "₹2,200–₹3,500"
+    image: "/images/products/white-noise-machine.jpg"
+    editorialRating: 4.7
+    safetyScore: 4.8
+    climateScore: 4.7
+    valueScore: 4.7
     pros:
       - "Smooth stepless volume dial lets you set safe < 50 dB levels"
       - "Dedicated warm red/amber feeding light preserves melatonin"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "True Synthesized Fan & White Noise • Compact"
     bestFor: "Parents wanting pure zero-loop fan acoustics without lullabies"
     priceTier: "₹1,800–₹3,200"
+    image: "/images/products/white-noise-machine.jpg"
+    editorialRating: 4.6
+    safetyScore: 4.8
+    climateScore: 4.7
+    valueScore: 4.6
     pros:
       - "Algorithmic sound synthesis never repeats a noticeable 10-second loop"
       - "Swivel speaker aims acoustics smoothly across bedroom walls"

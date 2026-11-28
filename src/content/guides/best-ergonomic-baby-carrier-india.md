@@ -14,6 +14,11 @@ products:
     togOrSpec: "3.5 kg – 20 kg • 100% Breathable Cotton"
     bestFor: "Indian summers, daily chores & newborn-to-toddler use"
     priceTier: "₹3,200–₹4,900"
+    image: "/images/products/baby-carrier.jpg"
+    editorialRating: 4.9
+    safetyScore: 5.0
+    climateScore: 4.8
+    valueScore: 4.9
     pros:
       - "Designed specifically for Indian body proportions and humid weather"
       - "Adjustable seat width supports true knee-to-knee M-position"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "3.2 kg – 20.4 kg • SoftFlex 3D Mesh"
     bestFor: "Frequent walkers, travel & warm coastal cities"
     priceTier: "₹14,000–₹18,500"
+    image: "/images/products/baby-carrier.jpg"
+    editorialRating: 4.8
+    safetyScore: 5.0
+    climateScore: 5.0
+    valueScore: 4.2
     pros:
       - "Over 90% open-weave SoftFlex mesh maximizes airflow between parent and baby"
       - "No separate infant insert needed from 3.2 kg newborn stage"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "3.2 kg – 20 kg • Handloom / Linen Blend"
     bestFor: "Parents wanting zero-bulk breathable natural fabric"
     priceTier: "₹4,500–₹6,500"
+    image: "/images/products/baby-carrier.jpg"
+    editorialRating: 4.8
+    safetyScore: 4.9
+    climateScore: 4.9
+    valueScore: 4.6
     pros:
       - "Single carrier adjusts cleanly from tiny newborn to 2-year-old"
       - "Soft woven wrap-grade fabric molds around baby’s curved spine"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "3.5 kg – 15 kg • Padded Cotton Mesh"
     bestFor: "Short indoor soothing & budget-conscious families"
     priceTier: "₹1,400–₹2,200"
+    image: "/images/products/baby-carrier.jpg"
+    editorialRating: 4.2
+    safetyScore: 4.2
+    climateScore: 4.1
+    valueScore: 4.6
     pros:
       - "Accessible price under ₹2,200 with decent shoulder padding"
       - "Wide-base models hold legs closer to ergonomic spread than older narrow slings"

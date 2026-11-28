@@ -197,10 +197,27 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
 
           <!-- Contextual Amazon.in Product Box -->
           <div class="mt-6 rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Matched Amazon.in Sleep Gear</p>
-            <p id="amazon-rec-title" class="mt-1 font-display text-sm font-bold text-slate-900">
-              1.0 TOG Breathable Cotton Baby Sleeping Bag
-            </p>
+            <div class="flex items-start gap-3.5">
+              <img
+                id="amazon-rec-img"
+                src="/images/products/sleeping-bag.jpg"
+                alt="Recommended baby sleeping bag"
+                width="80"
+                height="80"
+                class="h-20 w-20 flex-shrink-0 rounded-xl border border-slate-200 bg-[#FAF9F6] object-cover shadow-xs"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Matched Amazon.in Sleep Gear</p>
+                  <span id="amazon-rec-rating" class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold text-amber-900">
+                    ★ 4.9/5 Research Score
+                  </span>
+                </div>
+                <p id="amazon-rec-title" class="mt-1 font-display text-sm font-bold text-slate-900">
+                  1.0 TOG Breathable Cotton Baby Sleeping Bag
+                </p>
+              </div>
+            </div>
             <div class="mt-3 flex flex-wrap gap-2.5">
               <a
                 id="amazon-rec-link"
@@ -317,6 +334,8 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
     const ageNote = document.getElementById('age-specific-note');
     const recTitle = document.getElementById('amazon-rec-title');
     const recLink = document.getElementById('amazon-rec-link') as HTMLAnchorElement | null;
+    const recImg = document.getElementById('amazon-rec-img') as HTMLImageElement | null;
+    const recRating = document.getElementById('amazon-rec-rating');
     const presetButtons = document.querySelectorAll<HTMLButtonElement>('.preset-btn');
 
     interface TogPlan {
@@ -454,6 +473,12 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
           url25: app.dataset.url25 || '#',
         };
         recLink.href = urlMap[plan.recUrlKey];
+        if (recImg) {
+          recImg.src = plan.recUrlKey === 'url02' ? '/images/products/muslin-swaddle.jpg' : '/images/products/sleeping-bag.jpg';
+        }
+        if (recRating) {
+          recRating.textContent = plan.recUrlKey === 'url25' ? '★ 4.9/5 Research Score' : '★ 4.8/5 Research Score';
+        }
       }
 
       presetButtons.forEach((btn) => {

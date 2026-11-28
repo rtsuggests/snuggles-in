@@ -14,6 +14,11 @@ products:
     togOrSpec: "130 × 70 cm Approx • New Zealand Pine"
     bestFor: "Parents wanting 0–4 year crib-to-toddler-bed conversion"
     priceTier: "₹12,000–₹19,500"
+    image: "/images/products/wooden-crib.jpg"
+    editorialRating: 4.7
+    safetyScore: 4.8
+    climateScore: 4.6
+    valueScore: 4.8
     pros:
       - "Multiple mattress base heights lower safely as baby learns to stand"
       - "Converts into a co-sleeper side-car or toddler daybed"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "140 × 70 cm • Solid Hardwood / Pine"
     bestFor: "Dedicated nursery rooms & long-term value"
     priceTier: "₹18,000–₹32,000"
+    image: "/images/products/wooden-crib.jpg"
+    editorialRating: 4.8
+    safetyScore: 4.9
+    climateScore: 4.8
+    valueScore: 4.4
     pros:
       - "Full 140×70 cm footprint comfortably accommodates older toddlers"
       - "Teething rail guards along top bars protect baby’s gums and wood finish"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "Compact Mesh Sides • 5+ Height Levels"
     bestFor: "Post-C-section mothers & compact apartment bedrooms"
     priceTier: "₹8,500–₹14,000"
+    image: "/images/products/baby-mosquito-bed-alt.jpg"
+    editorialRating: 4.7
+    safetyScore: 4.8
+    climateScore: 4.8
+    valueScore: 4.5
     pros:
       - "Breathable side mesh lets you check baby’s breathing at eye level"
       - "Drops cleanly flush beside master bed height for easier night feeds"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "120 × 60 cm • Seasoned Sheesham"
     bestFor: "Heirloom durability & monsoon humidity resistance"
     priceTier: "₹16,000–₹26,000"
+    image: "/images/products/crib-mattress.jpg"
+    editorialRating: 4.6
+    safetyScore: 4.7
+    climateScore: 4.9
+    valueScore: 4.4
     pros:
       - "Heavy seasoned Indian sheesham resists warping in coastal monsoons"
       - "Compact 120×60 cm footprint fits next to queen-size Indian beds"

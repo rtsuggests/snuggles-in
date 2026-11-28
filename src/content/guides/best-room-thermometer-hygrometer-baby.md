@@ -14,6 +14,11 @@ products:
     togOrSpec: "10-Second Refresh • ±0.5°C Accuracy"
     bestFor: "Reliable nursery crib-level monitoring & 24-hour min/max logs"
     priceTier: "₹1,100–₹1,750"
+    image: "/images/products/room-hygrometer.jpg"
+    editorialRating: 4.9
+    safetyScore: 4.9
+    climateScore: 5.0
+    valueScore: 4.7
     pros:
       - "Updates temperature and humidity every 10 seconds"
       - "Clear DRY / COMFORT / WET indicator warns of heater dryness or monsoon damp"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "Swiss Sensirion Sensor • Baby Mode Alerts"
     bestFor: "Compact sleek nursery shelf & smartphone history tracking"
     priceTier: "₹650–₹1,200"
+    image: "/images/products/room-hygrometer.jpg"
+    editorialRating: 4.7
+    safetyScore: 4.3
+    climateScore: 5.0
+    valueScore: 4.9
     pros:
       - "High-precision Swiss Sensirion sensor catches subtle 0.1°C shifts"
       - "Dedicated 'Baby Mode' inside Mi Home app flags out-of-range alerts"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "Large LCD + Clock • AAA Powered"
     bestFor: "Across-the-room daytime & nursery desk checks under ₹500"
     priceTier: "₹300–₹550"
+    image: "/images/products/room-hygrometer.jpg"
+    editorialRating: 4.4
+    safetyScore: 4.7
+    climateScore: 4.3
+    valueScore: 5.0
     pros:
       - "Oversized digits readable from across a bedroom without picking up"
       - "Very affordable—easy to buy two for nursery and living room"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "Push Alerts • ±0.3°C Precision"
     bestFor: "Delhi winter oil-heater rooms & multi-room parents"
     priceTier: "₹1,400–₹2,800"
+    image: "/images/products/room-hygrometer.jpg"
+    editorialRating: 4.7
+    safetyScore: 4.8
+    climateScore: 4.9
+    valueScore: 4.4
     pros:
       - "Sends instant phone push alerts if room drops below 18°C or exceeds 26°C"
       - "Tracks overnight temperature dips at 3:00–5:00 AM"

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqSection from '../../components/FaqSection.astro';
+import StarRating from '../../components/StarRating.astro';
 import { SITE } from '../../config/site';
 
 export async function getStaticPaths() {
@@ -94,19 +95,24 @@ const schemaProducts = products.map((p) => ({
 
     <!-- Top Product Picks Grid -->
     <section class="mt-10" aria-labelledby="top-picks-heading">
-      <h2 id="top-picks-heading" class="font-display text-2xl font-extrabold text-slate-900">
-        Top Evaluated Picks Available in India
-      </h2>
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <h2 id="top-picks-heading" class="font-display text-2xl font-extrabold text-slate-900">
+          Top Evaluated Picks Available in India
+        </h2>
+        <p class="text-xs font-medium text-slate-500">
+          Scores reflect independent Snuggles.in Safety, Climate &amp; Value evaluation
+        </p>
+      </div>
 
-      <!-- Quick Comparison Table -->
+      <!-- Quick Comparison Table with Product Thumbnails & Ratings -->
       <div tabindex="0" role="region" aria-labelledby="picks-table-caption" class="table-wrapper mt-4">
         <table>
           <caption id="picks-table-caption" class="sr-only">{title} Product Comparison</caption>
           <thead>
             <tr>
               <th>Product Pick</th>
+              <th>Editorial Rating</th>
               <th>Key Spec / Rating</th>
-              <th>Best For</th>
               <th>Price Tier</th>
               <th>Action</th>
             </tr>
@@ -115,12 +121,29 @@ const schemaProducts = products.map((p) => ({
             {products.map((product) => (
               <tr>
                 <th class="font-bold text-slate-900">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-[#2E6F65]">{product.badge}</span>
-                  {product.name}
+                  <div class="flex items-center gap-3">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      width="52"
+                      height="52"
+                      loading="lazy"
+                      class="h-13 w-13 flex-shrink-0 rounded-xl border border-slate-200 bg-[#FAF9F6] object-cover shadow-xs"
+                    />
+                    <div>
+                      <span class="block text-[10px] font-bold uppercase tracking-wider text-[#2E6F65]">{product.badge}</span>
+                      <span>{product.name}</span>
+                    </div>
+                  </div>
                 </th>
-                <td>{product.togOrSpec}</td>
-                <td>{product.bestFor}</td>
-                <td class="font-semibold text-slate-900">{product.priceTier}</td>
+                <td>
+                  <StarRating rating={product.editorialRating} compact={true} />
+                </td>
+                <td>
+                  <span class="block font-medium text-slate-800">{product.togOrSpec}</span>
+                  <span class="block text-xs text-slate-500">{product.bestFor}</span>
+                </td>
+                <td class="font-semibold text-slate-900 whitespace-nowrap">{product.priceTier}</td>
                 <td>
                   <a
                     href={product.amazonSearchUrl}
@@ -137,21 +160,45 @@ const schemaProducts = products.map((p) => ({
         </table>
       </div>
 
-      <!-- Detailed 3D Product Cards -->
+      <!-- Detailed 3D Product Cards with Studio Image & Multi-Pillar Rating -->
       <div class="scene-3d mt-8 grid gap-6 md:grid-cols-2">
         {products.map((product, idx) => (
-          <div class="card-3d card-3d-interactive flex flex-col justify-between rounded-3xl p-6">
+          <div class="card-3d card-3d-interactive flex flex-col justify-between overflow-hidden rounded-3xl p-6">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-[#E8F3F1] px-3 py-1 text-xs font-bold text-[#1F5149]">
-                  #{idx + 1} • {product.badge}
-                </span>
-                <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-                  {product.priceTier}
-                </span>
+              <!-- Studio Product Image Showcase -->
+              <div class="relative mb-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#FAF9F6] via-white to-[#E8F3F1]/50 p-4 shadow-inner">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="clay-pill rounded-full px-3 py-1 text-[11px] font-extrabold text-[#1F5149]">
+                    #{idx + 1} • {product.badge}
+                  </span>
+                  <span class="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold text-amber-900">
+                    {product.priceTier}
+                  </span>
+                </div>
+                <div class="mt-3 flex justify-center">
+                  <img
+                    src={product.image}
+                    alt={`${product.name} visual studio representation`}
+                    width="320"
+                    height="220"
+                    loading="lazy"
+                    class="h-44 w-full max-w-[260px] rounded-xl object-contain transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
               </div>
-              <h3 class="font-display mt-3 text-lg font-extrabold text-slate-900">{product.name}</h3>
-              <p class="mt-1 text-xs font-semibold text-slate-500">
+
+              <h3 class="font-display text-lg font-extrabold text-slate-900">{product.name}</h3>
+
+              <div class="mt-2.5">
+                <StarRating
+                  rating={product.editorialRating}
+                  safetyScore={product.safetyScore}
+                  climateScore={product.climateScore}
+                  valueScore={product.valueScore}
+                />
+              </div>
+
+              <p class="mt-3 text-xs font-semibold text-slate-500">
                 Spec: <span class="text-slate-800">{product.togOrSpec}</span> • Best For:{' '}
                 <span class="text-slate-800">{product.bestFor}</span>
               </p>
@@ -176,15 +223,17 @@ const schemaProducts = products.map((p) => ({
               </div>
             </div>
 
-            <a
-              href={product.amazonSearchUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener"
-              class="btn-3d-amber mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold"
-            >
-              <span>Check Latest Price on Amazon.in</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div class="mt-5">
+              <a
+                href={product.amazonSearchUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="btn-3d-amber inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold"
+              >
+                <span>Check Live Price &amp; Buyer Reviews on Amazon.in</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         ))}
       </div>
@@ -200,7 +249,7 @@ const schemaProducts = products.map((p) => ({
 
     <!-- Editorial Transparency Footer -->
     <aside class="mt-10 rounded-2xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-600">
-      <strong>Editorial &amp; Affiliate Note:</strong> All recommendations are compiled independently by the {SITE.teamName}. Links to Amazon.in include our affiliate tag; purchases made through them help keep our baby sleep calculators free. See our{' '}
+      <strong>Editorial &amp; Rating Transparency Note:</strong> Category illustrations depict representative product styles, and star ratings reflect independent Snuggles.in research scores (Safety, Indian Climate Fit, and Value)—not live Amazon.in buyer review averages, which change continuously. Links to Amazon.in include our affiliate tag. See our{' '}
       <a href="/affiliate-disclosure/" class="font-semibold text-[#2E6F65] underline">Affiliate Disclosure</a> and{' '}
       <a href="/medical-disclaimer/" class="font-semibold text-[#2E6F65] underline">Medical Disclaimer</a>.
     </aside>

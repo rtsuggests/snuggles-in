@@ -14,6 +14,11 @@ products:
     togOrSpec: "Firm Quilted Cotton • Breathable Dome Mesh"
     bestFor: "Dengue/malaria mosquito protection during supervised daytime rest"
     priceTier: "₹1,100–₹1,900"
+    image: "/images/products/baby-mosquito-bed.jpg"
+    editorialRating: 4.8
+    safetyScore: 4.8
+    climateScore: 4.9
+    valueScore: 4.8
     pros:
       - "Flat, firm quilted base avoids sink-in cushion hazards"
       - "Fine breathable mesh keeps mosquitoes out without trapping heat"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "Firm Flat Pad • Rigid Breathable Mesh Sides"
     bestFor: "Safe room-sharing beside parents’ bed (0–5 months)"
     priceTier: "₹4,500–₹9,500"
+    image: "/images/products/baby-mosquito-bed-alt.jpg"
+    editorialRating: 4.8
+    safetyScore: 4.9
+    climateScore: 4.8
+    valueScore: 4.6
     pros:
       - "Vertical breathable mesh walls instead of soft pillowy bolsters"
       - "Firm flat mattress board meets infant safe-sleep geometry"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "100% Cotton Cover • Removable Washable Pad"
     bestFor: "Awake tummy-time breaks & living-room supervised cuddles"
     priceTier: "₹1,600–₹2,600"
+    image: "/images/products/baby-mosquito-bed-alt.jpg"
+    editorialRating: 4.1
+    safetyScore: 3.6
+    climateScore: 4.5
+    valueScore: 4.4
     pros:
       - "Soft organic cotton fabric is gentle on sensitive newborn skin"
       - "Washable zip-off outer sleeve handles spit-ups easily"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "Fine Honeycomb Mesh • Full-Zip Access"
     bestFor: "Adding mosquito safety to any 120×60 or 130×70 cm wooden crib"
     priceTier: "₹650–₹1,200"
+    image: "/images/products/wooden-crib.jpg"
+    editorialRating: 4.7
+    safetyScore: 4.8
+    climateScore: 4.9
+    valueScore: 4.9
     pros:
       - "Locks cleanly over rigid crib rails with zero soft padding inside"
       - "Keeps baby on a certified firm crib mattress all night"

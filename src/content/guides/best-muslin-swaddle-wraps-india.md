@@ -14,6 +14,11 @@ products:
     togOrSpec: "110 × 110 cm • GOTS Organic Cotton"
     bestFor: "Daily summer swaddling, stroller shade & AC naps"
     priceTier: "₹1,200–₹2,200 (Pack)"
+    image: "/images/products/muslin-swaddle.jpg"
+    editorialRating: 4.9
+    safetyScore: 4.9
+    climateScore: 5.0
+    valueScore: 4.7
     pros:
       - "Pre-washed open-weave mulmul grows softer after every wash"
       - "Generous 110×110 cm square works even as baby grows past 5 kg"
@@ -27,6 +32,11 @@ products:
     togOrSpec: "0.5 TOG • Quiet Soft Hook-and-Loop"
     bestFor: "Tired new parents & strong Moro-reflex newborns"
     priceTier: "₹750–₹1,100"
+    image: "/images/products/sleeping-bag.jpg"
+    editorialRating: 4.8
+    safetyScore: 4.9
+    climateScore: 4.8
+    valueScore: 4.8
     pros:
       - "Snug wing flaps wrap in 15 seconds with zero loose cloth risk"
       - "Wide bell-bottom pouch protects healthy hip movement"
@@ -40,6 +50,11 @@ products:
     togOrSpec: "70% Bamboo + 30% Cotton • 115 × 115 cm"
     bestFor: "Mumbai, Chennai & non-AC daytime naps"
     priceTier: "₹900–₹1,400 (Pack of 2–3)"
+    image: "/images/products/muslin-swaddle.jpg"
+    editorialRating: 4.7
+    safetyScore: 4.8
+    climateScore: 4.9
+    valueScore: 4.8
     pros:
       - "Silky bamboo-cotton blend feels cool to the touch on sweaty skin"
       - "Oversized 115×115 cm dimensions wrap easily without pulling tight"
@@ -53,6 +68,11 @@ products:
     togOrSpec: "0.5–1.0 TOG • Stretch Cotton Knit"
     bestFor: "Babies who fight arms-down wraps & suck hands to self-soothe"
     priceTier: "₹850–₹1,600"
+    image: "/images/products/cotton-onesie.svg"
+    editorialRating: 4.5
+    safetyScore: 4.7
+    climateScore: 4.3
+    valueScore: 4.5
     pros:
       - "Allows natural arms-up sleep posture while calming startle jerks"
       - "Zero loose fabric and zero noisy Velcro rip sounds"
