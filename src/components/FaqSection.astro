@@ -1,0 +1,26 @@
+---
+import type { FaqItem } from './SchemaOrg.astro';
+
+interface Props {
+  heading?: string;
+  faqs: FaqItem[];
+}
+
+const { heading = 'Frequently Asked Questions', faqs } = Astro.props;
+---
+
+<section class="faq-accordion mt-12" aria-labelledby="faq-section-heading">
+  <h2 id="faq-section-heading" class="font-display text-2xl font-bold text-slate-900">
+    {heading}
+  </h2>
+  <div class="mt-5 space-y-3">
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.question}</summary>
+        <div class="border-t border-slate-100 px-5 pb-4 pt-3 text-sm leading-relaxed text-slate-700">
+          {faq.answer}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>

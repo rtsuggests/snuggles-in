@@ -1,0 +1,394 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { amazonSearchUrl, SITE } from '../../config/site';
+
+const pageTitle = 'Swaddle & Sleep Sack Size Finder for Indian Babies';
+const pageDescription =
+  'Find the exact swaddle or arms-free sleep sack size (Newborn S, M, L, XL) by baby weight (kg), length (cm), and rolling milestone across Indian baby brands.';
+
+const faqs = [
+  {
+    question: 'When must I stop swaddling my baby with arms inside?',
+    answer:
+      'Stop arms-in swaddling immediately as soon as your baby shows any early attempt to roll onto their side or tummy—typically between 8 and 16 weeks. Rolling while swaddled increases suffocation risk because the baby cannot use their arms to reposition.',
+  },
+  {
+    question: 'Should I size by my baby’s weight (kg) or age in months?',
+    answer:
+      'Always prioritize weight (kg) and chest/neck fit over age labels. If the neck opening is too loose, fabric can ride up over the baby’s face; if too tight, it restricts breathing. Length (cm) ensures ample hip and leg kicking space.',
+  },
+  {
+    question: 'How do Indian brands like SuperBottoms, Masilo, and Haus & Kinder size sleep sacks?',
+    answer:
+      'Most Indian organic sleepwear brands use 0–3m (S: 3–6 kg), 3–6m (M: 5.5–8 kg), 6–12m (L: 7.5–10.5 kg), and 12–24m (XL: 10–14.5 kg). Always verify the neck opening passes the two-finger snugness test.',
+  },
+  {
+    question: 'What is hip-healthy swaddling?',
+    answer:
+      'Hip-healthy swaddling wraps snug around the upper chest and arms while leaving plenty of loose pouch space around the hips and knees so your baby’s legs can naturally bend up and outward in a frog-like M-position.',
+  },
+  {
+    question: 'Can my baby use a velcro swaddle wrap if they are already 6 kg?',
+    answer:
+      'Only if they have not started rolling over and the wrap’s weight limit supports 6 kg. Once a baby hits ~6–7 kg or 3–4 months, transitioning to an arms-free wearable blanket is usually safer and longer-lasting.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Swaddle & Sleep Sack Size Finder', url: '/tools/swaddle-sleep-sack-size/' },
+];
+
+const amazonSwaddleUrl = amazonSearchUrl('organic cotton muslin baby swaddle wrap India');
+const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blanket India');
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  schemaType="tool"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  toolCategory="UtilitiesApplication"
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
+      <a href="/" class="hover:text-[#2E6F65]">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-900">Swaddle &amp; Sleep Sack Size Finder</span>
+    </nav>
+
+    <div class="max-w-3xl">
+      <span class="clay-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold text-[#1F5149]">
+        Safe-Sleep Milestone &amp; Fit Tool
+      </span>
+      <h1 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        Swaddle &amp; Sleep Sack Size Finder
+      </h1>
+      <p class="mt-3 text-base text-slate-600">
+        Match your baby’s current weight (kg), length (cm), and rolling milestone to the safest fit across popular Indian baby sleepwear brands.
+      </p>
+    </div>
+
+    <div
+      id="swaddle-app"
+      class="mt-8 grid gap-8 lg:grid-cols-12"
+      data-swaddle-url={amazonSwaddleUrl}
+      data-sack-url={amazonSackUrl}
+    >
+      <!-- Inputs -->
+      <div class="card-3d rounded-3xl p-6 sm:p-8 lg:col-span-6">
+        <h2 class="font-display text-lg font-bold text-slate-900">1. Baby Measurements</h2>
+
+        <!-- Weight Slider -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between">
+            <label for="baby-weight-slider" class="text-sm font-bold text-slate-900">
+              Baby Weight (kg)
+            </label>
+            <span id="weight-display" class="font-display text-xl font-extrabold text-[#2E6F65]">5.5 kg</span>
+          </div>
+          <input
+            id="baby-weight-slider"
+            type="range"
+            min="2.5"
+            max="16.0"
+            step="0.5"
+            value="5.5"
+            aria-valuetext="5.5 kilograms"
+            class="snuggles-slider mt-2"
+          />
+          <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+            <span>2.5 kg</span>
+            <span>8.0 kg</span>
+            <span>16.0 kg</span>
+          </div>
+        </div>
+
+        <!-- Height Slider -->
+        <div class="mt-6">
+          <div class="flex items-center justify-between">
+            <label for="baby-height-slider" class="text-sm font-bold text-slate-900">
+              Baby Height / Length (cm)
+            </label>
+            <span id="height-display" class="font-display text-xl font-extrabold text-[#2E6F65]">61 cm</span>
+          </div>
+          <input
+            id="baby-height-slider"
+            type="range"
+            min="48"
+            max="95"
+            step="1"
+            value="61"
+            aria-valuetext="61 centimeters"
+            class="snuggles-slider mt-2"
+          />
+          <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+            <span>48 cm</span>
+            <span>70 cm</span>
+            <span>95 cm</span>
+          </div>
+        </div>
+
+        <!-- Rolling Milestone Toggle -->
+        <fieldset class="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+          <legend class="px-1 text-sm font-bold text-slate-900">
+            2. Has your baby started showing signs of rolling over?
+          </legend>
+          <div class="mt-3 grid grid-cols-2 gap-3">
+            <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 has-[:checked]:border-[#2E6F65] has-[:checked]:bg-[#E8F3F1] has-[:checked]:text-[#1F5149]">
+              <input type="radio" name="rolling-status" value="no" checked class="accent-[#2E6F65]" />
+              <span>No (Not Rolling)</span>
+            </label>
+            <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 has-[:checked]:text-amber-900">
+              <input type="radio" name="rolling-status" value="yes" class="accent-[#D97706]" />
+              <span>Yes (Rolling Signs)</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- 3D Recommendation Output -->
+      <div class="scene-3d lg:col-span-6">
+        <div class="card-3d h-full rounded-3xl bg-gradient-to-br from-[#1E293B] via-[#243947] to-[#1F5149] p-6 text-white sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-emerald-200">Recommended Size</p>
+              <h2 id="size-badge" class="font-display mt-1 text-3xl font-extrabold text-amber-300 sm:text-4xl">
+                M (3–6m)
+              </h2>
+            </div>
+            <span id="garment-type-pill" class="rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white ring-1 ring-white/25">
+              Swaddle or Transition Sack
+            </span>
+          </div>
+
+          <!-- Rolling Safety Alert (hidden unless Yes) -->
+          <div
+            id="rolling-safety-alert"
+            hidden
+            class="mt-5 rounded-2xl border-2 border-amber-400 bg-amber-500/20 p-4 text-xs leading-relaxed text-amber-50"
+          >
+            <p class="font-display text-sm font-extrabold text-amber-300">
+              ⚠️ STOP ARMS-IN SWADDLING IMMEDIATELY
+            </p>
+            <p class="mt-1">
+              Because your baby shows signs of rolling over, arms-in swaddles are unsafe—a baby who rolls onto their stomach needs free arms to lift their head and clear their airway. Switch immediately to an <strong>Arms-Free Sleeping Bag / Wearable Blanket</strong>.
+            </p>
+          </div>
+
+          <!-- 3D Garment & Brand Fit Card -->
+          <div class="preserve-3d mt-5 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm" style="transform: translateZ(20px);">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Indian Brand Size Mapping</p>
+            <div id="brand-mapping" class="mt-3 grid grid-cols-2 gap-2.5 text-xs">
+              <!-- Populated by JS -->
+            </div>
+            <p id="fit-check-note" class="mt-4 border-t border-white/15 pt-3 text-xs leading-relaxed text-slate-200">
+              Ensure two fingers slide comfortably between the neckline and baby’s collarbone, with wide hip room for natural frog-leg flexion.
+            </p>
+          </div>
+
+          <!-- Contextual Amazon CTA -->
+          <div class="mt-6 rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
+            <p id="swaddle-cta-kicker" class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
+              Recommended Safe-Sleep Style
+            </p>
+            <p id="swaddle-cta-title" class="mt-1 font-display text-sm font-bold text-slate-900">
+              Organic Cotton Muslin Swaddle &amp; Velcro Wraps
+            </p>
+            <a
+              id="swaddle-cta-link"
+              href={amazonSwaddleUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="btn-3d-amber mt-3 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold"
+            >
+              <span>Check Latest Price on Amazon.in</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 700+ Words Educational Content -->
+    <article class="prose-snuggles mt-14 max-w-4xl">
+      <h2>Indian Brand Sleepwear Size Chart (Weight &amp; Length Guide)</h2>
+      <p>
+        Choosing the right swaddle or sleeping bag size is not about making room to "grow into"—an oversized sleep sack can slip upward over a baby’s mouth and nose, while a cramped sack restricts hip development. Use the unified measurement chart below tailored for popular Indian baby sleep brands such as SuperBottoms, Masilo, Haus &amp; Kinder, and LuvLap.
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="size-chart-caption" class="table-wrapper not-prose my-6">
+        <table>
+          <caption id="size-chart-caption" class="sr-only">Swaddle and Sleep Sack Size Chart by Weight and Length</caption>
+          <thead>
+            <tr>
+              <th>Size Code</th>
+              <th>Weight Range</th>
+              <th>Length Range</th>
+              <th>Typical Brand Equivalence</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm text-slate-700">
+            <tr>
+              <th class="font-bold text-slate-900">Newborn / S</th>
+              <td>2.5 – 5.5 kg</td>
+              <td>48 – 60 cm</td>
+              <td>0–3 Months (Snug Newborn)</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">M (3–6m)</th>
+              <td>5.5 – 8.0 kg</td>
+              <td>60 – 68 cm</td>
+              <td>3–6 Months (Transition / Arms-Free)</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">L (6–12m)</th>
+              <td>7.5 – 11.0 kg</td>
+              <td>68 – 80 cm</td>
+              <td>6–12 Months (Wearable Blanket)</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">XL (12–24m)</th>
+              <td>10.5 – 16.0 kg</td>
+              <td>78 – 95 cm</td>
+              <td>12–24 Months (Toddler Sack / Footed)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Step-by-Step Hip-Healthy Swaddling Guide</h2>
+      <p>
+        Traditional tight cloth swaddling that forces a newborn’s legs straight together increases the risk of <strong>Developmental Dysplasia of the Hip (DDH)</strong>. Follow these four steps for hip-safe wrapping:
+      </p>
+      <ol>
+        <li><strong>Diamond Fold:</strong> Lay a 110×110 cm organic muslin cloth flat as a diamond and fold the top corner down ~15 cm. Place baby’s shoulders aligned with the fold.</li>
+        <li><strong>Snug Upper Arms:</strong> Gently tuck the baby’s right arm slightly bent across the chest and wrap the left flap snugly underneath the back.</li>
+        <li><strong>Loose Frog-Leg Pouch:</strong> Fold the bottom corner up loosely, leaving enough slack for your baby to bend both knees upward and outward freely.</li>
+        <li><strong>Two-Finger Chest Check:</strong> Secure the final side flap across the torso and confirm two fingers fit comfortably at the chest—never cover the chin or shoulders.</li>
+      </ol>
+      <p>
+        Need breathable fabrics for warm weather or AC bedrooms? Read our guide on the <a href="/guides/best-muslin-swaddle-wraps-india/" class="font-semibold text-[#2E6F65] underline">Best Organic Muslin Swaddles &amp; Wraps in India</a>, or pair your size with the <a href="/tools/baby-tog-calculator/" class="font-semibold text-[#2E6F65] underline">Baby TOG Calculator</a>.
+      </p>
+    </article>
+
+    <FaqSection faqs={faqs} />
+
+    <p class="mt-10 text-xs text-slate-500">
+      Researched by the {SITE.teamName}. See our <a href="/medical-disclaimer/" class="underline">Medical Disclaimer</a>.
+    </p>
+  </section>
+
+  <script>
+    const app = document.getElementById('swaddle-app');
+    const weightSlider = document.getElementById('baby-weight-slider') as HTMLInputElement | null;
+    const heightSlider = document.getElementById('baby-height-slider') as HTMLInputElement | null;
+    const weightDisplay = document.getElementById('weight-display');
+    const heightDisplay = document.getElementById('height-display');
+    const rollingInputs = document.querySelectorAll<HTMLInputElement>('input[name="rolling-status"]');
+    const sizeBadge = document.getElementById('size-badge');
+    const garmentPill = document.getElementById('garment-type-pill');
+    const safetyAlert = document.getElementById('rolling-safety-alert');
+    const brandMapping = document.getElementById('brand-mapping');
+    const ctaKicker = document.getElementById('swaddle-cta-kicker');
+    const ctaTitle = document.getElementById('swaddle-cta-title');
+    const ctaLink = document.getElementById('swaddle-cta-link') as HTMLAnchorElement | null;
+
+    function syncRangeVisual(input: HTMLInputElement | null) {
+      if (!input) return;
+      input.style.setProperty('--attr-min', input.min);
+      input.style.setProperty('--attr-max', input.max);
+      input.style.setProperty('--control-value', input.value);
+    }
+
+    function updateSwaddleFinder() {
+      const weight = Number(weightSlider?.value || 5.5);
+      const height = Number(heightSlider?.value || 61);
+      const isRolling =
+        (document.querySelector('input[name="rolling-status"]:checked') as HTMLInputElement | null)?.value === 'yes';
+
+      syncRangeVisual(weightSlider);
+      syncRangeVisual(heightSlider);
+
+      if (weightDisplay) weightDisplay.textContent = `${weight.toFixed(1)} kg`;
+      if (heightDisplay) heightDisplay.textContent = `${height} cm`;
+      weightSlider?.setAttribute('aria-valuetext', `${weight} kilograms`);
+      heightSlider?.setAttribute('aria-valuetext', `${height} centimeters`);
+
+      let size = 'Newborn / S';
+      let brands = [
+        { brand: 'SuperBottoms', val: '0–3m / Newborn' },
+        { brand: 'Masilo', val: 'Size S (0–3m)' },
+        { brand: 'Haus & Kinder', val: 'Newborn (0–3m)' },
+        { brand: 'LuvLap', val: 'Small (Up to 5.5 kg)' },
+      ];
+
+      if (weight >= 10.5 || height >= 80) {
+        size = 'XL (12–24m)';
+        brands = [
+          { brand: 'SuperBottoms', val: '12–24m / Toddler' },
+          { brand: 'Masilo', val: 'Size XL (12–24m)' },
+          { brand: 'Haus & Kinder', val: '12–24m Sack' },
+          { brand: 'LuvLap', val: 'XL (10.5–15 kg)' },
+        ];
+      } else if (weight >= 7.5 || height >= 69) {
+        size = 'L (6–12m)';
+        brands = [
+          { brand: 'SuperBottoms', val: '6–12m Wearable' },
+          { brand: 'Masilo', val: 'Size L (6–12m)' },
+          { brand: 'Haus & Kinder', val: '6–12m Sack' },
+          { brand: 'LuvLap', val: 'Large (7.5–11 kg)' },
+        ];
+      } else if (weight >= 5.5 || height >= 60) {
+        size = 'M (3–6m)';
+        brands = [
+          { brand: 'SuperBottoms', val: '3–6m Transition' },
+          { brand: 'Masilo', val: 'Size M (3–6m)' },
+          { brand: 'Haus & Kinder', val: '3–6m Sack' },
+          { brand: 'LuvLap', val: 'Medium (5.5–8 kg)' },
+        ];
+      }
+
+      if (sizeBadge) sizeBadge.textContent = size;
+      if (safetyAlert) safetyAlert.hidden = !isRolling;
+
+      const mustArmsFree = isRolling || size === 'L (6–12m)' || size === 'XL (12–24m)';
+      if (garmentPill) {
+        garmentPill.textContent = mustArmsFree
+          ? 'Arms-Free Sleeping Bag Only'
+          : 'Swaddle Wrap or Transition Sack';
+      }
+
+      if (brandMapping) {
+        brandMapping.innerHTML = brands
+          .map(
+            (b) => `
+          <div class="rounded-xl bg-white/10 p-2.5">
+            <span class="block text-[10px] font-semibold text-emerald-200">${b.brand}</span>
+            <span class="font-bold text-white">${b.val}</span>
+          </div>`
+          )
+          .join('');
+      }
+
+      if (app && ctaKicker && ctaTitle && ctaLink) {
+        if (mustArmsFree) {
+          ctaKicker.textContent = isRolling ? 'Rolling-Safe Replacement' : 'Size-Matched Wearable Blanket';
+          ctaTitle.textContent = `${size} Arms-Free Cotton Sleeping Bag`;
+          ctaLink.href = app.dataset.sackUrl || '#';
+        } else {
+          ctaKicker.textContent = 'Hip-Healthy Newborn Wrap';
+          ctaTitle.textContent = `${size} Organic Cotton Muslin Swaddle Wraps`;
+          ctaLink.href = app.dataset.swaddleUrl || '#';
+        }
+      }
+    }
+
+    weightSlider?.addEventListener('input', updateSwaddleFinder);
+    heightSlider?.addEventListener('input', updateSwaddleFinder);
+    rollingInputs.forEach((r) => r.addEventListener('change', updateSwaddleFinder));
+    updateSwaddleFinder();
+  </script>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Affiliate Disclosure', url: '/affiliate-disclosure/' },
+];
+---
+
+<BaseLayout
+  title="Affiliate Disclosure"
+  description="Full disclosure of Snuggles.in participation in the Amazon.in Associates Program and how affiliate commissions support free parenting calculators."
+  schemaType="page"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
+      <a href="/" class="hover:text-[#2E6F65]">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-900">Affiliate Disclosure</span>
+    </nav>
+
+    <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Affiliate &amp; Advertising Disclosure
+    </h1>
+    <p class="mt-3 text-xs font-semibold text-slate-500">Last Updated: November 2026 • {SITE.domain}</p>
+
+    <div class="prose-snuggles mt-8">
+      <h2>Amazon Associates Program Statement</h2>
+      <p>
+        <strong>Snuggles.in (Snuggles India)</strong> is a participant in the <strong>Amazon Associates Program (Amazon.in)</strong>, an affiliate advertising program designed to provide a means for independent sites to earn advertising fees by advertising and linking to Amazon.in.
+      </p>
+      <p>
+        When you click on outbound shopping links labeled <em>"Check Latest Price on Amazon.in"</em> or similar commercial links across our tools and buying guides, a tracking tag (<code>{SITE.amazonAffiliateTag}</code>) identifies that you arrived from Snuggles.in. If you complete a qualifying purchase on Amazon.in, we earn a modest affiliate commission.
+      </p>
+
+      <h2>Zero Extra Cost &amp; Zero Influence on Rankings</h2>
+      <ul>
+        <li><strong>Same Price for You:</strong> Using an affiliate link never increases the price you pay on Amazon.in. Your discounts, Prime shipping, and return protections remain identical.</li>
+        <li><strong>Editorial Independence:</strong> Brands and sellers cannot pay to be included, ranked higher, or have safety drawbacks removed from our guides. When a category poses safety concerns—such as padded baby nests for overnight sleep or narrow-seat carriers—we state those warnings prominently even when those products are sold on Amazon.in.</li>
+        <li><strong>Funding Free Tools:</strong> Affiliate earnings and display advertising directly pay for our web hosting, research time, and continued free access to our TOG Calculator, Swaddle Size Finder, White Noise Player, and Crib Fit Checker.</li>
+      </ul>
+
+      <h2>Link Labeling</h2>
+      <p>
+        All outbound affiliate product links on Snuggles.in carry standard <code>rel="nofollow sponsored noopener"</code> attributes in accordance with search engine guidelines and transparent publishing practices. Questions regarding our partnerships can be directed to <a href={`mailto:${SITE.email}`} class="font-semibold text-[#2E6F65] underline">{SITE.email}</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

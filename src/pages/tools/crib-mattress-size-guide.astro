@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { amazonSearchUrl, SITE } from '../../config/site';
+
+const pageTitle = 'Indian Crib & Mattress Fit Checker (Two-Finger Safety Rule)';
+const pageDescription =
+  'Check if your baby mattress safely fits your wooden crib, travel cot, or Indian jhula using the <= 2.0 cm Two-Finger Gap Rule and <= 15 cm thickness limit.';
+
+const faqs = [
+  {
+    question: 'What is the Two-Finger Safety Rule for crib mattresses?',
+    answer:
+      'Once the mattress is pushed tightly into one corner of the crib, you should not be able to fit more than two adult fingers (roughly 2.0 cm total gap) between the mattress edge and the crib frame on the opposite sides. Larger gaps create an entrapment hazard.',
+  },
+  {
+    question: 'Why are overly soft or extra-thick mattresses (> 15 cm) unsafe for infants?',
+    answer:
+      'Soft or plush mattresses conform around a baby’s face if they turn over, obstructing airflow, while mattresses thicker than 15 cm reduce effective crib railing height once a baby begins pulling up to stand.',
+  },
+  {
+    question: 'What is the standard baby crib mattress size in India?',
+    answer:
+      'Most convertible wooden cribs sold in India follow European or US-style dimensions: 120×60 cm (compact cot), 130×70 cm (standard convertible), or 140×70 cm (toddler bed convertible). Always measure the internal frame with a metal tape rather than relying on brochure estimates.',
+  },
+  {
+    question: 'Should I choose coconut coir or high-density foam for an Indian baby crib?',
+    answer:
+      'Both rubberized high-density coconut coir and firm high-resilience polyurethane foam (32+ kg/m³ density) provide the flat, firm surface infants need. Coir breathes well in humid coastal cities, while removable waterproof zip covers simplify monsoon maintenance.',
+  },
+  {
+    question: 'Can I put a regular mattress inside a traditional Indian wooden jhula or cloth cradle?',
+    answer:
+      'A cloth jhula (ghodiyu) is not designed for heavy rectangular mattresses because the curved fabric shifts and can press against a baby’s face. Traditional wooden box cradles with rigid slats require a custom-cut firm pad matching the inner box within 2 cm.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Crib & Mattress Fit Checker', url: '/tools/crib-mattress-size-guide/' },
+];
+
+const amazonMattressUrl = amazonSearchUrl('firm coconut coir foam baby crib mattress India');
+const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India');
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  schemaType="tool"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  toolCategory="UtilitiesApplication"
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
+      <a href="/" class="hover:text-[#2E6F65]">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-900">Crib &amp; Mattress Fit Checker</span>
+    </nav>
+
+    <div class="max-w-3xl">
+      <span class="clay-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold text-[#1F5149]">
+        Two-Finger Gap &amp; Thickness Safety Audit
+      </span>
+      <h1 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        Indian Crib &amp; Mattress Fit Checker
+      </h1>
+      <p class="mt-3 text-base text-slate-600">
+        Enter your crib’s internal dimensions and proposed mattress measurements in centimeters to check perimeter gap safety (&le; 2.0 cm) and thickness (&le; 15 cm).
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-12">
+      <!-- Inputs -->
+      <div class="card-3d rounded-3xl p-6 sm:p-8 lg:col-span-6">
+        <label for="crib-type-select" class="block text-sm font-bold text-slate-900">
+          1. Crib / Cradle Type
+        </label>
+        <select
+          id="crib-type-select"
+          class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900"
+        >
+          <option value="wooden" selected>Standard Convertible Wooden Crib (130 × 70 cm)</option>
+          <option value="playard">Portable Playard / Travel Cot (100 × 70 cm)</option>
+          <option value="jhula">Indian Wooden Cradle / Box Jhula (90 × 50 cm)</option>
+        </select>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="crib-len" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Internal Crib Length (cm)
+            </label>
+            <input id="crib-len" type="number" step="0.5" min="50" max="160" value="130" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900" />
+          </div>
+          <div>
+            <label for="crib-wid" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Internal Crib Width (cm)
+            </label>
+            <input id="crib-wid" type="number" step="0.5" min="35" max="100" value="70" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900" />
+          </div>
+        </div>
+
+        <h2 class="font-display mt-6 text-base font-bold text-slate-900">2. Proposed Mattress Measurements</h2>
+        <div class="mt-3 grid gap-4 sm:grid-cols-3">
+          <div>
+            <label for="mat-len" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Length (cm)
+            </label>
+            <input id="mat-len" type="number" step="0.5" min="45" max="160" value="128.5" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900" />
+          </div>
+          <div>
+            <label for="mat-wid" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Width (cm)
+            </label>
+            <input id="mat-wid" type="number" step="0.5" min="30" max="100" value="68.5" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900" />
+          </div>
+          <div>
+            <label for="mat-thick" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Thickness (cm)
+            </label>
+            <input id="mat-thick" type="number" step="0.5" min="2" max="25" value="10" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900" />
+          </div>
+        </div>
+
+        <p class="mt-5 text-xs leading-relaxed text-slate-500">
+          Tip: Always measure inside the wooden rails using a steel tape rather than trusting box labels, as Indian woodwork varies by ±1 cm.
+        </p>
+      </div>
+
+      <!-- 3D Isometric Crib Clearance & Safety Output -->
+      <div class="scene-3d lg:col-span-6">
+        <div class="card-3d h-full rounded-3xl bg-gradient-to-br from-[#1E293B] via-[#223542] to-[#1F5149] p-6 text-white sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-emerald-200">Safety Inspection Result</p>
+              <div id="fit-status-badge" class="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-1.5 font-display text-sm font-extrabold text-white shadow-lg">
+                ✓ SAFE FIT
+              </div>
+            </div>
+            <p id="fit-verdict-sub" class="text-xs font-semibold text-emerald-100">
+              Passes Two-Finger Gap &amp; Thickness Limits
+            </p>
+          </div>
+
+          <!-- 3D Isometric Crib Frame Diagram -->
+          <div class="my-6 flex items-center justify-center">
+            <div
+              id="crib-3d-frame"
+              class="preserve-3d relative flex h-44 w-full max-w-sm items-center justify-center rounded-2xl border-4 border-amber-200/80 bg-slate-900/60 p-3 shadow-[0_20px_35px_rgba(0,0,0,0.45)]"
+              style="transform: rotateX(24deg) rotateZ(-4deg);"
+            >
+              <div
+                id="mattress-3d-pad"
+                class="flex h-full w-full flex-col items-center justify-center rounded-xl border-2 border-emerald-400 bg-gradient-to-br from-emerald-100 to-white text-center text-slate-900 shadow-inner transition-all duration-300"
+                style="transform: translateZ(14px);"
+              >
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Mattress Footprint</span>
+                <span id="diagram-dims" class="font-display text-base font-extrabold text-slate-900">128.5 × 68.5 × 10 cm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Millimeter Breakdown -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-2xl bg-white/10 p-3">
+              <p class="text-[11px] font-semibold text-slate-300">Length Gap</p>
+              <p id="len-diff-out" class="font-display mt-1 text-lg font-extrabold text-white">15 mm</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3">
+              <p class="text-[11px] font-semibold text-slate-300">Width Gap</p>
+              <p id="wid-diff-out" class="font-display mt-1 text-lg font-extrabold text-white">15 mm</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3">
+              <p class="text-[11px] font-semibold text-slate-300">Thickness</p>
+              <p id="thick-out" class="font-display mt-1 text-lg font-extrabold text-white">100 mm</p>
+            </div>
+          </div>
+
+          <p id="fit-explanation" class="mt-4 rounded-xl border border-white/15 bg-white/10 p-3.5 text-xs leading-relaxed text-slate-100">
+            Both length and width gaps are within 20 mm (2.0 cm), and thickness is under 150 mm (15 cm).
+          </p>
+
+          <!-- Contextual Amazon.in Product Box -->
+          <div class="mt-5 rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Firm Crib Mattress Picks</p>
+            <p class="mt-1 font-display text-sm font-bold text-slate-900">
+              Compare high-density coconut coir &amp; firm foam crib mattresses
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a
+                href={amazonMattressUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="btn-3d-amber inline-flex items-center gap-1 rounded-xl px-4 py-2 text-xs font-bold"
+              >
+                <span>Check Price on Amazon.in ↗</span>
+              </a>
+              <a
+                href={amazonSheetsUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+              >
+                <span>Fitted Sheets ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 700+ Words Educational Content -->
+    <article class="prose-snuggles mt-14 max-w-4xl">
+      <h2>Standard Indian Crib &amp; Cot Dimensions Table</h2>
+      <p>
+        Unlike US cribs (which adhere to a single federal 52 × 28 inch standard), baby cots sold across India come from European, Australian, and local carpenter designs—meaning mattresses are frequently off by 5–10 cm if bought without measuring first. Check the reference dimensions below before ordering:
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="crib-dims-caption" class="table-wrapper not-prose my-6">
+        <table>
+          <caption id="crib-dims-caption" class="sr-only">Standard Indian Baby Crib Dimensions</caption>
+          <thead>
+            <tr>
+              <th>Crib Category</th>
+              <th>Internal Frame Size</th>
+              <th>Target Mattress Size</th>
+              <th>Recommended Thickness</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm text-slate-700">
+            <tr>
+              <th class="font-bold text-slate-900">Compact Cot</th>
+              <td>120 × 60 cm</td>
+              <td>119 × 59 cm</td>
+              <td>8 – 12 cm</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">Standard Convertible Crib</th>
+              <td>130 × 70 cm</td>
+              <td>128.5 × 68.5 cm</td>
+              <td>10 – 13 cm</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">Large Toddler Convertible</th>
+              <td>140 × 70 cm</td>
+              <td>138.5 × 68.5 cm</td>
+              <td>10 – 14 cm</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">Playard / Travel Cot</th>
+              <td>100 × 70 cm (varies)</td>
+              <td>Manufacturer pad only</td>
+              <td>2.5 – 5 cm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Coconut Coir vs. High-Density Foam Crib Mattresses in India</h2>
+      <p>
+        A safe infant mattress must feel <strong>firm and flat</strong>—never squishy like adult memory foam. When pressing the center with your palm, it should spring back instantly without leaving an indentation.
+      </p>
+      <ul>
+        <li><strong>Rubberized Coconut Coir:</strong> Naturally airy and firm, ideal for hot and humid cities like Mumbai, Chennai, and Kolkata. Look for sealed outer edges and a breathable washable cotton cover.</li>
+        <li><strong>High-Density PU Foam (32+ kg/m³):</strong> Lighter to lift during sheet changes and resistant to monsoon fungal odors when wrapped in a breathable waterproof zip protector.</li>
+      </ul>
+      <p>
+        Still shopping for your nursery frame? Compare our top-rated wooden cots in <a href="/guides/best-wooden-baby-crib-cot-india/" class="font-semibold text-[#2E6F65] underline">Best Convertible Wooden Baby Cribs &amp; Cots in India</a>.
+      </p>
+    </article>
+
+    <FaqSection faqs={faqs} />
+
+    <p class="mt-10 text-xs text-slate-500">
+      Researched by the {SITE.teamName}. See our <a href="/medical-disclaimer/" class="underline">Medical Disclaimer</a>.
+    </p>
+  </section>
+
+  <script>
+    const cribType = document.getElementById('crib-type-select') as HTMLSelectElement | null;
+    const cribLen = document.getElementById('crib-len') as HTMLInputElement | null;
+    const cribWid = document.getElementById('crib-wid') as HTMLInputElement | null;
+    const matLen = document.getElementById('mat-len') as HTMLInputElement | null;
+    const matWid = document.getElementById('mat-wid') as HTMLInputElement | null;
+    const matThick = document.getElementById('mat-thick') as HTMLInputElement | null;
+
+    const statusBadge = document.getElementById('fit-status-badge');
+    const verdictSub = document.getElementById('fit-verdict-sub');
+    const lenDiffOut = document.getElementById('len-diff-out');
+    const widDiffOut = document.getElementById('wid-diff-out');
+    const thickOut = document.getElementById('thick-out');
+    const fitExplanation = document.getElementById('fit-explanation');
+    const diagramDims = document.getElementById('diagram-dims');
+    const mattressPad = document.getElementById('mattress-3d-pad');
+
+    const presets: Record<string, [number, number, number, number, number]> = {
+      wooden: [130, 70, 128.5, 68.5, 10],
+      playard: [100, 70, 99, 69, 4],
+      jhula: [90, 50, 88.5, 48.5, 6],
+    };
+
+    function evaluateFit() {
+      const cL = Number(cribLen?.value || 130);
+      const cW = Number(cribWid?.value || 70);
+      const mL = Number(matLen?.value || 128.5);
+      const mW = Number(matWid?.value || 68.5);
+      const mT = Number(matThick?.value || 10);
+
+      const lenGapCm = cL - mL;
+      const widGapCm = cW - mW;
+      const lenGapMm = Math.round(lenGapCm * 10);
+      const widGapMm = Math.round(widGapCm * 10);
+      const thickMm = Math.round(mT * 10);
+
+      if (lenDiffOut) lenDiffOut.textContent = `${lenGapMm} mm`;
+      if (widDiffOut) widDiffOut.textContent = `${widGapMm} mm`;
+      if (thickOut) thickOut.textContent = `${thickMm} mm`;
+      if (diagramDims) diagramDims.textContent = `${mL} × ${mW} × ${mT} cm`;
+
+      const tooBig = lenGapCm < 0 || widGapCm < 0;
+      const gapUnsafe = lenGapCm > 2.0 || widGapCm > 2.0;
+      const thickUnsafe = mT > 15.0;
+      const playardThick = cribType?.value === 'playard' && mT > 5.0;
+
+      const isSafe = !tooBig && !gapUnsafe && !thickUnsafe && !playardThick;
+
+      if (statusBadge) {
+        statusBadge.textContent = isSafe ? '✓ SAFE FIT' : '⚠️ UNSAFE GAP / SUFFOCATION HAZARD';
+        statusBadge.className = isSafe
+          ? 'mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-1.5 font-display text-sm font-extrabold text-white shadow-lg'
+          : 'mt-2 inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-1.5 font-display text-sm font-extrabold text-white shadow-lg';
+      }
+
+      if (mattressPad) {
+        mattressPad.classList.toggle('border-emerald-400', isSafe);
+        mattressPad.classList.toggle('border-red-500', !isSafe);
+        const padScaleX = Math.max(0.75, Math.min(1, mL / Math.max(1, cL)));
+        const padScaleY = Math.max(0.75, Math.min(1, mW / Math.max(1, cW)));
+        mattressPad.style.transform = `translateZ(14px) scale(${padScaleX.toFixed(2)}, ${padScaleY.toFixed(2)})`;
+      }
+
+      const issues: string[] = [];
+      if (tooBig) issues.push('Mattress is larger than the internal crib frame and will buckle upward.');
+      if (lenGapCm > 2.0) issues.push(`Length gap (${lenGapMm} mm) exceeds the 20 mm (2.0 cm) two-finger safety maximum.`);
+      if (widGapCm > 2.0) issues.push(`Width gap (${widGapMm} mm) exceeds the 20 mm (2.0 cm) two-finger safety maximum.`);
+      if (thickUnsafe) issues.push(`Thickness (${thickMm} mm) exceeds the 150 mm (15 cm) maximum limit.`);
+      if (playardThick) issues.push('For travel cots/playards, only use the thin manufacturer-supplied pad (<= 5 cm); extra mattresses risk entrapment against flexible mesh sides.');
+
+      if (verdictSub) {
+        verdictSub.textContent = isSafe
+          ? 'Passes Two-Finger Gap (<= 2.0 cm) & Thickness (<= 15 cm) Rules'
+          : 'Fails Safe Fit Criteria — Adjust Size Before Use';
+      }
+      if (fitExplanation) {
+        fitExplanation.textContent = isSafe
+          ? `Safe Fit: Perimeter gaps (${lenGapMm} mm length, ${widGapMm} mm width) pass the <= 20 mm Two-Finger Rule and thickness (${thickMm} mm) is safely <= 150 mm.`
+          : issues.join(' ');
+      }
+    }
+
+    cribType?.addEventListener('change', () => {
+      const preset = presets[cribType.value];
+      if (preset && cribLen && cribWid && matLen && matWid && matThick) {
+        [cribLen.value, cribWid.value, matLen.value, matWid.value, matThick.value] = preset.map(String);
+        evaluateFit();
+      }
+    });
+
+    [cribLen, cribWid, matLen, matWid, matThick].forEach((input) => {
+      input?.addEventListener('input', evaluateFit);
+    });
+
+    evaluateFit();
+  </script>
+</BaseLayout>

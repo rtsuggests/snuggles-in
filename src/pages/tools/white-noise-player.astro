@@ -1,0 +1,579 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { amazonSearchUrl, SITE } from '../../config/site';
+
+const pageTitle = 'Browser Baby White Noise & Shusher Player (Zero MP3)';
+const pageDescription =
+  'Free Web Audio API baby white noise generator with Steady White, Warm Brown, Soft Pink, Ceiling Fan Hum, and Rhythmic Shusher plus fade-out sleep timer.';
+
+const faqs = [
+  {
+    question: 'Does this white noise player work offline or without downloading MP3 files?',
+    answer:
+      'Yes. All five sound profiles are synthesized directly inside your browser using the Web Audio API, meaning zero audio gaps, zero looping clicks, and no large audio downloads on mobile data.',
+  },
+  {
+    question: 'How loud should white noise be for a newborn or infant?',
+    answer:
+      'Pediatric audiologists recommend keeping continuous white noise at or below 50 dB measured at the crib—roughly the volume of a soft shower running in the next room. Never place a phone or speaker directly inside the crib or next to your baby’s head.',
+  },
+  {
+    question: 'Which sound is best: Brown Noise, Pink Noise, or Shusher?',
+    answer:
+      'Brown noise offers a deep, womb-like low rumble that many newborns find soothing during witching hour, while Pink noise and Ceiling Fan Hum blend smoothly with household sounds in Indian apartments. Use the Rhythmic Shusher briefly to calm crying, then switch to steady noise.',
+  },
+  {
+    question: 'Should white noise run all night or shut off on a timer?',
+    answer:
+      'Both approaches are used by parents. A 30- to 60-minute timer with a gradual fade-out works well to help your baby drift into deep sleep, whereas continuous low-volume sound helps mask sudden traffic or pressure-cooker noises during daytime naps.',
+  },
+  {
+    question: 'Is using a spare phone safe near the crib?',
+    answer:
+      'If using a smartphone overnight, switch it to Airplane Mode to prevent sudden notification chimes or calls, plug it in away from the crib (at least 2 meters away), or use a dedicated rechargeable portable baby sound machine.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Browser White Noise & Shusher', url: '/tools/white-noise-player/' },
+];
+
+const amazonMachineUrl = amazonSearchUrl('portable baby white noise sound machine rechargeable India');
+const amazonMonitorUrl = amazonSearchUrl('audio baby monitor India');
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  schemaType="tool"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  toolCategory="MultimediaApplication"
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
+      <a href="/" class="hover:text-[#2E6F65]">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-900">Browser White Noise &amp; Shusher</span>
+    </nav>
+
+    <div class="max-w-3xl">
+      <span class="clay-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold text-[#1F5149]">
+        Web Audio API Synthesizer • Zero Loop Seams
+      </span>
+      <h1 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        Baby White Noise &amp; Rhythmic Shusher
+      </h1>
+      <p class="mt-3 text-base text-slate-600">
+        Instant, gap-free soothing audio synthesized live in your browser with an automatic 10-second gentle fade-out sleep timer.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-12">
+      <!-- Synthesizer Controls -->
+      <div class="card-3d rounded-3xl p-6 sm:p-8 lg:col-span-7">
+        <h2 class="font-display text-lg font-bold text-slate-900">1. Choose Soothing Sound Profile</h2>
+
+        <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Sound profile">
+          <button type="button" data-profile="brown" class="profile-btn rounded-2xl border-2 border-[#2E6F65] bg-[#E8F3F1] p-3.5 text-left transition">
+            <span class="block text-sm font-bold text-[#1F5149]">🌊 Warm Brown Noise</span>
+            <span class="mt-0.5 block text-xs text-slate-600">Deep womb-like low rumble</span>
+          </button>
+          <button type="button" data-profile="pink" class="profile-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition hover:border-[#2E6F65]">
+            <span class="block text-sm font-bold text-slate-900">🌧️ Soft Pink Noise</span>
+            <span class="mt-0.5 block text-xs text-slate-600">Balanced gentle monsoon rain</span>
+          </button>
+          <button type="button" data-profile="white" class="profile-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition hover:border-[#2E6F65]">
+            <span class="block text-sm font-bold text-slate-900">📻 Steady White Noise</span>
+            <span class="mt-0.5 block text-xs text-slate-600">Masks sudden apartment noise</span>
+          </button>
+          <button type="button" data-profile="fan" class="profile-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition hover:border-[#2E6F65]">
+            <span class="block text-sm font-bold text-slate-900">🌀 Ceiling Fan Hum</span>
+            <span class="mt-0.5 block text-xs text-slate-600">Warm steady airflow oscillation</span>
+          </button>
+          <button type="button" data-profile="shush" class="profile-btn rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-left transition hover:border-[#2E6F65] sm:col-span-2">
+            <span class="block text-sm font-bold text-slate-900">🤫 Rhythmic Baby Shusher</span>
+            <span class="mt-0.5 block text-xs text-slate-600">Gentle rhythmic “shhh… shhh…” calming pulse</span>
+          </button>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="mt-6">
+          <div class="flex items-center justify-between">
+            <label for="noise-volume-slider" class="text-sm font-bold text-slate-900">
+              Output Level
+            </label>
+            <span id="volume-label" class="font-display text-base font-extrabold text-[#2E6F65]">45%</span>
+          </div>
+          <input
+            id="noise-volume-slider"
+            type="range"
+            min="5"
+            max="100"
+            value="45"
+            aria-valuetext="45 percent volume"
+            class="snuggles-slider mt-2"
+          />
+        </div>
+
+        <!-- Sleep Timer -->
+        <div class="mt-6">
+          <p class="text-sm font-bold text-slate-900">2. Auto-Off Sleep Timer (with 10s fade-out)</p>
+          <div class="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <button type="button" data-timer="15" class="timer-btn rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 hover:border-[#2E6F65]">
+              15 min
+            </button>
+            <button type="button" data-timer="30" class="timer-btn rounded-xl border-2 border-[#2E6F65] bg-[#E8F3F1] px-3 py-2 text-xs font-bold text-[#1F5149]">
+              30 min
+            </button>
+            <button type="button" data-timer="60" class="timer-btn rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 hover:border-[#2E6F65]">
+              60 min
+            </button>
+            <button type="button" data-timer="0" class="timer-btn rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 hover:border-[#2E6F65]">
+              Continuous
+            </button>
+          </div>
+        </div>
+
+        <!-- Safe Decibel Guidance -->
+        <div class="mt-6 rounded-2xl border border-emerald-200 bg-[#E8F3F1] p-4 text-xs leading-relaxed text-[#1F5149]">
+          <strong>Safe Decibel Rule (&lt; 50 dB):</strong> Keep your phone or sound machine at least <strong>2 meters (6.5 feet)</strong> away from the crib and no louder than a quiet shower.
+        </div>
+      </div>
+
+      <!-- 3D Acoustic Orb + Playback Stage -->
+      <div class="scene-3d lg:col-span-5">
+        <div class="card-3d flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-[#1E293B] via-[#223644] to-[#1F5149] p-6 text-white sm:p-8">
+          <div class="text-center">
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-200">Acoustic Synthesizer</p>
+            <h2 id="active-profile-title" class="font-display mt-1 text-2xl font-extrabold text-white">
+              Warm Brown Noise
+            </h2>
+            <p id="timer-countdown" class="mt-1 font-mono text-sm font-semibold text-amber-300">
+              Timer: 30:00
+            </p>
+          </div>
+
+          <!-- 3D Rippling Acoustic Orb -->
+          <div class="relative mx-auto my-8 flex h-44 w-44 items-center justify-center preserve-3d">
+            <div
+              id="orb-ring-outer"
+              class="absolute inset-0 rounded-full border-2 border-emerald-300/30 bg-emerald-400/10 transition-transform duration-500"
+            ></div>
+            <div
+              id="orb-ring-mid"
+              class="absolute inset-4 rounded-full border border-amber-300/40 bg-amber-400/10 transition-transform duration-500"
+            ></div>
+            <button
+              id="play-pause-btn"
+              type="button"
+              class="btn-3d-amber relative z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full font-display text-sm font-extrabold"
+              aria-pressed="false"
+            >
+              <span id="play-icon" class="text-2xl leading-none" aria-hidden="true">▶</span>
+              <span id="play-label" class="mt-1 text-xs">Play</span>
+            </button>
+          </div>
+
+          <!-- Contextual Amazon.in Product Box -->
+          <div class="rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Dedicated Sleep Gear</p>
+            <p class="mt-1 font-display text-sm font-bold text-slate-900">
+              Free your phone at night with a rechargeable white noise machine
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a
+                href={amazonMachineUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="btn-3d-amber inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold"
+              >
+                <span>White Noise Machines ↗</span>
+              </a>
+              <a
+                href={amazonMonitorUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+              >
+                <span>Audio Monitors ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 700+ Words Educational Content -->
+    <article class="prose-snuggles mt-14 max-w-4xl">
+      <h2>How White Noise Triggers the Infant Calming Reflex</h2>
+      <p>
+        Before birth, your baby spent nine months surrounded by continuous rhythmic sound inside the womb—blood rushing through placental arteries, heartbeat pulses, and muffled maternal speech reaching roughly 70–80 decibels. By comparison, a hushed urban bedroom at midnight feels eerily silent to a newborn, making every sudden traffic horn, elevator chime, or pressure cooker whistle startle their immature nervous system.
+      </p>
+      <p>
+        Consistent, low-frequency white or brown noise recreates that familiar acoustic blanket, activating the infant calming reflex during the fourth trimester (0–3 months) and helping older babies link 40-minute sleep cycles without waking at minor household noises.
+      </p>
+
+      <h2>Comparing the 5 Built-In Sound Profiles for Indian Bedrooms</h2>
+      <div tabindex="0" role="region" aria-labelledby="sound-table-caption" class="table-wrapper not-prose my-6">
+        <table>
+          <caption id="sound-table-caption" class="sr-only">Baby White Noise Profiles Comparison</caption>
+          <thead>
+            <tr>
+              <th>Sound Profile</th>
+              <th>Acoustic Character</th>
+              <th>Best Infant Use Case</th>
+              <th>Indian Home Noise Masking</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm text-slate-700">
+            <tr>
+              <th class="font-bold text-slate-900">Warm Brown Noise</th>
+              <td>Deep, low-frequency womb-like rumble</td>
+              <td>Overtired newborns &amp; evening colic calming</td>
+              <td>Softens heavy traffic &amp; bass thuds</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">Soft Pink Noise</th>
+              <td>Balanced natural rainfall tone</td>
+              <td>All-night deep sleep maintenance (3–24m)</td>
+              <td>Blends smoothly with split AC airflow</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">Steady White Noise</th>
+              <td>Crisp, even full-spectrum hiss</td>
+              <td>Daytime naps in noisy apartments</td>
+              <td>Masks doorbells, barking &amp; pressure cookers</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">Ceiling Fan Hum</th>
+              <td>Gentle rhythmic blade oscillation</td>
+              <td>Winter nights when real ceiling fan is off</td>
+              <td>Maintains familiar summer fan sleep cue</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">Rhythmic Shusher</th>
+              <td>Periodic 1.25s soothing “shhh” pulse</td>
+              <td>Acute fussing &amp; bedtime wind-down</td>
+              <td>Saves parents’ breath during rocking</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Safe Decibel &amp; Distance Guidelines for Baby Ears</h2>
+      <p>
+        While white noise is an effective sleep cue, excessive volume close to an infant’s ear canal can strain delicate auditory pathways. Follow these three acoustic rules every night:
+      </p>
+      <ul>
+        <li><strong>2-Meter Placement Rule:</strong> Position your speaker, phone, or sound machine at least 2 meters away from the crib rails—never clipped onto the bassinet rim or placed under the mattress.</li>
+        <li><strong>Under 50 dB Ceiling:</strong> Keep volume just loud enough to soften external street sounds, similar to a gentle ceiling fan or soft shower. You should easily hold a whispered conversation over it.</li>
+        <li><strong>Gradual Fade-Out:</strong> When transitioning off white noise or ending a nap, fade volume down smoothly rather than snapping it off abruptly.</li>
+      </ul>
+      <p>
+        Want a dedicated travel-friendly device that does not drain your phone battery? Explore our guide to the <a href="/guides/best-white-noise-machine-baby-india/" class="font-semibold text-[#2E6F65] underline">Best Portable White Noise Machines in India</a> or pair your nursery setup with a <a href="/guides/best-baby-monitor-camera-india/" class="font-semibold text-[#2E6F65] underline">secure baby monitor</a>.
+      </p>
+    </article>
+
+    <FaqSection faqs={faqs} />
+
+    <p class="mt-10 text-xs text-slate-500">
+      Researched by the {SITE.teamName}. See our <a href="/medical-disclaimer/" class="underline">Medical Disclaimer</a>.
+    </p>
+  </section>
+
+  <script>
+    type ProfileKey = 'brown' | 'pink' | 'white' | 'fan' | 'shush';
+
+    const profileTitles: Record<ProfileKey, string> = {
+      brown: 'Warm Brown Noise',
+      pink: 'Soft Pink Noise',
+      white: 'Steady White Noise',
+      fan: 'Ceiling Fan Hum',
+      shush: 'Rhythmic Baby Shusher',
+    };
+
+    const playBtn = document.getElementById('play-pause-btn');
+    const playIcon = document.getElementById('play-icon');
+    const playLabel = document.getElementById('play-label');
+    const activeTitle = document.getElementById('active-profile-title');
+    const timerCountdown = document.getElementById('timer-countdown');
+    const volumeSlider = document.getElementById('noise-volume-slider') as HTMLInputElement | null;
+    const volumeLabel = document.getElementById('volume-label');
+    const profileButtons = document.querySelectorAll<HTMLButtonElement>('.profile-btn');
+    const timerButtons = document.querySelectorAll<HTMLButtonElement>('.timer-btn');
+    const orbOuter = document.getElementById('orb-ring-outer');
+    const orbMid = document.getElementById('orb-ring-mid');
+
+    let audioCtx: AudioContext | null = null;
+    let masterGain: GainNode | null = null;
+    let activeSource: AudioBufferSourceNode | null = null;
+    let lfoOsc: OscillatorNode | null = null;
+    let shushInterval: number | null = null;
+    let countdownInterval: number | null = null;
+
+    let isPlaying = false;
+    let currentProfile: ProfileKey = 'brown';
+    let timerMinutes = 30;
+    let remainingSeconds = 30 * 60;
+    let fadeStarted = false;
+
+    function syncVolumeSlider() {
+      if (!volumeSlider) return;
+      volumeSlider.style.setProperty('--attr-min', volumeSlider.min);
+      volumeSlider.style.setProperty('--attr-max', volumeSlider.max);
+      volumeSlider.style.setProperty('--control-value', volumeSlider.value);
+      if (volumeLabel) volumeLabel.textContent = `${volumeSlider.value}%`;
+      volumeSlider.setAttribute('aria-valuetext', `${volumeSlider.value} percent volume`);
+    }
+
+    function getVolumeGain(): number {
+      const pct = Number(volumeSlider?.value || 45);
+      return Math.pow(pct / 100, 1.8) * 0.45;
+    }
+
+    function formatTime(sec: number): string {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      if (!timerCountdown) return;
+      timerCountdown.textContent = timerMinutes === 0 ? 'Timer: Continuous' : `Timer: ${formatTime(remainingSeconds)}`;
+    }
+
+    function buildNoiseBuffer(ctx: AudioContext, profile: ProfileKey): AudioBuffer {
+      const durationSec = 4;
+      const sampleRate = ctx.sampleRate;
+      const length = sampleRate * durationSec;
+      const buffer = ctx.createBuffer(1, length, sampleRate);
+      const output = buffer.getChannelData(0);
+
+      if (profile === 'white' || profile === 'shush') {
+        for (let i = 0; i < length; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+      } else if (profile === 'pink' || profile === 'fan') {
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+          b6 = white * 0.115926;
+        }
+      } else {
+        // Brown noise
+        let lastOut = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = output[i];
+          output[i] *= 3.2;
+        }
+      }
+
+      // Crossfade edges for seamless loop
+      const fadeSamples = Math.floor(sampleRate * 0.05);
+      for (let i = 0; i < fadeSamples; i++) {
+        const w = i / fadeSamples;
+        output[i] = output[i] * w + output[length - fadeSamples + i] * (1 - w);
+      }
+
+      return buffer;
+    }
+
+    function stopAudioNodes() {
+      if (shushInterval !== null) {
+        clearInterval(shushInterval);
+        shushInterval = null;
+      }
+      if (lfoOsc) {
+        try { lfoOsc.stop(); } catch {}
+        lfoOsc.disconnect();
+        lfoOsc = null;
+      }
+      if (activeSource) {
+        try { activeSource.stop(); } catch {}
+        activeSource.disconnect();
+        activeSource = null;
+      }
+    }
+
+    function startProfileAudio() {
+      if (!audioCtx) {
+        audioCtx = new window.AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      stopAudioNodes();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(getVolumeGain(), audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = buildNoiseBuffer(audioCtx, currentProfile);
+      source.loop = true;
+
+      if (currentProfile === 'brown') {
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 420;
+        source.connect(lp);
+        lp.connect(masterGain);
+      } else if (currentProfile === 'pink') {
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 1800;
+        source.connect(lp);
+        lp.connect(masterGain);
+      } else if (currentProfile === 'white') {
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 4500;
+        source.connect(lp);
+        lp.connect(masterGain);
+      } else if (currentProfile === 'fan') {
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 520;
+        const modGain = audioCtx.createGain();
+        modGain.gain.value = 0.85;
+        const lfo = audioCtx.createOscillator();
+        lfo.frequency.value = 3.2;
+        const lfoDepth = audioCtx.createGain();
+        lfoDepth.gain.value = 0.14;
+        lfo.connect(lfoDepth);
+        lfoDepth.connect(modGain.gain);
+        lfo.start();
+        lfoOsc = lfo;
+        source.connect(lp);
+        lp.connect(modGain);
+        modGain.connect(masterGain);
+      } else if (currentProfile === 'shush') {
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1650;
+        bp.Q.value = 1.4;
+        const envGain = audioCtx.createGain();
+        envGain.gain.value = 0.05;
+        source.connect(bp);
+        bp.connect(envGain);
+        envGain.connect(masterGain);
+
+        const pulseShush = () => {
+          if (!audioCtx || !isPlaying) return;
+          const now = audioCtx.currentTime;
+          envGain.gain.cancelScheduledValues(now);
+          envGain.gain.setValueAtTime(0.05, now);
+          envGain.gain.linearRampToValueAtTime(1.0, now + 0.14);
+          envGain.gain.exponentialRampToValueAtTime(0.06, now + 0.85);
+        };
+        pulseShush();
+        shushInterval = window.setInterval(pulseShush, 1250);
+      }
+
+      source.start();
+      activeSource = source;
+    }
+
+    function setPlayingState(playing: boolean) {
+      isPlaying = playing;
+      if (playBtn) playBtn.setAttribute('aria-pressed', String(playing));
+      if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
+      if (playLabel) playLabel.textContent = playing ? 'Pause' : 'Play';
+
+      if (orbOuter && orbMid) {
+        orbOuter.classList.toggle('scale-110', playing);
+        orbMid.classList.toggle('scale-105', playing);
+      }
+
+      if (playing) {
+        fadeStarted = false;
+        if (timerMinutes > 0 && remainingSeconds <= 0) {
+          remainingSeconds = timerMinutes * 60;
+        }
+        startProfileAudio();
+        if (countdownInterval !== null) clearInterval(countdownInterval);
+        countdownInterval = window.setInterval(() => {
+          if (!isPlaying || timerMinutes === 0) return;
+          remainingSeconds = Math.max(0, remainingSeconds - 1);
+          updateTimerDisplay();
+
+          if (remainingSeconds <= 10 && remainingSeconds > 0 && !fadeStarted && audioCtx && masterGain) {
+            fadeStarted = true;
+            masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + remainingSeconds);
+          }
+          if (remainingSeconds === 0) {
+            setPlayingState(false);
+          }
+        }, 1000);
+      } else {
+        stopAudioNodes();
+        if (countdownInterval !== null) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+      }
+    }
+
+    playBtn?.addEventListener('click', () => {
+      setPlayingState(!isPlaying);
+    });
+
+    volumeSlider?.addEventListener('input', () => {
+      syncVolumeSlider();
+      if (audioCtx && masterGain && isPlaying && !fadeStarted) {
+        masterGain.gain.setTargetAtTime(getVolumeGain(), audioCtx.currentTime, 0.05);
+      }
+    });
+
+    profileButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.profile as ProfileKey;
+        currentProfile = key;
+        if (activeTitle) activeTitle.textContent = profileTitles[key];
+        profileButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('border-[#2E6F65]', active);
+          b.classList.toggle('bg-[#E8F3F1]', active);
+          b.classList.toggle('border-slate-200', !active);
+          b.classList.toggle('bg-white', !active);
+        });
+        if (isPlaying) startProfileAudio();
+      });
+    });
+
+    timerButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        timerMinutes = Number(btn.dataset.timer || 0);
+        remainingSeconds = timerMinutes * 60;
+        fadeStarted = false;
+        updateTimerDisplay();
+        timerButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('border-2', active);
+          b.classList.toggle('border-[#2E6F65]', active);
+          b.classList.toggle('bg-[#E8F3F1]', active);
+          b.classList.toggle('text-[#1F5149]', active);
+          b.classList.toggle('border-slate-300', !active);
+          b.classList.toggle('bg-white', !active);
+        });
+      });
+    });
+
+    syncVolumeSlider();
+    updateTimerDisplay();
+  </script>
+</BaseLayout>

@@ -1,0 +1,165 @@
+---
+import { SITE } from '../config/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ProductPickItem {
+  name: string;
+  url?: string;
+}
+
+interface Props {
+  type: 'home' | 'tool' | 'guide' | 'page';
+  title: string;
+  description: string;
+  url: string;
+  datePublished?: string;
+  dateModified?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqItem[];
+  products?: ProductPickItem[];
+  toolCategory?: string;
+}
+
+const {
+  type,
+  title,
+  description,
+  url,
+  datePublished,
+  dateModified,
+  breadcrumbs = [],
+  faqs = [],
+  products = [],
+  toolCategory = 'UtilitiesApplication',
+} = Astro.props;
+
+const schemas: Record<string, unknown>[] = [];
+
+if (type === 'home') {
+  schemas.push(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.name,
+      alternateName: SITE.domain,
+      url: `${SITE.url}/`,
+      description: SITE.description,
+      inLanguage: 'en-IN',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: SITE.name,
+      url: `${SITE.url}/`,
+      email: SITE.email,
+      logo: `${SITE.url}/favicon.svg`,
+      publishingPrinciples: `${SITE.url}/about/`,
+    }
+  );
+}
+
+if (type === 'tool') {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: title,
+    description,
+    url,
+    applicationCategory: toolCategory,
+    operatingSystem: 'Any',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'INR',
+    },
+    author: {
+      '@type': 'Organization',
+      name: SITE.teamName,
+    },
+  });
+}
+
+if (type === 'guide') {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+    datePublished: datePublished || '2026-10-01',
+    dateModified: dateModified || datePublished || '2026-11-15',
+    author: {
+      '@type': 'Organization',
+      name: SITE.teamName,
+      url: `${SITE.url}/about/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: `${SITE.url}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE.url}/favicon.svg`,
+      },
+    },
+  });
+
+  if (products.length > 0) {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `${title} — Top Picks`,
+      itemListElement: products.map((product, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: product.name,
+        ...(product.url ? { url: product.url } : {}),
+      })),
+    });
+  }
+}
+
+if (breadcrumbs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: crumb.url.startsWith('http') ? crumb.url : new URL(crumb.url, SITE.url).href,
+    })),
+  });
+}
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+---
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

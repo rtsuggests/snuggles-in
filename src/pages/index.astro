@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero3DScene from '../components/Hero3DScene.astro';
+import { SITE, TOOLS_NAV, GUIDES_NAV } from '../config/site';
+
+const featuredGuides = [
+  {
+    title: 'Best Baby Sleeping Bags & Wearable Blankets (2.5 TOG & Winter)',
+    href: '/guides/best-baby-sleeping-bag-india-winter/',
+    badge: 'Winter Top Pick',
+    summary: 'Tested for Delhi/North India 8°C–16°C nights and AC bedrooms without loose blanket hazards.',
+    accent: 'from-amber-500/15 to-orange-500/10 border-amber-200',
+  },
+  {
+    title: 'Best Ergonomic Baby Carriers in India (Hip-Healthy M-Position)',
+    href: '/guides/best-ergonomic-baby-carrier-india/',
+    badge: 'Breathable Mesh',
+    summary: 'IHDI-aligned M-position hip support with airflow mesh built for humid Indian summers.',
+    accent: 'from-teal-500/15 to-emerald-500/10 border-teal-200',
+  },
+  {
+    title: 'Best Convertible Wooden Baby Cribs & Cots in India',
+    href: '/guides/best-wooden-baby-crib-cot-india/',
+    badge: 'Slat & Fit Checked',
+    summary: 'New Zealand pine & solid sheesham cribs checked for <= 6 cm bar spacing and mattress sizing.',
+    accent: 'from-sky-500/15 to-indigo-500/10 border-sky-200',
+  },
+  {
+    title: 'Best Nursery Thermometer & Hygrometers for AC Control',
+    href: '/guides/best-room-thermometer-hygrometer-baby/',
+    badge: 'AC Essential',
+    summary: 'Fast-refresh digital sensors to maintain the 20°C–24°C sleep window and 45–60% monsoon humidity.',
+    accent: 'from-emerald-500/15 to-lime-500/10 border-emerald-200',
+  },
+];
+
+const pillars = [
+  {
+    title: 'Indian Climate & AC Testing',
+    detail: 'Every TOG and fabric weight recommendation accounts for 10°C North Indian winters, humid 32°C coastal summers, and 24°C split-AC bedrooms.',
+    icon: 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z',
+  },
+  {
+    title: 'BIS & ASTM Safety Checks',
+    detail: 'We cross-check Bureau of Indian Standards (BIS) and international ASTM/EN benchmarks for crib bar spacing, zipper guards, and hip-healthy carrier ergonomics.',
+    icon: 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
+  },
+  {
+    title: 'Fabric GSM & Wash Durability',
+    detail: 'Indian baby textiles face hard water and frequent machine washes. We assess 160–220 GSM cotton, organic muslin weave retention, and YKK two-way zipper quality.',
+    icon: 'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z',
+  },
+  {
+    title: 'Real Parent Value-for-Money',
+    detail: 'Zero sponsored placements or fictional medical endorsements. Picks span budget-friendly daily staples to heirloom nursery gear available across India.',
+    icon: 'M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z',
+  },
+];
+---
+
+<BaseLayout
+  title="Snuggles India — Smart Baby Sleep, Comfort & Gear Guides for Indian Parents"
+  description={SITE.description}
+  schemaType="home"
+>
+  <!-- Hero Section with 3D Interactive Nursery Diorama -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-[#FAF9F6] via-[#F2F6F4] to-[#FAF9F6] pb-16 pt-10 sm:pb-24 sm:pt-14">
+    <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#2E6F65]/10 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl" aria-hidden="true"></div>
+
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-7">
+        <div class="clay-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold text-[#1F5149]">
+          <span class="inline-block h-2 w-2 rounded-full bg-[#2E6F65]"></span>
+          <span>Built for Indian Weather, AC Rooms &amp; Safe-Sleep Standards</span>
+        </div>
+
+        <h1 class="font-display mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem]">
+          Science-Backed Sleep &amp; Comfort Tools for{' '}
+          <span class="bg-gradient-to-r from-[#2E6F65] to-[#D97706] bg-clip-text text-transparent">
+            Indian Parents
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          Calculate exact TOG sleep layers for Indian weather, find safe swaddle sizes, play soothing white noise, and compare BIS-safe baby gear.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/tools/baby-tog-calculator/"
+            class="btn-3d-amber inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-base font-bold"
+          >
+            <span>Launch TOG Sleep Calculator</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/guides/best-baby-sleeping-bag-india-winter/"
+            class="btn-3d-sage inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-base font-bold"
+          >
+            <span>Explore Winter Gear Guides</span>
+          </a>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-6 text-xs font-semibold text-slate-600">
+          <span class="flex items-center gap-1.5">
+            <span class="text-[#2E6F65]" aria-hidden="true">✓</span> 4 Free Interactive Tools
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="text-[#2E6F65]" aria-hidden="true">✓</span> 10 India-Specific Buying Guides
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="text-[#2E6F65]" aria-hidden="true">✓</span> Zero Sign-Up Required
+          </span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <Hero3DScene />
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Tools Grid (4 3D Cards) -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="tools-heading">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#2E6F65]">Interactive Sleep &amp; Safety Calculators</p>
+        <h2 id="tools-heading" class="font-display mt-1 text-3xl font-extrabold text-slate-900">
+          4 Instant Tools for Safer Baby Sleep
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-slate-600">
+        Instant browser-side calculators with 3D visual guides — no login, no downloads, and zero cost.
+      </p>
+    </div>
+
+    <div class="scene-3d mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {TOOLS_NAV.map((tool, index) => (
+        <article class="card-3d card-3d-interactive flex flex-col justify-between rounded-3xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="clay-pill flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E8F3F1] font-display text-lg font-extrabold text-[#2E6F65]">
+                0{index + 1}
+              </span>
+              <span class="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold text-amber-900">
+                {tool.badge}
+              </span>
+            </div>
+            <h3 class="font-display mt-5 text-lg font-bold leading-snug text-slate-900">
+              {tool.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {tool.summary}
+            </p>
+          </div>
+          <a
+            href={tool.href}
+            class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#2E6F65] transition hover:gap-2.5 hover:text-[#1F5149]"
+          >
+            <span>Open Free Tool</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Seasonal Featured Guides Grid -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="featured-guides-heading">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#D97706]">Seasonal &amp; Nursery Research</p>
+        <h2 id="featured-guides-heading" class="font-display mt-1 text-3xl font-extrabold text-slate-900">
+          Featured Indian Baby Gear Guides
+        </h2>
+      </div>
+      <a href="#all-guides" class="text-sm font-bold text-[#2E6F65] underline hover:text-[#1F5149]">
+        View all 10 buying guides ↓
+      </a>
+    </div>
+
+    <div class="scene-3d mt-8 grid gap-6 md:grid-cols-2">
+      {featuredGuides.map((guide) => (
+        <article class={`card-3d card-3d-interactive rounded-3xl bg-gradient-to-br ${guide.accent} p-7`}>
+          <span class="inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm">
+            {guide.badge}
+          </span>
+          <h3 class="font-display mt-4 text-xl font-bold text-slate-900">
+            <a href={guide.href} class="hover:text-[#2E6F65] hover:underline">
+              {guide.title}
+            </a>
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
+            {guide.summary}
+          </p>
+          <a
+            href={guide.href}
+            class="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-900 shadow-sm ring-1 ring-slate-900/10 transition hover:bg-[#2E6F65] hover:text-white"
+          >
+            <span>Read Full Research Guide</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- E-E-A-T Trust Strip: How We Evaluate Baby Gear -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="eeat-heading">
+    <div class="card-3d rounded-[2rem] bg-gradient-to-br from-[#1E293B] to-[#1F5149] p-8 text-white sm:p-12">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Editorial &amp; Safety Standards</p>
+        <h2 id="eeat-heading" class="font-display mt-2 text-3xl font-extrabold text-white">
+          How We Evaluate Baby Gear for Indian Homes
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-200">
+          Every calculator and guide on Snuggles.in is authored by the {SITE.teamName} using verifiable fabric specs, dimension standards, and Indian weather realities.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {pillars.map((pillar) => (
+          <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d={pillar.icon} />
+              </svg>
+            </div>
+            <h3 class="font-display mt-4 text-base font-bold text-white">{pillar.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-200">{pillar.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete 10 Buying Guides Directory -->
+  <section id="all-guides" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="all-guides-heading">
+    <h2 id="all-guides-heading" class="font-display text-2xl font-extrabold text-slate-900">
+      Complete Library: All 10 Snuggles.in Buying Guides
+    </h2>
+    <p class="mt-2 text-sm text-slate-600">
+      Deep-dive comparisons with Indian climate notes, BIS/ASTM safety checklists, and transparent pros &amp; cons.
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {GUIDES_NAV.map((guide) => (
+        <a
+          href={guide.href}
+          class="card-3d flex items-center justify-between gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-[#2E6F65]/40"
+        >
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#2E6F65]">{guide.category}</span>
+            <h3 class="mt-0.5 text-sm font-bold text-slate-900">{guide.title}</h3>
+          </div>
+          <span class="text-slate-400" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

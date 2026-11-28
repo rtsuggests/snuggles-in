@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'About & Methodology', url: '/about/' },
+];
+---
+
+<BaseLayout
+  title="About Snuggles.in & Our Baby Gear Evaluation Methodology"
+  description="Learn about the Snuggles India Editorial & Gear Research Team, our independent ownership, and our climate, BIS/ASTM safety, and fabric durability methodology."
+  schemaType="page"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
+      <a href="/" class="hover:text-[#2E6F65]">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-900">About &amp; Methodology</span>
+    </nav>
+
+    <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      About Snuggles.in &amp; Our Gear Research Methodology
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Snuggles.in (Snuggles India) is an independent digital parenting resource created to help Indian families navigate baby sleep temperature layering, safe crib sizing, and climate-appropriate nursery gear without guesswork or marketing hype.
+    </p>
+
+    <div class="prose-snuggles mt-8">
+      <h2>Who We Are &amp; Independent Ownership</h2>
+      <p>
+        Every calculator, reference chart, and buying guide on this website is researched, written, and maintained by the <strong>{SITE.teamName}</strong>. Snuggles.in is independently owned and operated—we do not accept paid brand placements, sponsored product rankings, or "pay-to-play" review fees from baby gear manufacturers.
+      </p>
+      <p>
+        To keep all four interactive calculators 100% free and accessible without paywalls, Snuggles.in participates in the Amazon.in Associates Program and display advertising networks. When you choose to inspect or purchase an item through our outbound Amazon.in links, we may earn a small referral commission at zero extra cost to you. Read our full <a href="/affiliate-disclosure/" class="font-semibold text-[#2E6F65] underline">Affiliate Disclosure</a>.
+      </p>
+
+      <h2 id="methodology">Safety &amp; Evaluation Methodology (How We Score Gear)</h2>
+      <p>
+        Indian parenting realities differ significantly from temperate western markets. A baby gear checklist written for centrally heated London or Seattle apartments fails when applied to 12°C unheated North Indian January nights, 24°C split-AC bedrooms, or 85% relative humidity during Mumbai monsoons. Our team evaluates every product and builds every tool around four verifiable pillars:
+      </p>
+      <ol>
+        <li>
+          <strong>Indian Climate &amp; AC Calibration:</strong> We benchmark TOG thermal ratings, cotton muslin open-weave breathability, and carrier airflow across realistic Indian temperature bands (10°C–34°C) rather than abstract global averages.
+        </li>
+        <li>
+          <strong>BIS, ASTM &amp; Safe-Sleep Geometry Checks:</strong> Cribs, mattresses, swaddles, and carriers are screened against Bureau of Indian Standards (BIS) expectations and established international benchmarks (ASTM F1169 / EN 716 for &le; 6 cm crib bar spacing, the &le; 2.0 cm Two-Finger mattress perimeter rule, and International Hip Dysplasia Institute M-position carrier alignment).
+        </li>
+        <li>
+          <strong>Fabric GSM, Hardware &amp; Hard-Water Durability:</strong> Baby textiles in India endure frequent laundering in hard municipal or borewell water. We prioritize 100% combed cotton, GOTS-certified organic muslin, covered two-way YKK zippers, and non-toxic water-based wood finishes.
+        </li>
+        <li>
+          <strong>Transparent Value-for-Money Tiers:</strong> Rather than recommending only expensive imported gear, every guide spans accessible Indian D2C brands and value staples alongside premium heirloom options—explicitly stating pros, cons, and safety watch-outs for each pick.
+        </li>
+      </ol>
+
+      <h2>Editorial Corrections &amp; Content Updates</h2>
+      <p>
+        Manufacturers periodically revise fabric weights, crib slat dimensions, or zipper designs. We review our guides and update timestamps regularly. If you spot a product specification change or error in any guide, please notify our desk at <a href={`mailto:${SITE.email}`} class="font-semibold text-[#2E6F65] underline">{SITE.email}</a> or via our <a href="/contact/" class="font-semibold text-[#2E6F65] underline">Contact Page</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

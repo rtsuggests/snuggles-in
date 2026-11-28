@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Terms of Use', url: '/terms/' },
+];
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description="Terms of Use for Snuggles.in covering educational content, calculator accuracy disclaimers, external links, and intellectual property."
+  schemaType="page"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
+      <a href="/" class="hover:text-[#2E6F65]">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-900">Terms of Use</span>
+    </nav>
+
+    <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Terms of Use
+    </h1>
+    <p class="mt-3 text-xs font-semibold text-slate-500">Last Updated: November 2026 • {SITE.name}</p>
+
+    <div class="prose-snuggles mt-8">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing or using Snuggles.in, you agree to these Terms of Use and our <a href="/privacy-policy/" class="font-semibold text-[#2E6F65] underline">Privacy Policy</a> and <a href="/medical-disclaimer/" class="font-semibold text-[#2E6F65] underline">Medical Disclaimer</a>. If you do not agree, please discontinue use of this website.
+      </p>
+
+      <h2>2. Educational &amp; Calculator Accuracy Disclaimer</h2>
+      <p>
+        Our interactive calculators (TOG layering, swaddle sizing, white noise audio, and crib mattress gap checks) are provided "as is" for general educational convenience. Product specifications, brand size charts, and prices on third-party marketplaces change without notice. You are solely responsible for verifying physical garment tags, crib hardware measurements, decibel levels, and your baby’s comfort directly before use.
+      </p>
+
+      <h2>3. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted under applicable Indian law, {SITE.name} and the {SITE.teamName} shall not be liable for any direct, indirect, incidental, or consequential damages arising from reliance on any guide, calculation, audio output, or third-party product linked from this site.
+      </p>
+
+      <h2>4. Third-Party Links &amp; Pricing</h2>
+      <p>
+        Snuggles.in links to third-party merchants such as Amazon.in. We do not manufacture, sell, ship, or warrant any physical goods, and we cannot guarantee real-time stock or pricing shown on external websites.
+      </p>
+
+      <h2>5. Intellectual Property</h2>
+      <p>
+        All original written guides, calculator logic, reference tables, and visual design elements published on Snuggles.in are protected by copyright. You may link to our pages and share brief attributed excerpts for non-commercial parenting discussions, but scraping, republishing entire guides, or cloning our calculators without written permission is prohibited.
+      </p>
+
+      <h2>6. Governing Law</h2>
+      <p>
+        These Terms of Use are governed by the laws of India. Contact <a href={`mailto:${SITE.email}`} class="font-semibold text-[#2E6F65] underline">{SITE.email}</a> for licensing or legal inquiries.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

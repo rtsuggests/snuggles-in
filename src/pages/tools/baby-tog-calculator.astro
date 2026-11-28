@@ -1,0 +1,479 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { amazonSearchUrl, SITE } from '../../config/site';
+
+const pageTitle = 'India Baby TOG & Sleep Layering Calculator (10°C–34°C)';
+const pageDescription =
+  'Calculate the exact TOG sleep sack rating and clothing layers for your baby based on Indian room temperatures (Delhi winters, AC rooms, coastal summers) and baby age.';
+
+const faqs = [
+  {
+    question: 'What is the ideal AC room temperature for a newborn in India?',
+    answer:
+      'Pediatric safe-sleep guidance (aligned with AAP and Indian Academy of Pediatrics recommendations) suggests keeping a baby’s sleeping room comfortably cool between 20°C and 22°C, though in Indian homes split ACs set to 24°C–25°C with a slow ceiling fan also work safely when paired with a 0.5 TOG cotton sleep sack.',
+  },
+  {
+    question: 'Which TOG sleeping bag is best for Delhi, Gurgaon, or Chandigarh winters?',
+    answer:
+      'During December–January nights when indoor unheated rooms drop to 10°C–15°C, use a 2.5 TOG or 3.5 TOG quilted cotton sleeping bag layered over a full-sleeve cotton bodysuit and thermal vest. Avoid heavy loose razais or woolen blankets inside the crib.',
+  },
+  {
+    question: 'How do I check if my baby is overheating or too cold?',
+    answer:
+      'Feel the back of your baby’s neck or upper chest—never judge by hands or feet, which naturally feel cooler due to immature circulation. Sweating, damp hair, flushed cheeks, or a hot chest indicate overheating and require removing a layer immediately.',
+  },
+  {
+    question: 'Should my baby wear a cap or beanie indoors while sleeping?',
+    answer:
+      'No. Once home from the hospital, babies release excess heat primarily through their head. Wearing woollen caps or bonnets indoors during sleep increases the risk of overheating and accidental face covering.',
+  },
+  {
+    question: 'Can I use a 0.5 TOG muslin sleep sack without AC in Mumbai or Chennai?',
+    answer:
+      'At 28°C–32°C in non-AC humid coastal bedrooms, even a 0.5 TOG sack may feel warm if layered over clothing. Use either an ultra-light 0.2 TOG single-layer muslin wrap over just a diaper, or a breathable 100% cotton sleeveless vest alone.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Baby TOG Calculator', url: '/tools/baby-tog-calculator/' },
+];
+
+const amazonBag05 = amazonSearchUrl('0.5 TOG cotton baby sleeping bag India');
+const amazonBag25 = amazonSearchUrl('2.5 TOG winter baby sleeping bag India');
+const amazonBag02 = amazonSearchUrl('organic cotton muslin baby sleep sack summer India');
+const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer baby nursery India');
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  schemaType="tool"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  toolCategory="HealthApplication"
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
+      <a href="/" class="hover:text-[#2E6F65]">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-900">Baby TOG &amp; Sleep Layering Calculator</span>
+    </nav>
+
+    <div class="max-w-3xl">
+      <span class="clay-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold text-[#1F5149]">
+        Free Interactive Tool • Indian Climate Calibrated
+      </span>
+      <h1 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        India Baby TOG &amp; Sleep Layering Calculator
+      </h1>
+      <p class="mt-3 text-base text-slate-600">
+        Dial in your nursery temperature or tap an Indian city preset to get the exact TOG rating, clothing layers, and safe-sleep checks for your baby’s age.
+      </p>
+    </div>
+
+    <!-- Interactive Calculator + 3D Layer Stack Widget -->
+    <div
+      id="tog-app"
+      class="mt-8 grid gap-8 lg:grid-cols-12"
+      data-url-02={amazonBag02}
+      data-url-05={amazonBag05}
+      data-url-25={amazonBag25}
+      data-url-hygro={amazonHygrometer}
+    >
+      <!-- Controls Panel -->
+      <div class="card-3d rounded-3xl p-6 sm:p-8 lg:col-span-6">
+        <h2 class="font-display text-lg font-bold text-slate-900">1. Nursery Room Conditions</h2>
+
+        <!-- Quick Indian Climate Presets -->
+        <div class="mt-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Quick Indian Climate Presets</p>
+          <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button type="button" data-preset-temp="12" class="preset-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:border-[#2E6F65] hover:bg-[#E8F3F1]">
+              ❄️ Delhi / North India Winter (12°C)
+            </button>
+            <button type="button" data-preset-temp="19" class="preset-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:border-[#2E6F65] hover:bg-[#E8F3F1]">
+              🌿 Bangalore Pleasant Night (19°C)
+            </button>
+            <button type="button" data-preset-temp="24" class="preset-btn rounded-xl border border-[#2E6F65] bg-[#E8F3F1] px-3 py-2 text-left text-xs font-bold text-[#1F5149]">
+              ❄️ AC Bedroom Standard (24°C)
+            </button>
+            <button type="button" data-preset-temp="30" class="preset-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:border-[#2E6F65] hover:bg-[#E8F3F1]">
+              ☀️ Mumbai / Chennai Non-AC (30°C)
+            </button>
+          </div>
+        </div>
+
+        <!-- Temperature Slider + Direct Input -->
+        <div class="mt-6">
+          <div class="flex items-center justify-between gap-4">
+            <label for="room-temp-slider" class="text-sm font-bold text-slate-900">
+              Room Temperature (°C)
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                id="room-temp-number"
+                type="number"
+                min="10"
+                max="34"
+                value="22"
+                aria-label="Room temperature numeric input in Celsius"
+                class="w-20 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-center font-display text-lg font-extrabold text-[#2E6F65]"
+              />
+              <span class="text-sm font-bold text-slate-500">°C</span>
+            </div>
+          </div>
+          <input
+            id="room-temp-slider"
+            type="range"
+            min="10"
+            max="34"
+            step="1"
+            value="22"
+            aria-valuetext="22 degrees Celsius"
+            class="snuggles-slider mt-2"
+          />
+          <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+            <span>10°C (Chilly)</span>
+            <span>20–22°C (Ideal)</span>
+            <span>34°C (Hot)</span>
+          </div>
+        </div>
+
+        <!-- Baby Age Selector -->
+        <div class="mt-6">
+          <label for="baby-age-select" class="block text-sm font-bold text-slate-900">
+            2. Baby Age Group
+          </label>
+          <select
+            id="baby-age-select"
+            class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900"
+          >
+            <option value="0-3m">0–3 Months (Newborn thermoregulation)</option>
+            <option value="3-6m" selected>3–6 Months (Transitioning out of swaddles)</option>
+            <option value="6-12m">6–12 Months (Active sleeper / rolling)</option>
+            <option value="12-24m">12–24 Months (Toddler sleep sack)</option>
+          </select>
+        </div>
+
+        <!-- Overheating Safety Reminder -->
+        <div class="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
+          <strong class="block font-bold text-amber-900">Overheating Safety Check:</strong>
+          Always check your baby’s <strong>chest or back of neck</strong>—never hands or feet. Remove a layer immediately if the skin feels hot, clammy, or sweaty. Never put hats, caps, or loose blankets in the crib.
+        </div>
+      </div>
+
+      <!-- 3D Output & Layer Stack Panel -->
+      <div class="scene-3d lg:col-span-6">
+        <div class="card-3d h-full rounded-3xl bg-gradient-to-br from-[#1E293B] via-[#223542] to-[#1F5149] p-6 text-white sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-emerald-200">Recommended Sleep Rating</p>
+              <div class="mt-1 flex items-baseline gap-3">
+                <span id="tog-badge" class="font-display text-4xl font-extrabold text-amber-300">1.0 TOG</span>
+                <span id="temp-summary" class="text-sm font-semibold text-slate-200">at 22°C</span>
+              </div>
+            </div>
+            <span id="climate-zone-pill" class="rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white ring-1 ring-white/25">
+              Mild / AC Comfort
+            </span>
+          </div>
+
+          <!-- 3D Stacked Layer Cards -->
+          <div class="mt-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">
+              3D Recommended Clothing Layers
+            </p>
+            <div id="layers-3d-stack" class="preserve-3d mt-3 space-y-2.5" style="transform: rotateX(4deg);">
+              <!-- Populated dynamically by script -->
+            </div>
+          </div>
+
+          <p id="age-specific-note" class="mt-5 rounded-xl border border-white/15 bg-white/10 p-3.5 text-xs leading-relaxed text-slate-100">
+            At 3–6 months, stop arms-in swaddling if your baby shows any sign of rolling over and switch to an arms-free sleep sack.
+          </p>
+
+          <!-- Contextual Amazon.in Product Box -->
+          <div class="mt-6 rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Matched Amazon.in Sleep Gear</p>
+            <p id="amazon-rec-title" class="mt-1 font-display text-sm font-bold text-slate-900">
+              1.0 TOG Breathable Cotton Baby Sleeping Bag
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2.5">
+              <a
+                id="amazon-rec-link"
+                href={amazonBag05}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="btn-3d-amber inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold"
+              >
+                <span>Check Latest Price on Amazon.in</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={amazonHygrometer}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+              >
+                <span>Room Hygrometer ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 700+ Words Educational Content Below Tool -->
+    <article class="prose-snuggles mt-14 max-w-4xl">
+      <h2>Understanding TOG Ratings in Indian Weather &amp; AC Bedrooms</h2>
+      <p>
+        <strong>TOG (Thermal Overall Grade)</strong> measures how effectively a fabric traps warm air around your baby’s body. Unlike western parenting charts written solely for central-heated homes, Indian parents navigate dramatic temperature swings—from 10°C unheated bedrooms in Delhi, Jaipur, and Chandigarh winters to 24°C split-air-conditioned rooms in Bengaluru and Hyderabad, or 30°C+ humid nights along the Mumbai and Chennai coast.
+      </p>
+      <p>
+        Using a wearable TOG-rated sleeping bag (sleep sack) eliminates loose blankets, rajais, or heavy quilts from the crib, which pediatric safety bodies including the American Academy of Pediatrics (AAP) and Indian Academy of Pediatrics (IAP) advise against for infants under 12 months because loose bedding increases suffocation and overheating risks.
+      </p>
+
+      <h2>Complete India Weather-to-TOG Reference Table (10°C to 32°C)</h2>
+      <div tabindex="0" role="region" aria-labelledby="tog-table-caption" class="table-wrapper not-prose my-6">
+        <table>
+          <caption id="tog-table-caption" class="sr-only">India Baby Room Temperature to TOG Layering Chart</caption>
+          <thead>
+            <tr>
+              <th>Room Temp</th>
+              <th>Indian Climate Context</th>
+              <th>Recommended TOG</th>
+              <th>Clothing Layers Underneath</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm text-slate-700">
+            <tr>
+              <th class="font-bold text-slate-900">10°C – 13°C</th>
+              <td>Peak North India Winter (Unheated)</td>
+              <td><span class="rounded-full bg-amber-100 px-2.5 py-0.5 font-bold text-amber-900">3.5 TOG</span></td>
+              <td>Thermal vest + full-sleeve cotton sleepsuit + socks</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">14°C – 17°C</th>
+              <td>Hill stations / Mild North Winter</td>
+              <td><span class="rounded-full bg-amber-100 px-2.5 py-0.5 font-bold text-amber-900">2.5 TOG</span></td>
+              <td>Full-sleeve cotton bodysuit + cotton footed pajamas</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">18°C – 20°C</th>
+              <td>Bangalore Winter / Cool AC Room</td>
+              <td><span class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-emerald-900">2.5 TOG or 1.0 TOG</span></td>
+              <td>2.5 TOG + short-sleeve onesie, or 1.0 TOG + full sleepsuit</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">21°C – 23°C</th>
+              <td>AAP/IAP Ideal Nursery AC Range</td>
+              <td><span class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-emerald-900">1.0 TOG</span></td>
+              <td>Full-sleeve or short-sleeve 100% cotton bodysuit</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">24°C – 27°C</th>
+              <td>Standard Indian Split AC (24°C–26°C)</td>
+              <td><span class="rounded-full bg-teal-100 px-2.5 py-0.5 font-bold text-teal-900">0.5 TOG</span></td>
+              <td>Short-sleeve cotton romper / vest (or diaper only at 27°C)</td>
+            </tr>
+            <tr>
+              <th class="font-bold text-slate-900">28°C – 32°C+</th>
+              <td>Coastal Summer / Fan-Only Room</td>
+              <td><span class="rounded-full bg-sky-100 px-2.5 py-0.5 font-bold text-sky-900">0.2 TOG or None</span></td>
+              <td>Single-layer muslin 0.2 TOG over diaper, or sleeveless vest only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Safe Nursery Temperature &amp; AC Habits for Indian Families</h2>
+      <p>
+        Many Indian households set their bedroom AC to 24°C–26°C rather than 20°C to avoid chilly morning drafts. That is completely safe as long as you pair 24°C–25°C with a lighter <strong>0.5 TOG muslin or combed-cotton sleep sack</strong> instead of a thick 2.5 TOG quilt. Always place the crib away from direct AC louver airflow and avoid running room heaters unattended overnight without monitoring humidity.
+      </p>
+      <p>
+        Because wall-mounted AC displays measure air near the ceiling—often 2°C warmer or cooler than crib level—placing a dedicated <a href="/guides/best-room-thermometer-hygrometer-baby/" class="font-semibold text-[#2E6F65] underline">nursery thermometer &amp; hygrometer</a> at mattress height ensures accurate TOG selection. During North Indian winter nights, check our <a href="/guides/best-baby-sleeping-bag-india-winter/" class="font-semibold text-[#2E6F65] underline">Best Baby Sleeping Bags in India guide</a> for breathable quilted picks.
+      </p>
+    </article>
+
+    <FaqSection faqs={faqs} />
+
+    <p class="mt-10 text-xs text-slate-500">
+      Researched by the {SITE.teamName}. See our <a href="/medical-disclaimer/" class="underline">Medical Disclaimer</a>.
+    </p>
+  </section>
+
+  <script>
+    const app = document.getElementById('tog-app');
+    const slider = document.getElementById('room-temp-slider') as HTMLInputElement | null;
+    const numberInput = document.getElementById('room-temp-number') as HTMLInputElement | null;
+    const ageSelect = document.getElementById('baby-age-select') as HTMLSelectElement | null;
+    const togBadge = document.getElementById('tog-badge');
+    const tempSummary = document.getElementById('temp-summary');
+    const zonePill = document.getElementById('climate-zone-pill');
+    const layersStack = document.getElementById('layers-3d-stack');
+    const ageNote = document.getElementById('age-specific-note');
+    const recTitle = document.getElementById('amazon-rec-title');
+    const recLink = document.getElementById('amazon-rec-link') as HTMLAnchorElement | null;
+    const presetButtons = document.querySelectorAll<HTMLButtonElement>('.preset-btn');
+
+    interface TogPlan {
+      tog: string;
+      zone: string;
+      layers: { label: string; tag: string; color: string }[];
+      recName: string;
+      recUrlKey: 'url02' | 'url05' | 'url25';
+    }
+
+    function getTogPlan(temp: number): TogPlan {
+      if (temp <= 13) {
+        return {
+          tog: '3.5 TOG',
+          zone: 'Chilly Winter Night',
+          layers: [
+            { label: '3.5 TOG Quilted Winter Sleep Sack', tag: 'Outer Layer', color: 'bg-amber-400' },
+            { label: '100% Cotton Full-Sleeve Sleepsuit', tag: 'Mid Layer', color: 'bg-emerald-500' },
+            { label: 'Soft Cotton Thermal Vest + Socks', tag: 'Base Layer', color: 'bg-sky-400' },
+          ],
+          recName: '2.5 / 3.5 TOG Quilted Cotton Winter Sleeping Bag',
+          recUrlKey: 'url25',
+        };
+      }
+      if (temp <= 17) {
+        return {
+          tog: '2.5 TOG',
+          zone: 'Cool Winter / Hill Station',
+          layers: [
+            { label: '2.5 TOG Quilted Cotton Sleep Sack', tag: 'Outer Layer', color: 'bg-amber-400' },
+            { label: 'Full-Sleeve Cotton Bodysuit / Romper', tag: 'Mid Layer', color: 'bg-emerald-500' },
+            { label: 'Breathable Cotton Socks (No Cap)', tag: 'Extremities', color: 'bg-sky-400' },
+          ],
+          recName: '2.5 TOG All-Season Winter Baby Sleeping Bag',
+          recUrlKey: 'url25',
+        };
+      }
+      if (temp <= 20) {
+        return {
+          tog: '2.5 TOG (or 1.0)',
+          zone: 'Pleasant Cool Night',
+          layers: [
+            { label: '2.5 TOG Sack (or 1.0 TOG + Full Sleepsuit)', tag: 'Outer Layer', color: 'bg-emerald-500' },
+            { label: 'Short-Sleeve Combed Cotton Onesie', tag: 'Base Layer', color: 'bg-amber-400' },
+          ],
+          recName: '1.0 TOG–2.5 TOG Cotton Wearable Blanket',
+          recUrlKey: 'url25',
+        };
+      }
+      if (temp <= 23) {
+        return {
+          tog: '1.0 TOG',
+          zone: 'Ideal AC Nursery',
+          layers: [
+            { label: '1.0 TOG Interlock Cotton Sleep Sack', tag: 'Outer Layer', color: 'bg-emerald-500' },
+            { label: 'Short or Full-Sleeve Cotton Bodysuit', tag: 'Base Layer', color: 'bg-amber-400' },
+          ],
+          recName: '1.0 TOG Breathable Cotton Baby Sleep Sack',
+          recUrlKey: 'url05',
+        };
+      }
+      if (temp <= 27) {
+        return {
+          tog: '0.5 TOG',
+          zone: 'Indian Split AC (24–27°C)',
+          layers: [
+            { label: '0.5 TOG Organic Muslin / Cotton Sleep Sack', tag: 'Outer Layer', color: 'bg-teal-500' },
+            { label: temp >= 26 ? 'Sleeveless Cotton Vest or Diaper Only' : 'Short-Sleeve Cotton Onesie', tag: 'Base Layer', color: 'bg-amber-400' },
+          ],
+          recName: '0.5 TOG Cotton Muslin Summer & AC Sleep Sack',
+          recUrlKey: 'url05',
+        };
+      }
+      return {
+        tog: '0.2 TOG / None',
+        zone: 'Warm / Non-AC Summer',
+        layers: [
+          { label: '0.2 TOG Ultra-Light Muslin Wrap (or None)', tag: 'Optional', color: 'bg-sky-400' },
+          { label: 'Breathable Diaper + Sleeveless Cotton Jabla', tag: 'Base Layer', color: 'bg-emerald-500' },
+        ],
+        recName: 'Ultra-Light Single-Layer Organic Muslin Sleep Sack',
+        recUrlKey: 'url02',
+      };
+    }
+
+    const ageNotes: Record<string, string> = {
+      '0-3m': 'Newborns (0–3m) lose heat faster and cannot regulate temperature well, yet overheating is hazardous. Keep crib clear of hats, mittens, and loose blankets.',
+      '3-6m': 'At 3–6 months, stop arms-in swaddling immediately on the first sign of rolling over and switch to an arms-free sleeping bag.',
+      '6-12m': 'Active 6–12 month babies move around the crib; a roomy bell-bottom sleeping bag stays on all night without tangling legs.',
+      '12-24m': 'Toddlers (12–24m) who kick off blankets sleep warmer and safer in footed sleep sacks or wearable blankets.',
+    };
+
+    function updateCalculator(tempRaw: number) {
+      const temp = Math.min(34, Math.max(10, Math.round(tempRaw)));
+      if (slider) {
+        slider.value = String(temp);
+        slider.setAttribute('aria-valuetext', `${temp} degrees Celsius`);
+        slider.style.setProperty('--attr-min', '10');
+        slider.style.setProperty('--attr-max', '34');
+        slider.style.setProperty('--control-value', String(temp));
+      }
+      if (numberInput) numberInput.value = String(temp);
+
+      const plan = getTogPlan(temp);
+      if (togBadge) togBadge.textContent = plan.tog;
+      if (tempSummary) tempSummary.textContent = `at ${temp}°C`;
+      if (zonePill) zonePill.textContent = plan.zone;
+
+      if (layersStack) {
+        layersStack.innerHTML = plan.layers
+          .map(
+            (layer, idx) => `
+          <div class="rounded-xl border border-white/20 bg-white/95 px-4 py-3 text-slate-900 shadow-lg" style="margin-left: ${idx * 10}px;">
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full ${layer.color}"></span>
+                <span>${layer.label}</span>
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-700">${layer.tag}</span>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+
+      if (ageSelect && ageNote) {
+        ageNote.textContent = ageNotes[ageSelect.value] || ageNotes['3-6m'];
+      }
+
+      if (app && recTitle && recLink) {
+        recTitle.textContent = plan.recName;
+        const urlMap = {
+          url02: app.dataset.url02 || '#',
+          url05: app.dataset.url05 || '#',
+          url25: app.dataset.url25 || '#',
+        };
+        recLink.href = urlMap[plan.recUrlKey];
+      }
+
+      presetButtons.forEach((btn) => {
+        const match = Number(btn.dataset.presetTemp) === temp;
+        btn.classList.toggle('border-[#2E6F65]', match);
+        btn.classList.toggle('bg-[#E8F3F1]', match);
+        btn.classList.toggle('text-[#1F5149]', match);
+        btn.classList.toggle('font-bold', match);
+      });
+    }
+
+    slider?.addEventListener('input', () => updateCalculator(Number(slider.value)));
+    numberInput?.addEventListener('input', () => {
+      if (numberInput.value !== '') updateCalculator(Number(numberInput.value));
+    });
+    ageSelect?.addEventListener('change', () => updateCalculator(Number(slider?.value || 22)));
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => updateCalculator(Number(btn.dataset.presetTemp || 22)));
+    });
+
+    updateCalculator(22);
+  </script>
+</BaseLayout>

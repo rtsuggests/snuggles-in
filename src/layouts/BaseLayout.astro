@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import SchemaOrg, { type BreadcrumbItem, type FaqItem, type ProductPickItem } from '../components/SchemaOrg.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  schemaType?: 'home' | 'tool' | 'guide' | 'page';
+  datePublished?: string;
+  dateModified?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqItem[];
+  products?: ProductPickItem[];
+  toolCategory?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  schemaType = 'page',
+  datePublished,
+  dateModified,
+  breadcrumbs = [],
+  faqs = [],
+  products = [],
+  toolCategory,
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const pageTitle = title.includes(SITE.name) || title.includes('Snuggles') ? title : `${title} | ${SITE.name}`;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#2E6F65" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content={schemaType === 'guide' ? 'article' : 'website'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <SchemaOrg
+      type={schemaType}
+      title={pageTitle}
+      description={description}
+      url={canonicalUrl}
+      datePublished={datePublished}
+      dateModified={dateModified}
+      breadcrumbs={breadcrumbs}
+      faqs={faqs}
+      products={products}
+      toolCategory={toolCategory}
+    />
+  </head>
+  <body class="min-h-screen bg-[#FAF9F6] text-[#1E293B] antialiased selection:bg-[#2E6F65] selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#2E6F65] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Global Top Affiliate Disclosure Bar -->
+    <div class="border-b border-amber-900/10 bg-[#F3EFE6] px-4 py-1.5 text-center text-xs text-slate-700">
+      <p class="mx-auto max-w-7xl">
+        <strong class="font-semibold text-slate-900">Reader-supported:</strong> When you buy through Amazon.in links on Snuggles.in, we may earn an affiliate commission at no extra cost to you.{' '}
+        <a href="/affiliate-disclosure/" class="font-semibold text-[#2E6F65] underline hover:text-[#1F5149]">
+          Learn more
+        </a>
+      </p>
+    </div>
+
+    <Navbar currentPath={Astro.url.pathname} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
