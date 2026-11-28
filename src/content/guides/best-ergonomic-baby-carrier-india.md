@@ -26,7 +26,7 @@ products:
     cons:
       - "Cotton canvas needs occasional lint brushing in dark colours"
       - "Takes 2–3 practice wears to master cross-strap buckling"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Kol+Kol+ergonomic+baby+carrier+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Kol+Kol+ergonomic+baby+carrier+India&tag=snug08a-21"
   - name: "Ergobaby Omni Breeze All-Position Baby Carrier"
     badge: "Best Premium Cooling Mesh"
     togOrSpec: "3.2 kg – 20.4 kg • SoftFlex 3D Mesh"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Significant investment compared to Indian cotton brands"
       - "Bulkier to fold inside small handbags"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Ergobaby+Omni+Breeze+baby+carrier&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Ergobaby+Omni+Breeze+baby+carrier&tag=snug08a-21"
   - name: "Soul Slings Anoona Adjustable Full-Buckle Carrier"
     badge: "Best Organic Linen/Cotton Craft"
     togOrSpec: "3.2 kg – 20 kg • Handloom / Linen Blend"
@@ -62,7 +62,7 @@ products:
     cons:
       - "Not built for outward world-facing carry (inward, hip, back only)"
       - "Popular prints sell out periodically"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Soul+Slings+Anoona+baby+carrier&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Soul+Slings+Anoona+baby+carrier&tag=snug08a-21"
   - name: "LuvLap Adore / Elegant Hip-Healthy Soft Carrier"
     badge: "Best Budget Starter Option"
     togOrSpec: "3.5 kg – 15 kg • Padded Cotton Mesh"
@@ -80,7 +80,7 @@ products:
     cons:
       - "Older narrow-seat LuvLap variants should be avoided—verify wide base"
       - "Less lumbar support past 10 kg baby weight"
-    amazonSearchUrl: "https://www.amazon.in/s?k=LuvLap+ergonomic+wide+seat+baby+carrier&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=LuvLap+ergonomic+wide+seat+baby+carrier&tag=snug08a-21"
 faqs:
   - question: "What is the hip-healthy M-position in a baby carrier?"
     answer: "In the M-position (recommended by the International Hip Dysplasia Institute), your baby’s thighs are supported right up to the back of the knees with knees raised slightly higher than the bottom, forming the shape of the letter M. Narrow-crotch carriers that leave legs dangling straight down stress the hip joints."

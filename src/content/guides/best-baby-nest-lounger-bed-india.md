@@ -26,7 +26,7 @@ products:
     cons:
       - "Not a replacement for a rigid wooden crib once baby starts rolling"
       - "Remove any decorative bolster pillows included in gift sets"
-    amazonSearchUrl: "https://www.amazon.in/s?k=flat+cotton+baby+mosquito+net+bed+without+bolsters+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=flat+cotton+baby+mosquito+net+bed+without+bolsters+India&tag=snug08a-21"
   - name: "Chicco / R for Rabbit Portable Travel Bassinet with Canopy Net"
     badge: "Best Rigid-Wall Safe Co-Sleeper"
     togOrSpec: "Firm Flat Pad • Rigid Breathable Mesh Sides"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Outgrown once baby pushes up on hands or hits ~9 kg"
       - "Requires flat floor or securely strapped bedside attachment"
-    amazonSearchUrl: "https://www.amazon.in/s?k=portable+mesh+baby+bassinet+mosquito+net+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=portable+mesh+baby+bassinet+mosquito+net+India&tag=snug08a-21"
   - name: "Haus & Kinder Organic Cotton Supervised Baby Lounger Nest"
     badge: "Best Awake Supervised Lounger (Not for Sleep)"
     togOrSpec: "100% Cotton Cover • Removable Washable Pad"
@@ -62,7 +62,7 @@ products:
     cons:
       - "UNSAFE for overnight or unsupervised sleep due to padded bumpers"
       - "Never place on sofas, high beds, or inside a wooden crib"
-    amazonSearchUrl: "https://www.amazon.in/s?k=organic+cotton+baby+lounger+nest+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=organic+cotton+baby+lounger+nest+India&tag=snug08a-21"
   - name: "Universal Pop-Up Dome Mosquito Net for Wooden Cribs & Cots"
     badge: "Best Crib-Mounted Mosquito Protection"
     togOrSpec: "Fine Honeycomb Mesh • Full-Zip Access"
@@ -80,7 +80,7 @@ products:
     cons:
       - "Discontinue domed top tents once toddlers stand and pull mesh"
       - "Inspect mesh seams monthly for loose threads"
-    amazonSearchUrl: "https://www.amazon.in/s?k=zippered+mosquito+net+for+baby+crib+cot+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=zippered+mosquito+net+for+baby+crib+cot+India&tag=snug08a-21"
 faqs:
   - question: "Are padded baby nests and loungers safe for overnight co-sleeping on my bed?"
     answer: "No. Pediatric safe-sleep authorities (AAP and consumer safety boards globally) advise against using soft-walled baby loungers or padded co-sleeping nests for sleep—especially on soft adult mattresses—because a baby turning their face against the padded bumper can suffer airway obstruction."

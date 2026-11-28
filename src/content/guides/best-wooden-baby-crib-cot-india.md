@@ -26,7 +26,7 @@ products:
     cons:
       - "Verify internal frame with tape before ordering separate mattress"
       - "Requires 60–90 minutes careful two-person Allen-key assembly"
-    amazonSearchUrl: "https://www.amazon.in/s?k=convertible+wooden+baby+crib+cot+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=convertible+wooden+baby+crib+cot+India&tag=snug08a-21"
   - name: "Mothercare / Babyletto-Style 140×70 cm Solid Wood Cot Bed"
     badge: "Best Long-Term Toddler Bed (Up to 5 Yrs)"
     togOrSpec: "140 × 70 cm • Solid Hardwood / Pine"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Large footprint can feel tight in compact urban bedrooms"
       - "Mattress usually sold separately—budget ₹4,000+ extra"
-    amazonSearchUrl: "https://www.amazon.in/s?k=140x70+wooden+baby+cot+bed+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=140x70+wooden+baby+cot+bed+India&tag=snug08a-21"
   - name: "R for Rabbit / Chicco Next2Me Style Bedside Bassinet Cot"
     badge: "Best 0–6 Month Bedside Co-Sleeper"
     togOrSpec: "Compact Mesh Sides • 5+ Height Levels"
@@ -62,7 +62,7 @@ products:
     cons:
       - "Outgrown once baby reaches ~9 kg or begins pushing up on hands/knees"
       - "Requires firm custom-fitted pad (never add plush aftermarket cushions)"
-    amazonSearchUrl: "https://www.amazon.in/s?k=bedside+baby+co+sleeper+crib+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=bedside+baby+co+sleeper+crib+India&tag=snug08a-21"
   - name: "Solid Sheesham Hardwood Custom Nursery Cot (120×60 cm)"
     badge: "Best Compact Indian Hardwood Build"
     togOrSpec: "120 × 60 cm • Seasoned Sheesham"
@@ -80,7 +80,7 @@ products:
     cons:
       - "Heavier to relocate than pine cribs"
       - "Always insist on zero-VOC child-safe polish and <= 6 cm slat gap"
-    amazonSearchUrl: "https://www.amazon.in/s?k=solid+sheesham+wooden+baby+crib+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=solid+sheesham+wooden+baby+crib+India&tag=snug08a-21"
 faqs:
   - question: "What is the safe distance between wooden crib bars?"
     answer: "Slat spacing must never exceed 6 cm (about the width of a small soda can). Wider gaps allow an infant’s body to slip through while trapping the head."

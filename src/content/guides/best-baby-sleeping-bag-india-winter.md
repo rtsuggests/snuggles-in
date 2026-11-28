@@ -26,7 +26,7 @@ products:
     cons:
       - "Slightly heavier dry time during damp winter fog"
       - "Best suited under 19°C; too warm for summer AC at 25°C"
-    amazonSearchUrl: "https://www.amazon.in/s?k=SuperBottoms+baby+sleeping+bag+2.5+TOG&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=SuperBottoms+baby+sleeping+bag+2.5+TOG&tag=snug08a-21"
   - name: "Masilo 100% Organic Cotton Mulmul All-Season Sleep Sack"
     badge: "Best for AC Rooms & Mild Winters"
     togOrSpec: "1.0 TOG • GOTS-Certified Organic Cotton"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Requires thermal full-sleeve layers underneath below 16°C"
       - "Higher upfront price compared to polyester-fill options"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Masilo+organic+cotton+baby+sleeping+bag&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Masilo+organic+cotton+baby+sleeping+bag&tag=snug08a-21"
   - name: "Haus & Kinder Quilted Cotton Wearable Blanket"
     badge: "Best Value Winter Quilted Sack"
     togOrSpec: "2.0–2.5 TOG • Quilted Cotton Muslin"
@@ -62,7 +62,7 @@ products:
     cons:
       - "Poly-wadding fill requires gentle low-spin wash cycles"
       - "Limited sleeveless vs. detachable-sleeve variants"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Haus+and+Kinder+baby+sleeping+bag+winter&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Haus+and+Kinder+baby+sleeping+bag+winter&tag=snug08a-21"
   - name: "LuvLap Reversible Cotton Winter Baby Sleeping Bag"
     badge: "Best Newborn Hooded Travel Pod"
     togOrSpec: "2.5 TOG • Cotton Flannel / Polyfill"
@@ -80,7 +80,7 @@ products:
     cons:
       - "Hooded/envelope designs should NOT be used for unsupervised overnight crib sleep"
       - "Not sized with calibrated neck-hole retention for rolling babies"
-    amazonSearchUrl: "https://www.amazon.in/s?k=LuvLap+cotton+winter+baby+sleeping+bag&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=LuvLap+cotton+winter+baby+sleeping+bag&tag=snug08a-21"
 faqs:
   - question: "Are baby sleeping bags safe for newborns in North Indian winters?"
     answer: "Yes, provided the sleeping bag is sleeveless/arms-free (or properly fitted at the neck and armholes) so the baby cannot slip down inside the bag. A well-fitted 2.5 TOG cotton sleeping bag is significantly safer than loose razais or blankets."

@@ -26,7 +26,7 @@ products:
     cons:
       - "Size up carefully using kg/cm—avoid oversized necklines"
       - "Pair with full-sleeve cotton base below 16°C"
-    amazonSearchUrl: "https://www.amazon.in/s?k=2.5+TOG+cotton+baby+sleeping+bag+winter+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=2.5+TOG+cotton+baby+sleeping+bag+winter+India&tag=snug08a-21"
   - name: "DeLonghi / Havells / Morphy Richards Oil-Filled Radiator (OFR)"
     badge: "Best Nursery-Safe Room Heater"
     togOrSpec: "9-Fin or 11-Fin • No Exposed Red Coils"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Takes 20–30 minutes to warm a large bedroom"
       - "Metal fins stay hot to touch—keep >= 1.5 m from crib"
-    amazonSearchUrl: "https://www.amazon.in/s?k=oil+filled+radiator+room+heater+baby+safe+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=oil+filled+radiator+room+heater+baby+safe+India&tag=snug08a-21"
   - name: "100% Combed Cotton Full-Sleeve Front-Open Jablas & Onesies"
     badge: "Core Skin-Touch Base Layer"
     togOrSpec: "180–200 GSM Interlock Cotton • Snap Buttons"
@@ -62,7 +62,7 @@ products:
     cons:
       - "Light pastel cotton stains easily without quick rinse"
       - "Newborn 0–3m sizes outgrown rapidly—buy half 0–3m, half 3–6m"
-    amazonSearchUrl: "https://www.amazon.in/s?k=full+sleeve+cotton+newborn+bodysuit+front+open+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=full+sleeve+cotton+newborn+bodysuit+front+open+India&tag=snug08a-21"
   - name: "ThermoPro / Digital Nursery Hygrometer & Thermometer"
     badge: "Winter Layering & Humidity Gauge"
     togOrSpec: "Temp (°C) + Humidity (RH%)"
@@ -80,7 +80,7 @@ products:
     cons:
       - "Needs battery checks every 6–12 months"
       - "Place out of direct heater airflow for true crib reading"
-    amazonSearchUrl: "https://www.amazon.in/s?k=digital+room+thermometer+hygrometer+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=digital+room+thermometer+hygrometer+India&tag=snug08a-21"
 faqs:
   - question: "How many winter outfits does a North Indian newborn really need?"
     answer: "Aim for 6–8 full-sleeve 100% cotton inner vests/bodysuits, 5–6 footed cotton sleepsuits, 2 soft front-button cotton-knit cardigans, 4 pairs of cotton socks, 2 outdoor winter caps, and 2 calibrated 2.5 TOG sleeping bags."

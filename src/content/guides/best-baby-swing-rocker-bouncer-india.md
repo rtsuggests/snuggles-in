@@ -26,7 +26,7 @@ products:
     cons:
       - "Premium imported price point"
       - "No motorized automatic swinging when baby stays still"
-    amazonSearchUrl: "https://www.amazon.in/s?k=ergonomic+mesh+baby+bouncer+bliss+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=ergonomic+mesh+baby+bouncer+bliss+India&tag=snug08a-21"
   - name: "R for Rabbit / Mastela Automatic Electric Baby Swing"
     badge: "Best Motorized Side-to-Side Swing"
     togOrSpec: "5-Speed Bluetooth Swing • 5-Point Harness"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Never leave baby sleeping inside—transfer to flat crib if they doze off"
       - "Larger floor footprint than compact wire-frame bouncers"
-    amazonSearchUrl: "https://www.amazon.in/s?k=automatic+electric+baby+swing+5+point+harness+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=automatic+electric+baby+swing+5+point+harness+India&tag=snug08a-21"
   - name: "Fisher-Price Infant-to-Toddler Rocker (Portable)"
     badge: "Best Budget Multi-Year Rocker"
     togOrSpec: "Up to 18 kg • Fold-Out Kickstand"
@@ -62,7 +62,7 @@ products:
     cons:
       - "Uses only a 3-point crotch strap—always supervise active babies"
       - "Battery vibration module is mild compared to motorized swings"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Fisher+Price+infant+to+toddler+rocker+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Fisher+Price+infant+to+toddler+rocker+India&tag=snug08a-21"
   - name: "Tiny Love 3-in-1 Rocker Napper (Flat Recline Mode)"
     badge: "Best Multi-Angle Lounger & Rocker"
     togOrSpec: "Flat 180° Lay-Back Option • Raised Borders"
@@ -80,7 +80,7 @@ products:
     cons:
       - "Still not an overnight crib substitute due to soft raised borders"
       - "Heavier frame to carry up stairs"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Tiny+Love+3+in+1+rocker+napper+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Tiny+Love+3+in+1+rocker+napper+India&tag=snug08a-21"
 faqs:
   - question: "Can my newborn sleep overnight in an automatic baby swing or rocker?"
     answer: "No. Pediatric safe-sleep guidelines (AAP/IAP) warn that inclined sleepers, swings, and bouncers are NOT safe for unsupervised or overnight sleep because a baby’s heavy head can slump forward onto their chest, restricting airflow (positional asphyxia)."

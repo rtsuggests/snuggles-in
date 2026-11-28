@@ -26,7 +26,7 @@ products:
     cons:
       - "Check genuine seller listings for Indian warranty"
       - "Warm nightlight should be kept off or dim for older babies"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Dreamegg+portable+white+noise+machine+baby+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Dreamegg+portable+white+noise+machine+baby+India&tag=snug08a-21"
   - name: "Yogasleep Hushh / Rohm Portable White Noise Machine"
     badge: "Best Compact Travel & Stroller Pick"
     togOrSpec: "True Non-Looping Fan Acoustics • Silicone Clip"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Only 3 core sounds (bright white, deep white, gentle surf)"
       - "Higher price per feature compared to multi-sound units"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Yogasleep+Hushh+white+noise+machine+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Yogasleep+Hushh+white+noise+machine+India&tag=snug08a-21"
   - name: "Momcozy / Chicco Portable Rechargeable Sleep Soother"
     badge: "Best Nursery + App/Timer Combo"
     togOrSpec: "USB Rechargeable • Warm Dimming Lamp"
@@ -62,7 +62,7 @@ products:
     cons:
       - "Keep bright LED modes off during deep sleep"
       - "Verify USB-C cable compatibility"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Momcozy+white+noise+machine+baby+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Momcozy+white+noise+machine+baby+India&tag=snug08a-21"
   - name: "LectroFan Micro2 / Budget USB Baby Sound Soother"
     badge: "Best Minimalist Non-Looping White Noise"
     togOrSpec: "True Synthesized Fan & White Noise • Compact"
@@ -80,7 +80,7 @@ products:
     cons:
       - "No built-in nightlight"
       - "Limited stock intermittently on Amazon.in"
-    amazonSearchUrl: "https://www.amazon.in/s?k=portable+rechargeable+white+noise+sleep+machine+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=portable+rechargeable+white+noise+sleep+machine+India&tag=snug08a-21"
 faqs:
   - question: "Why buy a dedicated white noise machine instead of using my phone?"
     answer: "Using a smartphone ties up your device all night, risks sudden incoming call ringtones or WhatsApp chimes waking the baby, and forces you to keep a phone plugged in near the bed. A ₹2,500 rechargeable sound machine runs independently for 24+ hours—even during power cuts."

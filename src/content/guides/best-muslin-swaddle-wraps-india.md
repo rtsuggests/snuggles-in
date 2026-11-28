@@ -26,7 +26,7 @@ products:
     cons:
       - "Traditional wrapping takes 2–3 days of practice to prevent loose flaps"
       - "Higher cost per cloth than unbranded mulmul"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Masilo+organic+muslin+swaddle+cloth&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Masilo+organic+muslin+swaddle+cloth&tag=snug08a-21"
   - name: "SuperBottoms Quick-Wrap Organic Cotton Velcro Swaddle"
     badge: "Best No-Fuss Midnight Swaddle Pod"
     togOrSpec: "0.5 TOG • Quiet Soft Hook-and-Loop"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Must be retired immediately once baby shows signs of rolling (~8–14 weeks)"
       - "Velcro tabs must be closed before machine washing"
-    amazonSearchUrl: "https://www.amazon.in/s?k=SuperBottoms+cotton+velcro+swaddle+wrap&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=SuperBottoms+cotton+velcro+swaddle+wrap&tag=snug08a-21"
   - name: "Haus & Kinder Bamboo-Cotton Muslin Swaddle Set"
     badge: "Best Cooling Blend for Humid Cities"
     togOrSpec: "70% Bamboo + 30% Cotton • 115 × 115 cm"
@@ -62,7 +62,7 @@ products:
     cons:
       - "Slightly stretchier drape can loosen if not tucked neatly"
       - "Requires gentle detergent without bleach"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Haus+and+Kinder+bamboo+muslin+swaddle&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Haus+and+Kinder+bamboo+muslin+swaddle&tag=snug08a-21"
   - name: "Mee Mee / LoveToDream-Style Zippered Transitional Swaddle"
     badge: "Best Arms-Up Transition Pod"
     togOrSpec: "0.5–1.0 TOG • Stretch Cotton Knit"
@@ -80,7 +80,7 @@ products:
     cons:
       - "Still must be discontinued once rolling begins unless sleeves zip off"
       - "Snug jersey knit can feel warmer than airy muslin in non-AC rooms"
-    amazonSearchUrl: "https://www.amazon.in/s?k=zippered+arms+up+baby+swaddle+pod+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=zippered+arms+up+baby+swaddle+pod+India&tag=snug08a-21"
 faqs:
   - question: "What GSM or weave is best for baby muslin swaddles in India?"
     answer: "Single-layer open-weave cotton muslin (mulmul) around 100–120 GSM is ideal for Indian weather because air passes straight through the weave, preventing trapped heat while keeping the wrap soft and durable."

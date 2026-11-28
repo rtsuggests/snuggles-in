@@ -26,7 +26,7 @@ products:
     cons:
       - "No smartphone viewing when away from home"
       - "Screen resolution (480p–720p) is lower than modern 2K Wi-Fi cams"
-    amazonSearchUrl: "https://www.amazon.in/s?k=FHSS+video+baby+monitor+non+wifi+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=FHSS+video+baby+monitor+non+wifi+India&tag=snug08a-21"
   - name: "TP-Link Tapo C210 / C225 Pan-Tilt Smart Nursery Camera"
     badge: "Best Value Encrypted Wi-Fi Camera"
     togOrSpec: "2K QHD • 360° Pan/Tilt + Cry Detection"
@@ -44,7 +44,7 @@ products:
     cons:
       - "Requires careful router placement and strong 2FA account password"
       - "Needs separate tablet/phone kept open overnight for live alerts"
-    amazonSearchUrl: "https://www.amazon.in/s?k=TP+Link+Tapo+baby+monitor+camera+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=TP+Link+Tapo+baby+monitor+camera+India&tag=snug08a-21"
   - name: "LuvLap / Philips Avent DECT Audio-Only Baby Monitor"
     badge: "Best Budget Zero-Screen Audio Monitor"
     togOrSpec: "DECT Interference-Free Audio • Talk-Back"
@@ -62,7 +62,7 @@ products:
     cons:
       - "Cannot visually check if baby kicked off layers or rolled over"
       - "Limited to voice/sound cues only"
-    amazonSearchUrl: "https://www.amazon.in/s?k=audio+baby+monitor+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=audio+baby+monitor+India&tag=snug08a-21"
   - name: "Qubo Smart Baby Cam (Hero Group India)"
     badge: "Best Indian Ecosystem Smart Cam"
     togOrSpec: "1080p HD • Cry Alert + Built-in Lullabies"
@@ -80,7 +80,7 @@ products:
     cons:
       - "Advanced cloud playback history requires ongoing subscription"
       - "Dependent on uninterrupted home Wi-Fi"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Qubo+smart+baby+monitor+camera+India&tag=snugglesin-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Qubo+smart+baby+monitor+camera+India&tag=snug08a-21"
 faqs:
   - question: "Which is safer: a non-Wi-Fi FHSS monitor or a Wi-Fi baby camera?"
     answer: "Non-Wi-Fi FHSS monitors communicate point-to-point using frequency hopping encryption, meaning strangers on the internet cannot access the stream. Wi-Fi cameras offer sharper 2K video and away-from-home access, but require unique passwords and Two-Factor Authentication (2FA)."
