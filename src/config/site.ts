@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://snuggles.in',
   email: 'editorial@snuggles.in',
   teamName: 'Snuggles India Editorial & Gear Research Team',
-  amazonAffiliateTag: 'snug08a-21',
+  amazonAffiliateTag: 'snuggles04-21',
   tagline: 'Science-Backed Baby Sleep, Comfort & Gear Guides for Indian Parents',
   description:
     'Free interactive baby TOG sleep calculators, swaddle size finders, white noise synthesizer, crib fit checker, and BIS-conscious baby gear guides tailored for Indian weather.',

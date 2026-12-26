@@ -38,7 +38,7 @@ products:
     cons:
       - "No backlight on standard TP50—check TP49/TP55 if viewing in pitch dark"
       - "Uses AAA batteries rather than USB charging"
-    amazonSearchUrl: "https://www.amazon.in/s?k=ThermoPro+TP50+digital+hygrometer+thermometer+India&tag=snug08a-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=ThermoPro+TP50+digital+hygrometer+thermometer+India&tag=snuggles04-21"
   - name: "Xiaomi Mi Temperature & Humidity Monitor 2 (Bluetooth)"
     badge: "Best Smart App-Logged Nursery Sensor"
     togOrSpec: "Swiss Sensirion Sensor • Baby Mode Alerts"
@@ -56,7 +56,7 @@ products:
     cons:
       - "Small screen lacks backlight in dark bedrooms"
       - "Requires CR2032 coin cell battery—keep strictly out of child reach"
-    amazonSearchUrl: "https://www.amazon.in/s?k=Xiaomi+Mi+Temperature+Humidity+Monitor+2&tag=snug08a-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=Xiaomi+Mi+Temperature+Humidity+Monitor+2&tag=snuggles04-21"
   - name: "HTC-1 / HTC-2 Large LCD Indoor Thermo-Hygrometer"
     badge: "Best Budget Readable Display"
     togOrSpec: "Large LCD + Clock • AAA Powered"
@@ -74,7 +74,7 @@ products:
     cons:
       - "Slower 30–60 second refresh rate compared to Sensirion sensors"
       - "Zero backlight on most generic HTC-1 batches"
-    amazonSearchUrl: "https://www.amazon.in/s?k=HTC+1+digital+room+thermometer+hygrometer&tag=snug08a-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=HTC+1+digital+room+thermometer+hygrometer&tag=snuggles04-21"
   - name: "Govee / Tapo Smart Wi-Fi Hygrometer with Night Alerts"
     badge: "Best Real-Time Heater & AC Threshold Alert"
     togOrSpec: "Push Alerts • ±0.3°C Precision"
@@ -92,7 +92,7 @@ products:
     cons:
       - "Higher cost and requires Wi-Fi hub or Bluetooth bridge"
       - "Extra setup time compared to plug-and-play displays"
-    amazonSearchUrl: "https://www.amazon.in/s?k=smart+wifi+temperature+humidity+sensor+nursery+India&tag=snug08a-21"
+    amazonSearchUrl: "https://www.amazon.in/s?k=smart+wifi+temperature+humidity+sensor+nursery+India&tag=snuggles04-21"
 faqs:
   - question: "Why does my split AC remote say 25°C while the baby feels chilly or warm?"
     answer: "Split AC sensors sit high near the ceiling where warm air rises, and some ACs pause cooling prematurely or blow cold drafts straight onto the bed. A dedicated hygrometer on a bedside table at mattress height measures the actual microclimate around your baby."
