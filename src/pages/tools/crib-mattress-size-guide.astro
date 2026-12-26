@@ -1,11 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqSection from '../../components/FaqSection.astro';
+import HowToSteps from '../../components/HowToSteps.astro';
 import { amazonSearchUrl, SITE } from '../../config/site';
+import { getGuidePicksBySlug } from '../../utils/guidePicks';
 
 const pageTitle = 'Indian Crib & Mattress Fit Checker (Two-Finger Safety Rule)';
+const seoTitle = 'Crib Mattress Fit Checker: BIS/ASTM 2 cm Rule | Snuggles.in';
 const pageDescription =
-  'Check if your baby mattress safely fits your wooden crib, travel cot, or Indian jhula using the <= 2.0 cm Two-Finger Gap Rule and <= 15 cm thickness limit.';
+  'Check mattress fit & <=15 cm thickness for 120×60, 130×70 & 140×70 cm Indian wooden cribs against the BIS/ASTM <=2.0 cm Two-Finger Gap rule.';
+
+const howTo = {
+  name: 'How to Check Baby Crib Mattress Fit Using the Two-Finger Safety Rule',
+  description:
+    'Measure internal crib rails and mattress dimensions in centimeters to prevent dangerous perimeter entrapment gaps.',
+  totalTime: 'PT2M',
+  steps: [
+    {
+      name: 'Measure Internal Crib Rails',
+      text: 'Select your crib type and measure exact internal length and width inside the wooden slats using a steel measuring tape (commonly 120×60, 130×70, or 140×70 cm).',
+    },
+    {
+      name: 'Enter Mattress Length, Width & Thickness',
+      text: 'Input the mattress dimensions and confirm thickness stays at or below 15 cm (or <=5 cm for portable travel playards).',
+    },
+    {
+      name: 'Verify <= 20 mm Gap & Firmness',
+      text: 'Confirm both length and width gaps stay <= 2.0 cm (two fingers) with zero buckling, and press the center to verify firm coconut coir or 32+ kg/m³ PU foam rebound.',
+    },
+  ],
+};
 
 const faqs = [
   {
@@ -42,15 +66,46 @@ const breadcrumbs = [
 
 const amazonMattressUrl = amazonSearchUrl('firm coconut coir foam baby crib mattress India');
 const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India');
+
+const picksBySlug = await getGuidePicksBySlug([
+  'best-wooden-baby-crib-cot-india',
+  'best-baby-nest-lounger-bed-india',
+]);
+
+const cribPickCatalog = JSON.stringify({
+  wooden: [
+    picksBySlug['best-wooden-baby-crib-cot-india'][0],
+    picksBySlug['best-wooden-baby-crib-cot-india'][1],
+    picksBySlug['best-wooden-baby-crib-cot-india'][3],
+  ].filter(Boolean),
+  playard: [
+    picksBySlug['best-baby-nest-lounger-bed-india'][1],
+    picksBySlug['best-wooden-baby-crib-cot-india'][2],
+    picksBySlug['best-baby-nest-lounger-bed-india'][3],
+  ].filter(Boolean),
+  jhula: [
+    picksBySlug['best-baby-nest-lounger-bed-india'][0],
+    picksBySlug['best-baby-nest-lounger-bed-india'][1],
+    picksBySlug['best-wooden-baby-crib-cot-india'][2],
+  ].filter(Boolean),
+});
 ---
 
 <BaseLayout
   title={pageTitle}
+  seoTitle={seoTitle}
   description={pageDescription}
   schemaType="tool"
   breadcrumbs={breadcrumbs}
   faqs={faqs}
+  howTo={howTo}
   toolCategory="UtilitiesApplication"
+  toolFeatures={[
+    'Millimeter perimeter gap calculation',
+    'BIS/ASTM <= 2.0 cm Two-Finger Gap check',
+    '<= 15 cm mattress thickness safety check',
+    '3D isometric crib footprint preview',
+  ]}
 >
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
@@ -181,6 +236,32 @@ const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India
             Both length and width gaps are within 20 mm (2.0 cm), and thickness is under 150 mm (15 cm).
           </p>
 
+          <!-- Saveable / Shareable Crib Fit Report -->
+          <div class="mt-4 rounded-2xl border border-white/15 bg-white/10 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+                Save or Share Fit Report
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  id="copy-crib-setup-btn"
+                  type="button"
+                  class="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-xs transition hover:bg-amber-100"
+                >
+                  Copy Crib Fit Report
+                </button>
+                <button
+                  id="copy-crib-link-btn"
+                  type="button"
+                  class="rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/20"
+                >
+                  Copy Bookmark Link
+                </button>
+              </div>
+            </div>
+            <p id="crib-copy-status" role="status" aria-live="polite" class="mt-2 min-h-[1rem] text-[11px] font-semibold text-amber-200"></p>
+          </div>
+
           <!-- Contextual Amazon.in Product Box -->
           <div class="mt-5 rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
             <div class="flex items-start gap-3.5">
@@ -225,6 +306,36 @@ const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India
         </div>
       </div>
     </div>
+
+    <!-- Dynamic Matching Picks Bridged From Crib Type & Fit Check -->
+    <section
+      id="crib-matching-picks"
+      class="mt-10 rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50/70 via-white to-[#E8F3F1]/60 p-6 sm:p-8"
+      aria-labelledby="crib-picks-heading"
+    >
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+            Bridge to BIS/ASTM-Screened Sleep Frames
+          </p>
+          <h2 id="crib-picks-heading" class="font-display mt-1 text-2xl font-extrabold text-slate-900">
+            Matching Picks for <span id="crib-picks-label" class="text-[#2E6F65]">Wooden Crib</span>
+          </h2>
+        </div>
+        <a
+          id="crib-picks-guide-cta"
+          href="/guides/best-wooden-baby-crib-cot-india/"
+          class="text-xs font-bold text-[#2E6F65] underline hover:text-[#1F5149]"
+        >
+          Compare all cribs &amp; mattresses in our guide →
+        </a>
+      </div>
+      <div id="crib-picks-grid" class="scene-3d mt-5 grid gap-5 md:grid-cols-3"></div>
+    </section>
+
+    <script id="crib-pick-catalog" type="application/json" set:html={cribPickCatalog} />
+
+    <HowToSteps howTo={howTo} />
 
     <!-- 700+ Words Educational Content -->
     <article class="prose-snuggles mt-14 max-w-4xl">
@@ -294,6 +405,14 @@ const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India
   </section>
 
   <script>
+    import {
+      copyTextWithFeedback,
+      getQueryParams,
+      renderMatchingPicks,
+      syncQueryParams,
+      type MatchingPick,
+    } from '../../scripts/toolHelpers';
+
     const cribType = document.getElementById('crib-type-select') as HTMLSelectElement | null;
     const cribLen = document.getElementById('crib-len') as HTMLInputElement | null;
     const cribWid = document.getElementById('crib-wid') as HTMLInputElement | null;
@@ -309,6 +428,27 @@ const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India
     const fitExplanation = document.getElementById('fit-explanation');
     const diagramDims = document.getElementById('diagram-dims');
     const mattressPad = document.getElementById('mattress-3d-pad');
+    const copySetupBtn = document.getElementById('copy-crib-setup-btn');
+    const copyLinkBtn = document.getElementById('copy-crib-link-btn');
+    const copyStatus = document.getElementById('crib-copy-status');
+    const picksLabel = document.getElementById('crib-picks-label');
+    const picksGrid = document.getElementById('crib-picks-grid');
+    const picksGuideCta = document.getElementById('crib-picks-guide-cta') as HTMLAnchorElement | null;
+    const catalogEl = document.getElementById('crib-pick-catalog');
+
+    const pickCatalog: Record<'wooden' | 'playard' | 'jhula', MatchingPick[]> = catalogEl
+      ? JSON.parse(catalogEl.textContent || '{}')
+      : { wooden: [], playard: [], jhula: [] };
+
+    const typeLabels: Record<'wooden' | 'playard' | 'jhula', string> = {
+      wooden: 'Standard Convertible Wooden Crib',
+      playard: 'Portable Playard / Travel Cot',
+      jhula: 'Indian Wooden Cradle / Box Jhula',
+    };
+
+    let lastRenderedType = '';
+    let latestShareUrl = window.location.href;
+    let latestSummary = '';
 
     const presets: Record<string, [number, number, number, number, number]> = {
       wooden: [130, 70, 128.5, 68.5, 10],
@@ -316,7 +456,8 @@ const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India
       jhula: [90, 50, 88.5, 48.5, 6],
     };
 
-    function evaluateFit() {
+    function evaluateFit(pushUrl = true) {
+      const selectedType = (cribType?.value as 'wooden' | 'playard' | 'jhula') || 'wooden';
       const cL = Number(cribLen?.value || 130);
       const cW = Number(cribWid?.value || 70);
       const mL = Number(matLen?.value || 128.5);
@@ -337,7 +478,7 @@ const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India
       const tooBig = lenGapCm < 0 || widGapCm < 0;
       const gapUnsafe = lenGapCm > 2.0 || widGapCm > 2.0;
       const thickUnsafe = mT > 15.0;
-      const playardThick = cribType?.value === 'playard' && mT > 5.0;
+      const playardThick = selectedType === 'playard' && mT > 5.0;
 
       const isSafe = !tooBig && !gapUnsafe && !thickUnsafe && !playardThick;
 
@@ -373,20 +514,70 @@ const amazonSheetsUrl = amazonSearchUrl('fitted cotton crib mattress sheet India
           ? `Safe Fit: Perimeter gaps (${lenGapMm} mm length, ${widGapMm} mm width) pass the <= 20 mm Two-Finger Rule and thickness (${thickMm} mm) is safely <= 150 mm.`
           : issues.join(' ');
       }
+
+      if (picksLabel) picksLabel.textContent = `${typeLabels[selectedType]} (${cL} × ${cW} cm)`;
+      if (picksGuideCta) {
+        picksGuideCta.href =
+          selectedType === 'wooden'
+            ? '/guides/best-wooden-baby-crib-cot-india/'
+            : '/guides/best-baby-nest-lounger-bed-india/';
+      }
+      if (lastRenderedType !== selectedType) {
+        lastRenderedType = selectedType;
+        renderMatchingPicks(picksGrid, pickCatalog[selectedType] || []);
+      }
+
+      if (pushUrl) {
+        latestShareUrl = syncQueryParams({
+          type: selectedType,
+          cL: String(cL),
+          cW: String(cW),
+          mL: String(mL),
+          mW: String(mW),
+          mT: String(mT),
+        });
+      }
+      latestSummary = `Snuggles.in Crib Fit Check — ${typeLabels[selectedType]} (${cL}×${cW} cm) + Mattress (${mL}×${mW}×${mT} cm) -> ${
+        isSafe ? 'SAFE FIT' : 'UNSAFE'
+      } (Length gap: ${lenGapMm} mm, Width gap: ${widGapMm} mm). Saved link: ${latestShareUrl}`;
     }
+
+    const params = getQueryParams();
+    const pType = params.get('type');
+    if (cribType && pType && ['wooden', 'playard', 'jhula'].includes(pType)) {
+      cribType.value = pType;
+    }
+    const assignNumericParam = (key: string, el: HTMLInputElement | null, min: number, max: number) => {
+      const val = Number(params.get(key));
+      if (el && params.has(key) && Number.isFinite(val) && val >= min && val <= max) {
+        el.value = String(val);
+      }
+    };
+    assignNumericParam('cL', cribLen, 50, 160);
+    assignNumericParam('cW', cribWid, 35, 100);
+    assignNumericParam('mL', matLen, 45, 160);
+    assignNumericParam('mW', matWid, 30, 100);
+    assignNumericParam('mT', matThick, 2, 25);
 
     cribType?.addEventListener('change', () => {
       const preset = presets[cribType.value];
       if (preset && cribLen && cribWid && matLen && matWid && matThick) {
         [cribLen.value, cribWid.value, matLen.value, matWid.value, matThick.value] = preset.map(String);
-        evaluateFit();
+        evaluateFit(true);
       }
     });
 
     [cribLen, cribWid, matLen, matWid, matThick].forEach((input) => {
-      input?.addEventListener('input', evaluateFit);
+      input?.addEventListener('input', () => evaluateFit(true));
     });
 
-    evaluateFit();
+    copySetupBtn?.addEventListener('click', () => {
+      copyTextWithFeedback(latestSummary, copyStatus, 'Crib fit report copied!');
+    });
+    copyLinkBtn?.addEventListener('click', () => {
+      copyTextWithFeedback(latestShareUrl, copyStatus, 'Bookmark link copied with your crib measurements!');
+    });
+
+    evaluateFit(false);
   </script>
 </BaseLayout>

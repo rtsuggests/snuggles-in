@@ -16,6 +16,18 @@ export interface ProductPickItem {
   url?: string;
 }
 
+export interface HowToStepItem {
+  name: string;
+  text: string;
+}
+
+export interface HowToData {
+  name: string;
+  description: string;
+  totalTime?: string;
+  steps: HowToStepItem[];
+}
+
 interface Props {
   type: 'home' | 'tool' | 'guide' | 'page';
   title: string;
@@ -27,6 +39,8 @@ interface Props {
   faqs?: FaqItem[];
   products?: ProductPickItem[];
   toolCategory?: string;
+  toolFeatures?: string[];
+  howTo?: HowToData;
 }
 
 const {
@@ -40,6 +54,8 @@ const {
   faqs = [],
   products = [],
   toolCategory = 'UtilitiesApplication',
+  toolFeatures = [],
+  howTo,
 } = Astro.props;
 
 const schemas: Record<string, unknown>[] = [];
@@ -70,20 +86,24 @@ if (type === 'home') {
 if (type === 'tool') {
   schemas.push({
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'SoftwareApplication',
     name: title,
     description,
     url,
     applicationCategory: toolCategory,
-    operatingSystem: 'Any',
+    operatingSystem: 'Any (Web Browser)',
+    inLanguage: 'en-IN',
+    isAccessibleForFree: true,
+    ...(toolFeatures.length > 0 ? { featureList: toolFeatures.join(', ') } : {}),
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'INR',
     },
-    author: {
+    publisher: {
       '@type': 'Organization',
       name: SITE.teamName,
+      url: `${SITE.url}/about/`,
     },
   });
 }
@@ -94,6 +114,7 @@ if (type === 'guide') {
     '@type': 'Article',
     headline: title,
     description,
+    inLanguage: 'en-IN',
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,
@@ -129,6 +150,23 @@ if (type === 'guide') {
       })),
     });
   }
+}
+
+if (howTo && howTo.steps.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: howTo.name,
+    description: howTo.description,
+    ...(howTo.totalTime ? { totalTime: howTo.totalTime } : {}),
+    step: howTo.steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+      url: `${url}#step-${index + 1}`,
+    })),
+  });
 }
 
 if (breadcrumbs.length > 0) {

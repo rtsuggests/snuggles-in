@@ -1,13 +1,25 @@
 ---
 title: "Best Baby Co-Sleeping Nests & Mosquito Net Beds in India (Safe Sleep Rules)"
-description: "Understand AAP/IAP safe-sleep rules around padded baby nests, loungers, and folding mosquito net bedding sets in India—plus safer firm flat alternatives."
+seoTitle: "Best Mosquito Net Baby Beds India: Safe Sleep | Snuggles.in"
+description: "Compare firm flat cotton mosquito-net beds vs padded loungers in India—with AAP/IAP safe-sleep rules on bolsters, airflow & dengue protection."
 publishDate: "2026-11-01"
-updatedDate: "2026-11-18"
+updatedDate: "2026-12-26"
 category: "Safe Sleep"
 quickVerdict: "Padded bumper nests (DockATot-style pods) must ONLY be used for awake, supervised lounging—never unsupervised or overnight sleep—because soft raised walls pose suffocation risks. For mosquito protection during sleep, choose a firm, flat fold-out cotton gadda with a rigid dome mosquito net or attach a full-crib zip net to a standard cot."
 relatedTool:
   label: "Check Crib Mattress Safety"
   href: "/tools/crib-mattress-size-guide/"
+howTo:
+  name: "How to Create a Mosquito-Safe, AAP/IAP-Aligned Baby Sleep Space"
+  description: "Replace hazardous soft bolsters and coils with a firm flat crib and physical mesh barrier."
+  totalTime: "PT2M"
+  steps:
+    - name: "Remove All Bolsters, Pillows & Padded Nests From Sleep"
+      text: "Take out cylindrical side bolsters and U-shaped mustard-seed pillows from Indian gadda sets; reserve soft loungers strictly for awake, supervised floor lounging."
+    - name: "Use a Firm Flat Crib or Rigid Mesh Bassinet"
+      text: "Lay your baby on their back on a firm coconut coir or high-density foam mattress passing the <= 2.0 cm gap rule."
+    - name: "Add a Zippered Dome Mesh Canopy"
+      text: "Seal out dengue and malaria mosquitoes using a fine breathable crib-mounted zip net instead of smoky coils or plug-in vaporizers near the crib."
 products:
   - name: "SuperBottoms / Masilo Firm Flat Cotton Baby Bedding + Zip Mosquito Net"
     badge: "Best Firm Flat Mosquito-Safe Mat"

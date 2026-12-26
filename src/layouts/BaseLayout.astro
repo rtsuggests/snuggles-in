@@ -3,10 +3,16 @@ import '../styles/global.css';
 import { SITE } from '../config/site';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import SchemaOrg, { type BreadcrumbItem, type FaqItem, type ProductPickItem } from '../components/SchemaOrg.astro';
+import SchemaOrg, {
+  type BreadcrumbItem,
+  type FaqItem,
+  type HowToData,
+  type ProductPickItem,
+} from '../components/SchemaOrg.astro';
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
   schemaType?: 'home' | 'tool' | 'guide' | 'page';
   datePublished?: string;
@@ -15,11 +21,14 @@ interface Props {
   faqs?: FaqItem[];
   products?: ProductPickItem[];
   toolCategory?: string;
+  toolFeatures?: string[];
+  howTo?: HowToData;
   noindex?: boolean;
 }
 
 const {
   title,
+  seoTitle,
   description,
   schemaType = 'page',
   datePublished,
@@ -28,11 +37,17 @@ const {
   faqs = [],
   products = [],
   toolCategory,
+  toolFeatures,
+  howTo,
   noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
-const pageTitle = title.includes(SITE.name) || title.includes('Snuggles') ? title : `${title} | ${SITE.name}`;
+const effectiveTitle = seoTitle || title;
+const pageTitle =
+  effectiveTitle.includes(SITE.name) || effectiveTitle.includes('Snuggles')
+    ? effectiveTitle
+    : `${effectiveTitle} | ${SITE.name}`;
 ---
 
 <!doctype html>
@@ -80,6 +95,8 @@ const pageTitle = title.includes(SITE.name) || title.includes('Snuggles') ? titl
       faqs={faqs}
       products={products}
       toolCategory={toolCategory}
+      toolFeatures={toolFeatures}
+      howTo={howTo}
     />
   </head>
   <body class="min-h-screen bg-[#FAF9F6] text-[#1E293B] antialiased selection:bg-[#2E6F65] selection:text-white">

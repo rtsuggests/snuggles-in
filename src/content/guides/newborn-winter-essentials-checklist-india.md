@@ -1,13 +1,25 @@
 ---
 title: "Complete Newborn Winter Essentials Checklist for North India (Hospital Bag to Nursery)"
-description: "Practical, non-bloated newborn winter checklist for Delhi, NCR, Punjab, and Rajasthan—covering TOG sleep sacks, cotton layering, room heaters, and hospital bag items."
+seoTitle: "Newborn Winter Checklist North India: 2.5 TOG | Snuggles.in"
+description: "Hospital-bag-to-nursery winter checklist for Delhi, NCR & Punjab: 180–200 GSM cotton layers, 2.5 TOG sleep sacks, oil radiators & 40–55% RH."
 publishDate: "2026-11-05"
-updatedDate: "2026-11-22"
+updatedDate: "2026-12-26"
 category: "Checklists"
 quickVerdict: "Skip buying 15 thick woollen sweaters that irritate newborn skin. Build a smart 3-layer cotton-first winter system: soft cotton base onesies + breathable knit mid-layers + 2.5 TOG sleeping bags, paired with an oil-filled radiator and a digital hygrometer."
 relatedTool:
   label: "Plan Winter TOG Layers"
   href: "/tools/baby-tog-calculator/"
+howTo:
+  name: "How to Build a 3-Layer North India Newborn Winter Wardrobe"
+  description: "Dress your winter newborn comfortably between 11°C–22°C without wool rashes or overheating."
+  totalTime: "PT2M"
+  steps:
+    - name: "Start With 180–200 GSM Cotton Front-Open Base Layers"
+      text: "Use soft 100% combed cotton full-sleeve jablas and footed sleepsuits against bare skin to avoid acrylic or rough wool rashes."
+    - name: "Switch Heavy Razais for 2.5 TOG Cotton Sleep Sacks"
+      text: "Pair base cotton layers with a sleeveless 2.5 TOG quilted sleeping bag overnight, keeping indoor caps and loose blankets out of the crib."
+    - name: "Run an Oil-Filled Radiator & Track Humidity"
+      text: "Maintain a gentle 20°C–21°C room temperature with an OFR heater placed >=1.5 m away while keeping humidity between 40% and 55% RH."
 products:
   - name: "2.5 TOG Quilted Organic Cotton Winter Sleep Sack (Pack of 2)"
     badge: "Must-Have Night Sleep Essential"

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqSection from '../../components/FaqSection.astro';
+import HowToSteps from '../../components/HowToSteps.astro';
 import StarRating from '../../components/StarRating.astro';
 import { SITE } from '../../config/site';
 
@@ -17,12 +18,14 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const {
   title,
+  seoTitle,
   description,
   publishDate,
   updatedDate,
   category,
   quickVerdict,
   relatedTool,
+  howTo,
   products,
   faqs,
 } = entry.data;
@@ -41,6 +44,7 @@ const schemaProducts = products.map((p) => ({
 
 <BaseLayout
   title={title}
+  seoTitle={seoTitle}
   description={description}
   schemaType="guide"
   datePublished={publishDate}
@@ -48,6 +52,7 @@ const schemaProducts = products.map((p) => ({
   breadcrumbs={breadcrumbs}
   faqs={faqs}
   products={schemaProducts}
+  howTo={howTo}
 >
   <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
     <!-- Breadcrumb -->
@@ -61,17 +66,45 @@ const schemaProducts = products.map((p) => ({
 
     <!-- Header -->
     <header class="max-w-3xl">
-      <span class="clay-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold text-[#1F5149]">
-        {category} Buying Guide • Updated {updatedDate}
-      </span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="clay-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold text-[#1F5149]">
+          {category} Buying Guide
+        </span>
+        <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">
+          Last Updated: {updatedDate}
+        </span>
+      </div>
       <h1 class="font-display mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
         {title}
       </h1>
       <p class="mt-3 text-base leading-relaxed text-slate-600">{description}</p>
-      <p class="mt-3 text-xs font-semibold text-slate-500">
-        By <a href="/about/" class="text-[#2E6F65] underline">{SITE.teamName}</a> • Published {publishDate}
+      <p class="mt-3 text-xs font-semibold text-slate-600">
+        Researched by <a href="/about/" class="text-[#2E6F65] underline">{SITE.teamName}</a> • Published{' '}
+        <time datetime={publishDate}>{publishDate}</time> • Updated{' '}
+        <time datetime={updatedDate}>{updatedDate}</time>
       </p>
     </header>
+
+    <!-- YMYL Safety, Methodology & Non-Medical Notice Strip -->
+    <aside
+      aria-label="Evaluation Methodology and Non-Medical Safety Notice"
+      class="mt-6 grid gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 text-xs leading-relaxed text-slate-700 shadow-xs sm:grid-cols-2"
+    >
+      <div>
+        <p class="font-bold text-slate-900">How We Evaluate &amp; Safe-Sleep References</p>
+        <p class="mt-1">
+          Screened against Indian AC/winter climate fit, fabric GSM/TOG specs, BIS/ASTM/EN physical safety benchmarks, IHDI hip-healthy posture, and AAP/IAP safe-sleep guidance (firm flat surface, back-to-sleep, zero loose bedding).{' '}
+          <a href="/about/#methodology" class="font-semibold text-[#2E6F65] underline">Full Methodology →</a>
+        </p>
+      </div>
+      <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-amber-950">
+        <p class="font-bold text-amber-900">Non-Medical Educational Notice</p>
+        <p class="mt-1">
+          This guide provides consumer gear comparisons and comfort sizing—not pediatric medical advice. Consult a qualified pediatrician for infant health, prematurity, or sleep concerns.{' '}
+          <a href="/medical-disclaimer/" class="font-semibold text-[#B45309] underline">Medical Disclaimer</a>
+        </p>
+      </div>
+    </aside>
 
     <!-- 3D Quick Verdict Card -->
     <section class="scene-3d mt-8" aria-label="Quick Verdict">
@@ -244,14 +277,21 @@ const schemaProducts = products.map((p) => ({
       <Content />
     </div>
 
+    <HowToSteps howTo={howTo} />
+
     <!-- FAQs -->
     <FaqSection faqs={faqs} />
 
     <!-- Editorial Transparency Footer -->
     <aside class="mt-10 rounded-2xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-600">
-      <strong>Editorial &amp; Rating Transparency Note:</strong> Category illustrations depict representative product styles, and star ratings reflect independent Snuggles.in research scores (Safety, Indian Climate Fit, and Value)—not live Amazon.in buyer review averages, which change continuously. Links to Amazon.in include our affiliate tag. See our{' '}
-      <a href="/affiliate-disclosure/" class="font-semibold text-[#2E6F65] underline">Affiliate Disclosure</a> and{' '}
-      <a href="/medical-disclaimer/" class="font-semibold text-[#2E6F65] underline">Medical Disclaimer</a>.
+      <p>
+        <strong>Methodology, Safe-Sleep &amp; Non-Medical Disclaimer (Updated {updatedDate}):</strong> Evaluated independently by the {SITE.teamName} using Indian climate testing, fabric GSM/TOG verification, and BIS, ASTM, EN, IHDI, and AAP/IAP safe-sleep principles. Category illustrations depict representative product styles, and star ratings reflect independent Snuggles.in research scores—not live Amazon.in buyer review averages. This content is educational and does not replace qualified pediatric medical care.
+      </p>
+      <p class="mt-2">
+        Read our <a href="/about/#methodology" class="font-semibold text-[#2E6F65] underline">Safety &amp; Methodology</a>,{' '}
+        <a href="/medical-disclaimer/" class="font-semibold text-[#2E6F65] underline">Medical Disclaimer</a>, and{' '}
+        <a href="/affiliate-disclosure/" class="font-semibold text-[#2E6F65] underline">Affiliate Disclosure</a>.
+      </p>
     </aside>
   </article>
 </BaseLayout>

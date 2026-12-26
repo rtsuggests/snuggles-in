@@ -1,13 +1,25 @@
 ---
 title: "Best Baby Sleeping Bags & Wearable Blankets in India (2.5 TOG & Winter Guide)"
-description: "Compare the safest 2.5 TOG and all-season baby sleeping bags in India for Delhi winters, hill stations, and AC bedrooms without loose blanket hazards."
+seoTitle: "Best Baby Sleeping Bags India (0.5–3.5 TOG) | Snuggles.in"
+description: "Compare 2.5 TOG winter & 0.5 TOG AC baby sleeping bags in India by 160–200 GSM cotton, zippers & hip safety for Delhi winters & South AC nights."
 publishDate: "2026-10-12"
-updatedDate: "2026-11-20"
+updatedDate: "2026-12-26"
 category: "Sleepwear"
 quickVerdict: "For unheated North Indian winters (10°C–17°C), a 100% combed-cotton 2.5 TOG quilted sleep sack with a two-way covered zipper is the safest replacement for loose blankets. For 24°C–26°C AC bedrooms, choose a 0.5 TOG organic muslin sack."
 relatedTool:
   label: "Calculate Exact TOG Layer"
   href: "/tools/baby-tog-calculator/"
+howTo:
+  name: "How to Choose the Right Baby Sleeping Bag TOG for Indian Weather"
+  description: "Match crib temperature, cotton GSM base layers, and neck fit before buying a sleep sack in India."
+  totalTime: "PT2M"
+  steps:
+    - name: "Check Nursery Temperature at Crib Height"
+      text: "Use 2.5–3.5 TOG for 10°C–17°C North India winters, 1.0 TOG for 19°C–23°C mild rooms, and 0.5 TOG for 24°C–26°C South/West AC bedrooms."
+    - name: "Verify Neckline & Two-Way Zipper Guard"
+      text: "Confirm the baby’s head cannot pass through the fastened neck opening and choose a two-way YKK zipper with a soft chin-guard flap."
+    - name: "Pair With 100% Cotton Base Layers"
+      text: "Layer a 160–200 GSM cotton bodysuit underneath instead of synthetic fleece, leaving arms sleeveless and crib bare of loose razais."
 products:
   - name: "SuperBottoms 2.5 TOG Quilted Cotton Baby Sleeping Bag"
     badge: "Best Overall Winter Pick"

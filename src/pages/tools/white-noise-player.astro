@@ -1,11 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqSection from '../../components/FaqSection.astro';
+import HowToSteps from '../../components/HowToSteps.astro';
 import { amazonSearchUrl, SITE } from '../../config/site';
+import { getGuidePicksBySlug } from '../../utils/guidePicks';
 
 const pageTitle = 'Browser Baby White Noise & Shusher Player (Zero MP3)';
+const seoTitle = 'Baby White Noise & Shusher (<50 dB Timer) | Snuggles.in';
 const pageDescription =
-  'Free Web Audio API baby white noise generator with Steady White, Warm Brown, Soft Pink, Ceiling Fan Hum, and Rhythmic Shusher plus fade-out sleep timer.';
+  'Free browser white, brown, pink & fan noise synthesizer for Indian nurseries with 10s fade-out timer and <50 dB AAP/IAP infant ear safety rules.';
+
+const howTo = {
+  name: 'How to Play Safe Baby White Noise Under 50 dB',
+  description:
+    'Synthesize loop-free soothing sound in your browser while protecting infant hearing.',
+  totalTime: 'PT1M',
+  steps: [
+    {
+      name: 'Pick a Soothing Sound Profile',
+      text: 'Choose Warm Brown Noise for deep womb-like calming, Soft Pink or Ceiling Fan Hum for AC rooms, or Rhythmic Shusher during acute fussing.',
+    },
+    {
+      name: 'Set Sleep Timer & Safe Volume',
+      text: 'Select a 15, 30, or 60-minute timer (with automatic 10-second fade-out) and keep volume comfortable below 50 dB.',
+    },
+    {
+      name: 'Place Device 2 Meters Away',
+      text: 'Enable Airplane Mode if using a phone and place it on a stable surface at least 2 meters (6.5 feet) outside the crib.',
+    },
+  ],
+};
 
 const faqs = [
   {
@@ -42,15 +66,40 @@ const breadcrumbs = [
 
 const amazonMachineUrl = amazonSearchUrl('portable baby white noise sound machine rechargeable India');
 const amazonMonitorUrl = amazonSearchUrl('audio baby monitor India');
+
+const picksBySlug = await getGuidePicksBySlug([
+  'best-white-noise-machine-baby-india',
+  'best-baby-monitor-camera-india',
+]);
+
+const noisePickCatalog = JSON.stringify({
+  deep: [
+    picksBySlug['best-white-noise-machine-baby-india'][0],
+    picksBySlug['best-white-noise-machine-baby-india'][2],
+    picksBySlug['best-baby-monitor-camera-india'][0],
+  ].filter(Boolean),
+  fan: [
+    picksBySlug['best-white-noise-machine-baby-india'][1],
+    picksBySlug['best-white-noise-machine-baby-india'][3],
+    picksBySlug['best-baby-monitor-camera-india'][2],
+  ].filter(Boolean),
+});
 ---
 
 <BaseLayout
   title={pageTitle}
+  seoTitle={seoTitle}
   description={pageDescription}
   schemaType="tool"
   breadcrumbs={breadcrumbs}
   faqs={faqs}
+  howTo={howTo}
   toolCategory="MultimediaApplication"
+  toolFeatures={[
+    '5 loop-free Web Audio API sound profiles',
+    '15/30/60 min auto-off timer with 10s fade-out',
+    '<50 dB and 2-meter crib safety guidance',
+  ]}
 >
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
@@ -156,6 +205,32 @@ const amazonMonitorUrl = amazonSearchUrl('audio baby monitor India');
             </p>
           </div>
 
+          <!-- Saveable / Shareable Nursery Audio Setup -->
+          <div class="mt-4 rounded-2xl border border-white/15 bg-white/10 p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+                Save Setup
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  id="copy-noise-setup-btn"
+                  type="button"
+                  class="rounded-xl bg-white px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-xs transition hover:bg-amber-100"
+                >
+                  Copy Sound Setup
+                </button>
+                <button
+                  id="copy-noise-link-btn"
+                  type="button"
+                  class="rounded-xl border border-white/25 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-white/20"
+                >
+                  Copy Link
+                </button>
+              </div>
+            </div>
+            <p id="noise-copy-status" role="status" aria-live="polite" class="mt-1.5 min-h-[1rem] text-[11px] font-semibold text-amber-200"></p>
+          </div>
+
           <!-- 3D Rippling Acoustic Orb -->
           <div class="relative mx-auto my-8 flex h-44 w-44 items-center justify-center preserve-3d">
             <div
@@ -221,6 +296,35 @@ const amazonMonitorUrl = amazonSearchUrl('audio baby monitor India');
         </div>
       </div>
     </div>
+
+    <!-- Dynamic Matching Picks Bridged From Active Sound Profile -->
+    <section
+      id="noise-matching-picks"
+      class="mt-10 rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50/70 via-white to-[#E8F3F1]/60 p-6 sm:p-8"
+      aria-labelledby="noise-picks-heading"
+    >
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+            Bridge to Dedicated Battery-Backed Gear
+          </p>
+          <h2 id="noise-picks-heading" class="font-display mt-1 text-2xl font-extrabold text-slate-900">
+            Matching Hardware for <span id="noise-picks-label" class="text-[#2E6F65]">Warm Brown Noise</span>
+          </h2>
+        </div>
+        <a
+          href="/guides/best-white-noise-machine-baby-india/"
+          class="text-xs font-bold text-[#2E6F65] underline hover:text-[#1F5149]"
+        >
+          Compare all portable sound machines →
+        </a>
+      </div>
+      <div id="noise-picks-grid" class="scene-3d mt-5 grid gap-5 md:grid-cols-3"></div>
+    </section>
+
+    <script id="noise-pick-catalog" type="application/json" set:html={noisePickCatalog} />
+
+    <HowToSteps howTo={howTo} />
 
     <!-- 700+ Words Educational Content -->
     <article class="prose-snuggles mt-14 max-w-4xl">
@@ -301,6 +405,14 @@ const amazonMonitorUrl = amazonSearchUrl('audio baby monitor India');
   </section>
 
   <script>
+    import {
+      copyTextWithFeedback,
+      getQueryParams,
+      renderMatchingPicks,
+      syncQueryParams,
+      type MatchingPick,
+    } from '../../scripts/toolHelpers';
+
     type ProfileKey = 'brown' | 'pink' | 'white' | 'fan' | 'shush';
 
     const profileTitles: Record<ProfileKey, string> = {
@@ -322,6 +434,20 @@ const amazonMonitorUrl = amazonSearchUrl('audio baby monitor India');
     const timerButtons = document.querySelectorAll<HTMLButtonElement>('.timer-btn');
     const orbOuter = document.getElementById('orb-ring-outer');
     const orbMid = document.getElementById('orb-ring-mid');
+    const copySetupBtn = document.getElementById('copy-noise-setup-btn');
+    const copyLinkBtn = document.getElementById('copy-noise-link-btn');
+    const copyStatus = document.getElementById('noise-copy-status');
+    const picksLabel = document.getElementById('noise-picks-label');
+    const picksGrid = document.getElementById('noise-picks-grid');
+    const catalogEl = document.getElementById('noise-pick-catalog');
+
+    const pickCatalog: Record<'deep' | 'fan', MatchingPick[]> = catalogEl
+      ? JSON.parse(catalogEl.textContent || '{}')
+      : { deep: [], fan: [] };
+
+    let lastPickBucket: 'deep' | 'fan' | '' = '';
+    let latestShareUrl = window.location.href;
+    let latestSummary = '';
 
     let audioCtx: AudioContext | null = null;
     let masterGain: GainNode | null = null;
@@ -548,8 +674,61 @@ const amazonMonitorUrl = amazonSearchUrl('audio baby monitor India');
       setPlayingState(!isPlaying);
     });
 
+    function syncSavedNoiseState(pushUrl = true) {
+      const vol = volumeSlider?.value || '45';
+      if (pushUrl) {
+        latestShareUrl = syncQueryParams({
+          profile: currentProfile,
+          vol,
+          timer: String(timerMinutes),
+        });
+      }
+      const timerText = timerMinutes === 0 ? 'Continuous' : `${timerMinutes} min (10s fade-out)`;
+      latestSummary = `Snuggles.in Nursery Audio — ${profileTitles[currentProfile]} at ${vol}% output (<50 dB, 2m from crib), Timer: ${timerText}. Link: ${latestShareUrl}`;
+
+      const bucket: 'deep' | 'fan' =
+        currentProfile === 'fan' || currentProfile === 'white' ? 'fan' : 'deep';
+      if (picksLabel) picksLabel.textContent = profileTitles[currentProfile];
+      if (lastPickBucket !== bucket) {
+        lastPickBucket = bucket;
+        renderMatchingPicks(picksGrid, pickCatalog[bucket] || []);
+      }
+    }
+
+    function applyProfileSelection(key: ProfileKey, pushUrl = true) {
+      currentProfile = key;
+      if (activeTitle) activeTitle.textContent = profileTitles[key];
+      profileButtons.forEach((b) => {
+        const active = b.dataset.profile === key;
+        b.classList.toggle('border-[#2E6F65]', active);
+        b.classList.toggle('bg-[#E8F3F1]', active);
+        b.classList.toggle('border-slate-200', !active);
+        b.classList.toggle('bg-white', !active);
+      });
+      syncSavedNoiseState(pushUrl);
+      if (isPlaying) startProfileAudio();
+    }
+
+    function applyTimerSelection(minutes: number, pushUrl = true) {
+      timerMinutes = minutes;
+      remainingSeconds = timerMinutes * 60;
+      fadeStarted = false;
+      updateTimerDisplay();
+      timerButtons.forEach((b) => {
+        const active = Number(b.dataset.timer) === minutes;
+        b.classList.toggle('border-2', active);
+        b.classList.toggle('border-[#2E6F65]', active);
+        b.classList.toggle('bg-[#E8F3F1]', active);
+        b.classList.toggle('text-[#1F5149]', active);
+        b.classList.toggle('border-slate-300', !active);
+        b.classList.toggle('bg-white', !active);
+      });
+      syncSavedNoiseState(pushUrl);
+    }
+
     volumeSlider?.addEventListener('input', () => {
       syncVolumeSlider();
+      syncSavedNoiseState(true);
       if (audioCtx && masterGain && isPlaying && !fadeStarted) {
         masterGain.gain.setTargetAtTime(getVolumeGain(), audioCtx.currentTime, 0.05);
       }
@@ -557,39 +736,39 @@ const amazonMonitorUrl = amazonSearchUrl('audio baby monitor India');
 
     profileButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const key = btn.dataset.profile as ProfileKey;
-        currentProfile = key;
-        if (activeTitle) activeTitle.textContent = profileTitles[key];
-        profileButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('border-[#2E6F65]', active);
-          b.classList.toggle('bg-[#E8F3F1]', active);
-          b.classList.toggle('border-slate-200', !active);
-          b.classList.toggle('bg-white', !active);
-        });
-        if (isPlaying) startProfileAudio();
+        applyProfileSelection(btn.dataset.profile as ProfileKey, true);
       });
     });
 
     timerButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        timerMinutes = Number(btn.dataset.timer || 0);
-        remainingSeconds = timerMinutes * 60;
-        fadeStarted = false;
-        updateTimerDisplay();
-        timerButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('border-2', active);
-          b.classList.toggle('border-[#2E6F65]', active);
-          b.classList.toggle('bg-[#E8F3F1]', active);
-          b.classList.toggle('text-[#1F5149]', active);
-          b.classList.toggle('border-slate-300', !active);
-          b.classList.toggle('bg-white', !active);
-        });
+        applyTimerSelection(Number(btn.dataset.timer || 0), true);
       });
     });
 
+    copySetupBtn?.addEventListener('click', () => {
+      copyTextWithFeedback(latestSummary, copyStatus, 'Sound setup copied!');
+    });
+    copyLinkBtn?.addEventListener('click', () => {
+      copyTextWithFeedback(latestShareUrl, copyStatus, 'Bookmark link copied with your profile & timer!');
+    });
+
+    const params = getQueryParams();
+    const pProfile = params.get('profile') as ProfileKey | null;
+    const pVol = Number(params.get('vol'));
+    const pTimer = Number(params.get('timer'));
+
+    if (volumeSlider && Number.isFinite(pVol) && pVol >= 5 && pVol <= 100) {
+      volumeSlider.value = String(Math.round(pVol));
+    }
     syncVolumeSlider();
-    updateTimerDisplay();
+    applyProfileSelection(
+      pProfile && ['brown', 'pink', 'white', 'fan', 'shush'].includes(pProfile) ? pProfile : 'brown',
+      false
+    );
+    applyTimerSelection(
+      [0, 15, 30, 60].includes(pTimer) && params.has('timer') ? pTimer : 30,
+      false
+    );
   </script>
 </BaseLayout>

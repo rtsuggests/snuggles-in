@@ -4,6 +4,7 @@ const guides = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     publishDate: z.string(),
     updatedDate: z.string(),
@@ -14,6 +15,19 @@ const guides = defineCollection({
       .object({
         label: z.string(),
         href: z.string(),
+      })
+      .optional(),
+    howTo: z
+      .object({
+        name: z.string(),
+        description: z.string(),
+        totalTime: z.string().optional(),
+        steps: z.array(
+          z.object({
+            name: z.string(),
+            text: z.string(),
+          })
+        ),
       })
       .optional(),
     products: z.array(

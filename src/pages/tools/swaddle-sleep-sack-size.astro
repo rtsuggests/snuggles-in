@@ -1,11 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqSection from '../../components/FaqSection.astro';
+import HowToSteps from '../../components/HowToSteps.astro';
 import { amazonSearchUrl, SITE } from '../../config/site';
+import { getGuidePicksBySlug } from '../../utils/guidePicks';
 
 const pageTitle = 'Swaddle & Sleep Sack Size Finder for Indian Babies';
+const seoTitle = 'Swaddle & Sleep Sack Size Finder India (kg/cm) | Snuggles.in';
 const pageDescription =
-  'Find the exact swaddle or arms-free sleep sack size (Newborn S, M, L, XL) by baby weight (kg), length (cm), and rolling milestone across Indian baby brands.';
+  'Match baby weight (2.5–16 kg), cm length & rolling milestone to 0.5–2.5 TOG Indian sleepwear sizes with IHDI hip-healthy fit rules.';
+
+const howTo = {
+  name: 'How to Find the Safest Swaddle or Sleep Sack Size in India',
+  description:
+    'Check baby weight in kg, length in cm, and rolling milestone to avoid loose neckline hazards and hip dysplasia.',
+  totalTime: 'PT1M',
+  steps: [
+    {
+      name: 'Enter Weight (kg) and Height (cm)',
+      text: 'Slide to your baby’s latest weight (2.5–16.0 kg) and crown-to-heel length (48–95 cm) rather than relying solely on age labels.',
+    },
+    {
+      name: 'Verify the Rolling-Over Milestone',
+      text: 'Select Yes if your baby shows any side-rolling signs; the finder switches from arms-in swaddles to arms-free wearable blankets per AAP/IAP safe-sleep rules.',
+    },
+    {
+      name: 'Check Two-Finger Neckline & Hip Room',
+      text: 'Confirm two adult fingers fit snugly at the collarbone while the lower pouch stays wide enough for natural frog-leg M-position flexion.',
+    },
+  ],
+};
 
 const faqs = [
   {
@@ -42,15 +66,32 @@ const breadcrumbs = [
 
 const amazonSwaddleUrl = amazonSearchUrl('organic cotton muslin baby swaddle wrap India');
 const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blanket India');
+
+const picksBySlug = await getGuidePicksBySlug([
+  'best-muslin-swaddle-wraps-india',
+  'best-baby-sleeping-bag-india-winter',
+]);
+
+const swaddlePickCatalog = JSON.stringify({
+  swaddle: picksBySlug['best-muslin-swaddle-wraps-india'].slice(0, 3),
+  sack: picksBySlug['best-baby-sleeping-bag-india-winter'].slice(0, 3),
+});
 ---
 
 <BaseLayout
   title={pageTitle}
+  seoTitle={seoTitle}
   description={pageDescription}
   schemaType="tool"
   breadcrumbs={breadcrumbs}
   faqs={faqs}
+  howTo={howTo}
   toolCategory="UtilitiesApplication"
+  toolFeatures={[
+    'Weight (2.5–16.0 kg) and height (48–95 cm) size matcher',
+    'Rolling-over arms-free safety switch',
+    'SuperBottoms, Masilo, Haus & Kinder & LuvLap size map',
+  ]}
 >
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-6 text-xs font-semibold text-slate-500">
@@ -189,6 +230,32 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
             </p>
           </div>
 
+          <!-- Saveable / Shareable Size Setup -->
+          <div class="mt-4 rounded-2xl border border-white/15 bg-white/10 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+                Save or Share Fit Summary
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  id="copy-swaddle-setup-btn"
+                  type="button"
+                  class="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-xs transition hover:bg-amber-100"
+                >
+                  Copy Size Setup
+                </button>
+                <button
+                  id="copy-swaddle-link-btn"
+                  type="button"
+                  class="rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/20"
+                >
+                  Copy Bookmark Link
+                </button>
+              </div>
+            </div>
+            <p id="swaddle-copy-status" role="status" aria-live="polite" class="mt-2 min-h-[1rem] text-[11px] font-semibold text-amber-200"></p>
+          </div>
+
           <!-- Contextual Amazon CTA -->
           <div class="mt-6 rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
             <div class="flex items-start gap-3.5">
@@ -228,6 +295,36 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
         </div>
       </div>
     </div>
+
+    <!-- Dynamic Matching Picks Bridged From Size & Rolling Milestone -->
+    <section
+      id="swaddle-matching-picks"
+      class="mt-10 rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50/70 via-white to-[#E8F3F1]/60 p-6 sm:p-8"
+      aria-labelledby="swaddle-picks-heading"
+    >
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+            Bridge to Curated Amazon.in Comparisons
+          </p>
+          <h2 id="swaddle-picks-heading" class="font-display mt-1 text-2xl font-extrabold text-slate-900">
+            Matching Picks for <span id="swaddle-picks-label" class="text-[#2E6F65]">M (3–6m)</span>
+          </h2>
+        </div>
+        <a
+          id="swaddle-picks-guide-cta"
+          href="/guides/best-muslin-swaddle-wraps-india/"
+          class="text-xs font-bold text-[#2E6F65] underline hover:text-[#1F5149]"
+        >
+          Compare all options in our full guide →
+        </a>
+      </div>
+      <div id="swaddle-picks-grid" class="scene-3d mt-5 grid gap-5 md:grid-cols-3"></div>
+    </section>
+
+    <script id="swaddle-pick-catalog" type="application/json" set:html={swaddlePickCatalog} />
+
+    <HowToSteps howTo={howTo} />
 
     <!-- 700+ Words Educational Content -->
     <article class="prose-snuggles mt-14 max-w-4xl">
@@ -299,6 +396,14 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
   </section>
 
   <script>
+    import {
+      copyTextWithFeedback,
+      getQueryParams,
+      renderMatchingPicks,
+      syncQueryParams,
+      type MatchingPick,
+    } from '../../scripts/toolHelpers';
+
     const app = document.getElementById('swaddle-app');
     const weightSlider = document.getElementById('baby-weight-slider') as HTMLInputElement | null;
     const heightSlider = document.getElementById('baby-height-slider') as HTMLInputElement | null;
@@ -313,6 +418,21 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
     const ctaTitle = document.getElementById('swaddle-cta-title');
     const ctaLink = document.getElementById('swaddle-cta-link') as HTMLAnchorElement | null;
     const ctaImg = document.getElementById('swaddle-cta-img') as HTMLImageElement | null;
+    const copySetupBtn = document.getElementById('copy-swaddle-setup-btn');
+    const copyLinkBtn = document.getElementById('copy-swaddle-link-btn');
+    const copyStatus = document.getElementById('swaddle-copy-status');
+    const picksLabel = document.getElementById('swaddle-picks-label');
+    const picksGrid = document.getElementById('swaddle-picks-grid');
+    const picksGuideCta = document.getElementById('swaddle-picks-guide-cta') as HTMLAnchorElement | null;
+    const catalogEl = document.getElementById('swaddle-pick-catalog');
+
+    const pickCatalog: Record<'swaddle' | 'sack', MatchingPick[]> = catalogEl
+      ? JSON.parse(catalogEl.textContent || '{}')
+      : { swaddle: [], sack: [] };
+
+    let latestSummary = '';
+    let latestShareUrl = window.location.href;
+    let lastCategory: 'swaddle' | 'sack' | '' = '';
 
     function syncRangeVisual(input: HTMLInputElement | null) {
       if (!input) return;
@@ -321,7 +441,7 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
       input.style.setProperty('--control-value', input.value);
     }
 
-    function updateSwaddleFinder() {
+    function updateSwaddleFinder(pushUrl = true) {
       const weight = Number(weightSlider?.value || 5.5);
       const height = Number(heightSlider?.value || 61);
       const isRolling =
@@ -404,11 +524,60 @@ const amazonSackUrl = amazonSearchUrl('arms free baby sleeping bag wearable blan
           if (ctaImg) ctaImg.src = '/images/products/muslin-swaddle.jpg';
         }
       }
+
+      const categoryKey: 'swaddle' | 'sack' = mustArmsFree ? 'sack' : 'swaddle';
+      if (picksLabel) {
+        picksLabel.textContent = `${size} — ${mustArmsFree ? 'Arms-Free Sleep Sacks' : 'Hip-Safe Muslin Swaddles'}`;
+      }
+      if (picksGuideCta) {
+        picksGuideCta.href = mustArmsFree
+          ? '/guides/best-baby-sleeping-bag-india-winter/'
+          : '/guides/best-muslin-swaddle-wraps-india/';
+      }
+      if (lastCategory !== categoryKey) {
+        lastCategory = categoryKey;
+        renderMatchingPicks(picksGrid, pickCatalog[categoryKey] || []);
+      }
+
+      if (pushUrl) {
+        latestShareUrl = syncQueryParams({
+          weight: weight.toFixed(1),
+          height: String(height),
+          rolling: isRolling ? 'yes' : 'no',
+        });
+      }
+      latestSummary = `Snuggles.in Sleepwear Fit — ${weight.toFixed(1)} kg, ${height} cm, Rolling: ${
+        isRolling ? 'Yes (Arms-Free ONLY)' : 'No'
+      } -> Size ${size} (${mustArmsFree ? 'Arms-Free Sleep Sack' : 'Swaddle or Transition Sack'}). Saved link: ${latestShareUrl}`;
     }
 
-    weightSlider?.addEventListener('input', updateSwaddleFinder);
-    heightSlider?.addEventListener('input', updateSwaddleFinder);
-    rollingInputs.forEach((r) => r.addEventListener('change', updateSwaddleFinder));
-    updateSwaddleFinder();
+    const params = getQueryParams();
+    const pWeight = Number(params.get('weight'));
+    const pHeight = Number(params.get('height'));
+    const pRolling = params.get('rolling');
+
+    if (weightSlider && Number.isFinite(pWeight) && pWeight >= 2.5 && pWeight <= 16) {
+      weightSlider.value = pWeight.toFixed(1);
+    }
+    if (heightSlider && Number.isFinite(pHeight) && pHeight >= 48 && pHeight <= 95) {
+      heightSlider.value = String(Math.round(pHeight));
+    }
+    if (pRolling === 'yes' || pRolling === 'no') {
+      rollingInputs.forEach((r) => {
+        r.checked = r.value === pRolling;
+      });
+    }
+
+    weightSlider?.addEventListener('input', () => updateSwaddleFinder(true));
+    heightSlider?.addEventListener('input', () => updateSwaddleFinder(true));
+    rollingInputs.forEach((r) => r.addEventListener('change', () => updateSwaddleFinder(true)));
+    copySetupBtn?.addEventListener('click', () => {
+      copyTextWithFeedback(latestSummary, copyStatus, 'Size & safety setup copied!');
+    });
+    copyLinkBtn?.addEventListener('click', () => {
+      copyTextWithFeedback(latestShareUrl, copyStatus, 'Bookmark link copied with your baby’s measurements!');
+    });
+
+    updateSwaddleFinder(false);
   </script>
 </BaseLayout>

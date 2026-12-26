@@ -1,13 +1,25 @@
 ---
 title: "Best Convertible Wooden Baby Cribs & Cots in India (With Mattress Sizing)"
-description: "Compare solid New Zealand pine and sheesham convertible wooden baby cribs in India screened for <= 6 cm bar spacing, non-toxic finishes, and exact mattress dimensions."
+seoTitle: "Best Wooden Cribs India: BIS/ASTM <=6 cm Slat | Snuggles.in"
+description: "Compare convertible pine & sheesham wooden cribs in India screened for <=6 cm ASTM/BIS bar spacing, zero-VOC polish & 120×60/130×70 cm mattress fit."
 publishDate: "2026-10-16"
-updatedDate: "2026-11-19"
+updatedDate: "2026-12-26"
 category: "Nursery"
 quickVerdict: "Look for a solid pine or sheesham convertible wooden crib with fixed (non-drop-side) rails, bar spacing <= 6 cm, at least 3 mattress height levels, and standard internal dimensions (130×70 cm or 120×60 cm) so you can easily fit a safe firm mattress."
 relatedTool:
   label: "Verify Mattress Fit Now"
   href: "/tools/crib-mattress-size-guide/"
+howTo:
+  name: "How to Inspect a Wooden Baby Crib for BIS/ASTM Safe Geometry"
+  description: "Four physical safety checks before placing an infant inside any wooden crib in India."
+  totalTime: "PT2M"
+  steps:
+    - name: "Verify <= 6 cm Slat Spacing & Fixed Rails"
+      text: "Measure between vertical crib bars with a tape (must be <= 6 cm) and choose fixed rigid rails over sliding drop-side latches."
+    - name: "Check Internal Size for <= 2.0 cm Mattress Gap"
+      text: "Measure internal wooden frame length and width (commonly 120×60 or 130×70 cm) and verify the mattress passes the Two-Finger Gap Rule."
+    - name: "Position Away From AC Vents & Cords"
+      text: "Lock caster brakes, lower the mattress base before baby sits or pulls up, and keep 1 meter clear of curtain cords and direct AC airflow."
 products:
   - name: "StarAndDaisy / R for Rabbit Convertible Wooden Baby Crib"
     badge: "Best Overall Convertible Pine Cot"

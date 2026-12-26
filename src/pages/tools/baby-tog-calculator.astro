@@ -1,11 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqSection from '../../components/FaqSection.astro';
+import HowToSteps from '../../components/HowToSteps.astro';
 import { amazonSearchUrl, SITE } from '../../config/site';
+import { getGuidePicksBySlug } from '../../utils/guidePicks';
 
 const pageTitle = 'India Baby TOG & Sleep Layering Calculator (10°C–34°C)';
+const seoTitle = 'Baby TOG Calculator: AC & Winter 0.2–3.5 TOG | Snuggles.in';
 const pageDescription =
-  'Calculate the exact TOG sleep sack rating and clothing layers for your baby based on Indian room temperatures (Delhi winters, AC rooms, coastal summers) and baby age.';
+  'Calculate exact 0.2–3.5 TOG sleep sacks & cotton GSM layers for 24°C AC rooms, North India winters (10°C–16°C) & humid South India nights.';
+
+const howTo = {
+  name: 'How to Calculate Baby Sleep Layers for Indian AC & Winter Rooms',
+  description:
+    'Match your crib-level thermometer reading and baby age to a safe 0.2–3.5 TOG sleep sack without overheating.',
+  totalTime: 'PT1M',
+  steps: [
+    {
+      name: 'Measure Crib-Level Room Temperature',
+      text: 'Read a digital hygrometer at crib mattress height (10°C–34°C), or pick a North/South India climate preset—avoid relying solely on high wall AC displays.',
+    },
+    {
+      name: 'Select Your Baby’s Age Stage',
+      text: 'Pick 0–3m, 3–6m, 6–12m, or 12–24m to tailor swaddle-to-arms-free sleep sack safety guidance.',
+    },
+    {
+      name: 'Apply the Cotton GSM & Chest Check',
+      text: 'Dress your baby in the exact cotton bodysuit plus TOG sack stack, skip indoor caps and loose blankets, and feel the chest or back of neck before sleeping.',
+    },
+  ],
+};
 
 const faqs = [
   {
@@ -44,15 +68,54 @@ const amazonBag05 = amazonSearchUrl('0.5 TOG cotton baby sleeping bag India');
 const amazonBag25 = amazonSearchUrl('2.5 TOG winter baby sleeping bag India');
 const amazonBag02 = amazonSearchUrl('organic cotton muslin baby sleep sack summer India');
 const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer baby nursery India');
+
+const picksBySlug = await getGuidePicksBySlug([
+  'best-baby-sleeping-bag-india-winter',
+  'best-muslin-swaddle-wraps-india',
+  'best-room-thermometer-hygrometer-baby',
+  'newborn-winter-essentials-checklist-india',
+]);
+
+const winterPicks = [
+  picksBySlug['best-baby-sleeping-bag-india-winter'][0],
+  picksBySlug['best-baby-sleeping-bag-india-winter'][2],
+  picksBySlug['best-room-thermometer-hygrometer-baby'][0],
+].filter(Boolean);
+
+const mildPicks = [
+  picksBySlug['best-baby-sleeping-bag-india-winter'][1],
+  picksBySlug['best-muslin-swaddle-wraps-india'][3],
+  picksBySlug['best-room-thermometer-hygrometer-baby'][1],
+].filter(Boolean);
+
+const summerPicks = [
+  picksBySlug['best-muslin-swaddle-wraps-india'][0],
+  picksBySlug['best-muslin-swaddle-wraps-india'][1],
+  picksBySlug['best-muslin-swaddle-wraps-india'][2],
+].filter(Boolean);
+
+const togPickCatalog = JSON.stringify({
+  winter: winterPicks,
+  mild: mildPicks,
+  summer: summerPicks,
+});
 ---
 
 <BaseLayout
   title={pageTitle}
+  seoTitle={seoTitle}
   description={pageDescription}
   schemaType="tool"
   breadcrumbs={breadcrumbs}
   faqs={faqs}
+  howTo={howTo}
   toolCategory="HealthApplication"
+  toolFeatures={[
+    '10°C–34°C room temperature slider',
+    'North India winter and AC room presets',
+    '0.2 to 3.5 TOG sleep sack calculator',
+    '3D cotton GSM layering breakdown',
+  ]}
 >
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
     <!-- Breadcrumb -->
@@ -195,6 +258,32 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
             At 3–6 months, stop arms-in swaddling if your baby shows any sign of rolling over and switch to an arms-free sleep sack.
           </p>
 
+          <!-- Shareable / Saveable 2 AM Room Setup Actions -->
+          <div class="mt-4 rounded-2xl border border-white/15 bg-white/10 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+                Save or Share for 2 AM Checks
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  id="copy-tog-setup-btn"
+                  type="button"
+                  class="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-xs transition hover:bg-amber-100"
+                >
+                  Copy Room Setup
+                </button>
+                <button
+                  id="copy-tog-link-btn"
+                  type="button"
+                  class="rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/20"
+                >
+                  Copy Bookmark Link
+                </button>
+              </div>
+            </div>
+            <p id="tog-copy-status" role="status" aria-live="polite" class="mt-2 min-h-[1rem] text-[11px] font-semibold text-amber-200"></p>
+          </div>
+
           <!-- Contextual Amazon.in Product Box -->
           <div class="mt-6 rounded-2xl border border-amber-300/40 bg-white/95 p-4 text-slate-900 shadow-lg">
             <div class="flex items-start gap-3.5">
@@ -242,6 +331,36 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
         </div>
       </div>
     </div>
+
+    <!-- Dynamic Matching Picks Bridged From Calculated TOG -->
+    <section
+      id="tog-matching-picks"
+      class="mt-10 rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50/70 via-white to-[#E8F3F1]/60 p-6 sm:p-8"
+      aria-labelledby="tog-picks-heading"
+    >
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#B45309]">
+            Bridge to Curated Amazon.in Comparisons
+          </p>
+          <h2 id="tog-picks-heading" class="font-display mt-1 text-2xl font-extrabold text-slate-900">
+            Matching Picks for <span id="picks-tog-label" class="text-[#2E6F65]">1.0 TOG</span>
+          </h2>
+        </div>
+        <a
+          id="picks-guide-cta"
+          href="/guides/best-baby-sleeping-bag-india-winter/"
+          class="text-xs font-bold text-[#2E6F65] underline hover:text-[#1F5149]"
+        >
+          Compare all sleep sacks in our full guide →
+        </a>
+      </div>
+      <div id="tog-picks-grid" class="scene-3d mt-5 grid gap-5 md:grid-cols-3"></div>
+    </section>
+
+    <script id="tog-pick-catalog" type="application/json" set:html={togPickCatalog} />
+
+    <HowToSteps howTo={howTo} />
 
     <!-- 700+ Words Educational Content Below Tool -->
     <article class="prose-snuggles mt-14 max-w-4xl">
@@ -323,6 +442,14 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
   </section>
 
   <script>
+    import {
+      copyTextWithFeedback,
+      getQueryParams,
+      renderMatchingPicks,
+      syncQueryParams,
+      type MatchingPick,
+    } from '../../scripts/toolHelpers';
+
     const app = document.getElementById('tog-app');
     const slider = document.getElementById('room-temp-slider') as HTMLInputElement | null;
     const numberInput = document.getElementById('room-temp-number') as HTMLInputElement | null;
@@ -337,10 +464,26 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
     const recImg = document.getElementById('amazon-rec-img') as HTMLImageElement | null;
     const recRating = document.getElementById('amazon-rec-rating');
     const presetButtons = document.querySelectorAll<HTMLButtonElement>('.preset-btn');
+    const copySetupBtn = document.getElementById('copy-tog-setup-btn');
+    const copyLinkBtn = document.getElementById('copy-tog-link-btn');
+    const copyStatus = document.getElementById('tog-copy-status');
+    const picksLabel = document.getElementById('picks-tog-label');
+    const picksGrid = document.getElementById('tog-picks-grid');
+    const picksGuideCta = document.getElementById('picks-guide-cta') as HTMLAnchorElement | null;
+    const catalogEl = document.getElementById('tog-pick-catalog');
+
+    const pickCatalog: Record<'winter' | 'mild' | 'summer', MatchingPick[]> = catalogEl
+      ? JSON.parse(catalogEl.textContent || '{}')
+      : { winter: [], mild: [], summer: [] };
+
+    let latestSummaryText = '';
+    let latestShareUrl = window.location.href;
+    let lastBucket: 'winter' | 'mild' | 'summer' | '' = '';
 
     interface TogPlan {
       tog: string;
       zone: string;
+      bucket: 'winter' | 'mild' | 'summer';
       layers: { label: string; tag: string; color: string }[];
       recName: string;
       recUrlKey: 'url02' | 'url05' | 'url25';
@@ -351,6 +494,7 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
         return {
           tog: '3.5 TOG',
           zone: 'Chilly Winter Night',
+          bucket: 'winter',
           layers: [
             { label: '3.5 TOG Quilted Winter Sleep Sack', tag: 'Outer Layer', color: 'bg-amber-400' },
             { label: '100% Cotton Full-Sleeve Sleepsuit', tag: 'Mid Layer', color: 'bg-emerald-500' },
@@ -364,6 +508,7 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
         return {
           tog: '2.5 TOG',
           zone: 'Cool Winter / Hill Station',
+          bucket: 'winter',
           layers: [
             { label: '2.5 TOG Quilted Cotton Sleep Sack', tag: 'Outer Layer', color: 'bg-amber-400' },
             { label: 'Full-Sleeve Cotton Bodysuit / Romper', tag: 'Mid Layer', color: 'bg-emerald-500' },
@@ -377,6 +522,7 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
         return {
           tog: '2.5 TOG (or 1.0)',
           zone: 'Pleasant Cool Night',
+          bucket: 'mild',
           layers: [
             { label: '2.5 TOG Sack (or 1.0 TOG + Full Sleepsuit)', tag: 'Outer Layer', color: 'bg-emerald-500' },
             { label: 'Short-Sleeve Combed Cotton Onesie', tag: 'Base Layer', color: 'bg-amber-400' },
@@ -389,6 +535,7 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
         return {
           tog: '1.0 TOG',
           zone: 'Ideal AC Nursery',
+          bucket: 'mild',
           layers: [
             { label: '1.0 TOG Interlock Cotton Sleep Sack', tag: 'Outer Layer', color: 'bg-emerald-500' },
             { label: 'Short or Full-Sleeve Cotton Bodysuit', tag: 'Base Layer', color: 'bg-amber-400' },
@@ -401,6 +548,7 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
         return {
           tog: '0.5 TOG',
           zone: 'Indian Split AC (24–27°C)',
+          bucket: 'summer',
           layers: [
             { label: '0.5 TOG Organic Muslin / Cotton Sleep Sack', tag: 'Outer Layer', color: 'bg-teal-500' },
             { label: temp >= 26 ? 'Sleeveless Cotton Vest or Diaper Only' : 'Short-Sleeve Cotton Onesie', tag: 'Base Layer', color: 'bg-amber-400' },
@@ -412,6 +560,7 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
       return {
         tog: '0.2 TOG / None',
         zone: 'Warm / Non-AC Summer',
+        bucket: 'summer',
         layers: [
           { label: '0.2 TOG Ultra-Light Muslin Wrap (or None)', tag: 'Optional', color: 'bg-sky-400' },
           { label: 'Breathable Diaper + Sleeveless Cotton Jabla', tag: 'Base Layer', color: 'bg-emerald-500' },
@@ -428,8 +577,10 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
       '12-24m': 'Toddlers (12–24m) who kick off blankets sleep warmer and safer in footed sleep sacks or wearable blankets.',
     };
 
-    function updateCalculator(tempRaw: number) {
+    function updateCalculator(tempRaw: number, pushUrl = true) {
       const temp = Math.min(34, Math.max(10, Math.round(tempRaw)));
+      const age = ageSelect?.value || '3-6m';
+
       if (slider) {
         slider.value = String(temp);
         slider.setAttribute('aria-valuetext', `${temp} degrees Celsius`);
@@ -461,8 +612,8 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
           .join('');
       }
 
-      if (ageSelect && ageNote) {
-        ageNote.textContent = ageNotes[ageSelect.value] || ageNotes['3-6m'];
+      if (ageNote) {
+        ageNote.textContent = ageNotes[age] || ageNotes['3-6m'];
       }
 
       if (app && recTitle && recLink) {
@@ -481,6 +632,25 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
         }
       }
 
+      if (picksLabel) picksLabel.textContent = `${plan.tog} (${temp}°C)`;
+      if (picksGuideCta) {
+        picksGuideCta.href =
+          plan.bucket === 'summer'
+            ? '/guides/best-muslin-swaddle-wraps-india/'
+            : '/guides/best-baby-sleeping-bag-india-winter/';
+      }
+      if (lastBucket !== plan.bucket) {
+        lastBucket = plan.bucket;
+        renderMatchingPicks(picksGrid, pickCatalog[plan.bucket] || []);
+      }
+
+      if (pushUrl) {
+        latestShareUrl = syncQueryParams({ temp: String(temp), age });
+      }
+      latestSummaryText = `Snuggles.in Baby Sleep Setup — ${temp}°C (${age}) | ${plan.tog}: ${plan.layers
+        .map((l) => l.label)
+        .join(' + ')}. Check chest/neck, no caps or loose blankets. Saved link: ${latestShareUrl}`;
+
       presetButtons.forEach((btn) => {
         const match = Number(btn.dataset.presetTemp) === temp;
         btn.classList.toggle('border-[#2E6F65]', match);
@@ -488,6 +658,13 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
         btn.classList.toggle('text-[#1F5149]', match);
         btn.classList.toggle('font-bold', match);
       });
+    }
+
+    const params = getQueryParams();
+    const initialTemp = Number(params.get('temp'));
+    const initialAge = params.get('age');
+    if (ageSelect && initialAge && ['0-3m', '3-6m', '6-12m', '12-24m'].includes(initialAge)) {
+      ageSelect.value = initialAge;
     }
 
     slider?.addEventListener('input', () => updateCalculator(Number(slider.value)));
@@ -498,7 +675,13 @@ const amazonHygrometer = amazonSearchUrl('digital room thermometer hygrometer ba
     presetButtons.forEach((btn) => {
       btn.addEventListener('click', () => updateCalculator(Number(btn.dataset.presetTemp || 22)));
     });
+    copySetupBtn?.addEventListener('click', () => {
+      copyTextWithFeedback(latestSummaryText, copyStatus, 'Room setup copied! Paste into WhatsApp or notes.');
+    });
+    copyLinkBtn?.addEventListener('click', () => {
+      copyTextWithFeedback(latestShareUrl, copyStatus, 'Bookmark link copied with your exact room settings!');
+    });
 
-    updateCalculator(22);
+    updateCalculator(Number.isFinite(initialTemp) && initialTemp >= 10 && initialTemp <= 34 ? initialTemp : 22, false);
   </script>
 </BaseLayout>
